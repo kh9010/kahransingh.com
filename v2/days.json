@@ -1220,6 +1220,24 @@
         "wind_kmh": 19.1,
         "cloud_pct": 63
       }
+    },
+    "2026-11-29": {
+      "poem": "today-birds",
+      "photo": "/photos/diamante-valley-costa-rica-3092189d.jpg",
+      "place": "Male, Maldives",
+      "why": {
+        "light": 0.982987627514011,
+        "warmth": 0.9571428571428572,
+        "wet": 1.0,
+        "stillness": 0.7,
+        "season": 0.034199313711640644,
+        "inside": 0.47857142857142865,
+        "mood": 0.5,
+        "weather_code": 81,
+        "tmax": 28.5,
+        "wind_kmh": 24.0,
+        "cloud_pct": 49
+      }
     }
   }
 }
