@@ -1,18 +1,15 @@
 {
- "key": "2026-11-29 anuraag-oh-anuraag /photos/restaurant-night.jpg | We're in Male and it's raining.",
+ "key": "2026-11-29 wedding-poem /photos/kitchen-night.jpg | We're in Bangalore and it's mostly clear.",
  "look": 2,
  "date": "2026-11-29",
- "poem": "anuraag-oh-anuraag",
- "title": "Anuraag oh Anuraag",
- "photo": "/photos/restaurant-night.jpg",
- "place": "Kerala",
+ "poem": "wedding-poem",
+ "title": "Wedding Poem",
+ "photo": "/photos/kitchen-night.jpg",
+ "place": "Telluride, Colorado",
  "how": "live",
- "where": "We're in Male and it's raining.",
+ "where": "We're in Bangalore and it's mostly clear.",
  "lines": [
-  "Tell me where will you go?",
-  "You are caught and snared",
-  "Thrashing about",
-  "Will only cause your predicament to grow"
+  "Our story began in Sadashivnagar, under orange lights and in empty roads"
  ],
- "made": "2026-11-29T18:17:51.022Z"
+ "made": "2026-11-29T19:41:21.070Z"
 }
