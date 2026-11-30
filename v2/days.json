@@ -1238,6 +1238,24 @@
         "wind_kmh": 24.0,
         "cloud_pct": 49
       }
+    },
+    "2026-11-30": {
+      "poem": "wedding-poem",
+      "photo": "/photos/beach-boardwalk.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6740382917943862,
+        "warmth": 0.8942857142857144,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.031142004485045338,
+        "inside": 0.9471428571428572,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 26.3,
+        "wind_kmh": 11.2,
+        "cloud_pct": 65
+      }
     }
   }
 }
