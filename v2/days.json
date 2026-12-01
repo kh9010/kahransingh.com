@@ -1256,6 +1256,24 @@
         "wind_kmh": 11.2,
         "cloud_pct": 65
       }
+    },
+    "2026-12-01": {
+      "poem": "today-i-saw-a-man-on-a-leash",
+      "photo": "/photos/mexico-city-mexico-6eb743ec.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6743624756693084,
+        "warmth": 0.937142857142857,
+        "wet": 0.0,
+        "stillness": 0.9650000000000001,
+        "season": 0.028223437882522795,
+        "inside": 0.9685714285714285,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 27.8,
+        "wind_kmh": 13.4,
+        "cloud_pct": 17
+      }
     }
   }
 }
