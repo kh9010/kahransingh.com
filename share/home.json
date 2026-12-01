@@ -1,15 +1,18 @@
 {
- "key": "2026-11-30 wedding-poem /photos/kitchen-night.jpg | We're in Bangalore and it's a clear night.",
+ "key": "2026-11-30 today-i-saw-a-man-on-a-leash /photos/beach-boardwalk.jpg | We're in Bangalore and it's clear.",
  "look": 2,
  "date": "2026-11-30",
- "poem": "wedding-poem",
- "title": "Wedding Poem",
- "photo": "/photos/kitchen-night.jpg",
- "place": "Telluride, Colorado",
+ "poem": "today-i-saw-a-man-on-a-leash",
+ "title": "Today I Saw a Man on a Leash",
+ "photo": "/photos/beach-boardwalk.jpg",
+ "place": "Fire Island, New York",
  "how": "live",
- "where": "We're in Bangalore and it's a clear night.",
+ "where": "We're in Bangalore and it's clear.",
  "lines": [
-  "Our story began in Sadashivnagar, under orange lights and in empty roads"
+  "Or maybe it was a woman on a leash",
+  "It was hard to tell which person was being held",
+  "And which person was being restrained",
+  "It was an elephant leash"
  ],
- "made": "2026-11-30T12:45:09.627Z"
+ "made": "2026-12-01T01:29:53.812Z"
 }
