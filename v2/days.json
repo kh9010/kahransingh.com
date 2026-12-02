@@ -1274,6 +1274,24 @@
         "wind_kmh": 13.4,
         "cloud_pct": 17
       }
+    },
+    "2026-12-02": {
+      "poem": "its-funny",
+      "photo": "/photos/provincetown-massachusetts-4c281798.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.873597337887016,
+        "warmth": 0.9542857142857143,
+        "wet": 0.35,
+        "stillness": 0.9325000000000001,
+        "season": 0.025444477554885825,
+        "inside": 0.8021428571428572,
+        "mood": 0.5,
+        "weather_code": 53,
+        "tmax": 28.4,
+        "wind_kmh": 14.7,
+        "cloud_pct": 85
+      }
     }
   }
 }
