@@ -1,18 +1,15 @@
 {
- "key": "2026-12-02 mama /photos/kitchen-night.jpg | We're in Bangalore and it's mostly clear.",
+ "key": "2026-12-02 today-i-write-about-red /photos/night-street.jpg | We're in Bangalore and it's overcast.",
  "look": 2,
  "date": "2026-12-02",
- "poem": "mama",
- "title": "Mama",
- "photo": "/photos/kitchen-night.jpg",
- "place": "Telluride, Colorado",
+ "poem": "today-i-write-about-red",
+ "title": "Today I Write About Red",
+ "photo": "/photos/night-street.jpg",
+ "place": "Roma Norte, Mexico City",
  "how": "live",
- "where": "We're in Bangalore and it's mostly clear.",
+ "where": "We're in Bangalore and it's overcast.",
  "lines": [
-  "Mama was what we called him",
-  "Because Masseur always seemed to harsh",
-  "Too far away a relation",
-  "For such a man who always kept us"
+  "(not Blue a color so close so dear to near heart I am not sure who I was before I met you)"
  ],
- "made": "2026-12-02T15:19:30.383Z"
+ "made": "2026-12-02T16:47:22.161Z"
 }
