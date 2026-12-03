@@ -1,11 +1,11 @@
 {
- "key": "2026-12-03 mama /photos/roma-sidewalk.jpg | We're in Bangalore and it's a clear night.",
+ "key": "2026-12-03 mama /photos/kitchen-night.jpg | We're in Bangalore and it's a clear night.",
  "look": 2,
  "date": "2026-12-03",
  "poem": "mama",
  "title": "Mama",
- "photo": "/photos/roma-sidewalk.jpg",
- "place": "Roma Norte, Mexico City",
+ "photo": "/photos/kitchen-night.jpg",
+ "place": "Telluride, Colorado",
  "how": "live",
  "where": "We're in Bangalore and it's a clear night.",
  "lines": [
@@ -14,5 +14,5 @@
   "Too far away a relation",
   "For such a man who always kept us"
  ],
- "made": "2026-12-03T14:47:22.949Z"
+ "made": "2026-12-03T15:46:36.957Z"
 }
