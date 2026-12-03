@@ -1,17 +1,18 @@
 {
- "key": "2026-12-03 late-why-so-late /photos/buoys-wall.jpg | We're in Bangalore and it's clear.",
+ "key": "2026-12-03 mama /photos/restaurant-night.jpg | We're in Bangalore and it's mostly clear.",
  "look": 2,
  "date": "2026-12-03",
- "poem": "late-why-so-late",
- "title": "Late why so late",
- "photo": "/photos/buoys-wall.jpg",
- "place": "Cape Cod",
+ "poem": "mama",
+ "title": "Mama",
+ "photo": "/photos/restaurant-night.jpg",
+ "place": "Kerala",
  "how": "live",
- "where": "We're in Bangalore and it's clear.",
+ "where": "We're in Bangalore and it's mostly clear.",
  "lines": [
-  "Maybe we should have gone to the airport instead of napping.",
-  "But done.",
-  "The cab really smells."
+  "Mama was what we called him",
+  "Because Masseur always seemed to harsh",
+  "Too far away a relation",
+  "For such a man who always kept us"
  ],
- "made": "2026-12-03T11:21:39.219Z"
+ "made": "2026-12-03T12:30:47.409Z"
 }
