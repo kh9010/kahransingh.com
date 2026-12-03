@@ -1292,6 +1292,24 @@
         "wind_kmh": 14.7,
         "cloud_pct": 85
       }
+    },
+    "2026-12-03": {
+      "poem": "late-why-so-late",
+      "photo": "/photos/night-market.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.5584052348631797,
+        "warmth": 0.9514285714285714,
+        "wet": 0.0,
+        "stillness": 0.8674999999999999,
+        "season": 0.0228059458412046,
+        "inside": 0.9757142857142858,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 28.3,
+        "wind_kmh": 17.3,
+        "cloud_pct": 68
+      }
     }
   }
 }
