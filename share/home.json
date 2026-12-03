@@ -1,18 +1,17 @@
 {
- "key": "2026-12-03 mama /photos/restaurant-night.jpg | We're in Bangalore and it's overcast.",
+ "key": "2026-12-03 late-why-so-late /photos/night-market.jpg | We're in Bangalore and it's mostly clear.",
  "look": 2,
  "date": "2026-12-03",
- "poem": "mama",
- "title": "Mama",
- "photo": "/photos/restaurant-night.jpg",
- "place": "Kerala",
+ "poem": "late-why-so-late",
+ "title": "Late why so late",
+ "photo": "/photos/night-market.jpg",
+ "place": "Sayulita, Nayarit",
  "how": "live",
- "where": "We're in Bangalore and it's overcast.",
+ "where": "We're in Bangalore and it's mostly clear.",
  "lines": [
-  "Mama was what we called him",
-  "Because Masseur always seemed to harsh",
-  "Too far away a relation",
-  "For such a man who always kept us"
+  "Maybe we should have gone to the airport instead of napping.",
+  "But done.",
+  "The cab really smells."
  ],
- "made": "2026-12-03T05:23:13.361Z"
+ "made": "2026-12-03T07:50:38.553Z"
 }
