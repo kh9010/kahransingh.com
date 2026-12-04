@@ -1310,6 +1310,24 @@
         "wind_kmh": 17.3,
         "cloud_pct": 68
       }
+    },
+    "2026-12-04": {
+      "poem": "ariel",
+      "photo": "/photos/paro-bhutan-6f8bbbbf.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6677248407866746,
+        "warmth": 0.9571428571428572,
+        "wet": 0.0,
+        "stillness": 0.97,
+        "season": 0.020308623525462866,
+        "inside": 0.9785714285714286,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 28.5,
+        "wind_kmh": 13.2,
+        "cloud_pct": 66
+      }
     }
   }
 }
