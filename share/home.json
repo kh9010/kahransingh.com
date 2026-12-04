@@ -1,11 +1,11 @@
 {
- "key": "2026-12-03 mama /photos/night-street.jpg | We're in Bangalore and it's overcast.",
+ "key": "2026-12-04 mama /photos/restaurant-night.jpg | We're in Bangalore and it's overcast.",
  "look": 2,
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "poem": "mama",
  "title": "Mama",
- "photo": "/photos/night-street.jpg",
- "place": "Roma Norte, Mexico City",
+ "photo": "/photos/restaurant-night.jpg",
+ "place": "Kerala",
  "how": "live",
  "where": "We're in Bangalore and it's overcast.",
  "lines": [
@@ -14,5 +14,5 @@
   "Too far away a relation",
   "For such a man who always kept us"
  ],
- "made": "2026-12-04T04:42:15.096Z"
+ "made": "2026-12-04T05:16:29.522Z"
 }
