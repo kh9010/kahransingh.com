@@ -1,18 +1,15 @@
 {
- "key": "2026-12-04 ariel /photos/kitchen-night.jpg | We're in Bangalore and it's a clear night.",
+ "key": "2026-12-04 today-i-write-about-red /photos/kitchen-night.jpg | We're in Bangalore and it's overcast.",
  "look": 2,
  "date": "2026-12-04",
- "poem": "ariel",
- "title": "ariel",
+ "poem": "today-i-write-about-red",
+ "title": "Today I Write About Red",
  "photo": "/photos/kitchen-night.jpg",
  "place": "Telluride, Colorado",
  "how": "live",
- "where": "We're in Bangalore and it's a clear night.",
+ "where": "We're in Bangalore and it's overcast.",
  "lines": [
-  "I'm sorry",
-  "i loved you once",
-  "and my love",
-  "made me pick you up"
+  "(not Blue a color so close so dear to near heart I am not sure who I was before I met you)"
  ],
- "made": "2026-12-04T17:41:25.696Z"
+ "made": "2026-12-04T19:13:46.838Z"
 }
