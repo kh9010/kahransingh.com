@@ -1,11 +1,11 @@
 {
- "key": "2026-12-05 mama /photos/kitchen-night.jpg | We're in Bangalore and it's overcast.",
+ "key": "2026-12-05 mama /photos/restaurant-night.jpg | We're in Bangalore and it's overcast.",
  "look": 2,
  "date": "2026-12-05",
  "poem": "mama",
  "title": "Mama",
- "photo": "/photos/kitchen-night.jpg",
- "place": "Telluride, Colorado",
+ "photo": "/photos/restaurant-night.jpg",
+ "place": "Kerala",
  "how": "live",
  "where": "We're in Bangalore and it's overcast.",
  "lines": [
@@ -14,5 +14,5 @@
   "Too far away a relation",
   "For such a man who always kept us"
  ],
- "made": "2026-12-05T05:15:18.463Z"
+ "made": "2026-12-05T07:15:47.848Z"
 }
