@@ -1328,6 +1328,24 @@
         "wind_kmh": 13.2,
         "cloud_pct": 66
       }
+    },
+    "2026-12-05": {
+      "poem": "sit-let-us-listen",
+      "photo": "/photos/kitchen-night.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6595086437341732,
+        "warmth": 0.962857142857143,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.017953249605512256,
+        "inside": 0.9814285714285715,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 28.7,
+        "wind_kmh": 10.9,
+        "cloud_pct": 98
+      }
     }
   }
 }
