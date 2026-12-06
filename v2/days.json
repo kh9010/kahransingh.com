@@ -1346,6 +1346,24 @@
         "wind_kmh": 10.9,
         "cloud_pct": 98
       }
+    },
+    "2026-12-06": {
+      "poem": "the-sun-kissed-the-mountains",
+      "photo": "/photos/fire-island-new-york-72585dde.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6600918614374559,
+        "warmth": 0.9457142857142857,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.01574052107438978,
+        "inside": 0.9728571428571429,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 28.1,
+        "wind_kmh": 10.6,
+        "cloud_pct": 76
+      }
     }
   }
 }
