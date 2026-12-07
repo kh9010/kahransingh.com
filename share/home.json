@@ -1,11 +1,11 @@
 {
- "key": "2026-12-07 mama /photos/mariposa-grove-yosemite-7455e25e.jpg | We're in Bangalore and it's mostly clear.",
+ "key": "2026-12-07 mama /photos/cdmx-plaza.jpg | We're in Bangalore and it's mostly clear.",
  "look": 2,
  "date": "2026-12-07",
  "poem": "mama",
  "title": "Mama",
- "photo": "/photos/mariposa-grove-yosemite-7455e25e.jpg",
- "place": "Mariposa Grove, Yosemite",
+ "photo": "/photos/cdmx-plaza.jpg",
+ "place": "Roma Norte, Mexico City",
  "how": "live",
  "where": "We're in Bangalore and it's mostly clear.",
  "lines": [
@@ -14,5 +14,5 @@
   "Too far away a relation",
   "For such a man who always kept us"
  ],
- "made": "2026-12-07T12:22:15.697Z"
+ "made": "2026-12-07T12:43:26.853Z"
 }
