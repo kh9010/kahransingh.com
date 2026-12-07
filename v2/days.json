@@ -1364,6 +1364,24 @@
         "wind_kmh": 10.6,
         "cloud_pct": 76
       }
+    },
+    "2026-12-07": {
+      "poem": "hark-my-love",
+      "photo": "/photos/mariposa-grove-yosemite-7455e25e.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6729347564181732,
+        "warmth": 0.9485714285714286,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.013671092714067301,
+        "inside": 0.9742857142857143,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 28.2,
+        "wind_kmh": 11.7,
+        "cloud_pct": 29
+      }
     }
   }
 }
