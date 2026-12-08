@@ -1382,6 +1382,24 @@
         "wind_kmh": 11.7,
         "cloud_pct": 29
       }
+    },
+    "2026-12-08": {
+      "poem": "sometimes-curious-feel",
+      "photo": "/photos/honshu-japan-0d03d128.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.64789141592182,
+        "warmth": 0.9971428571428571,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.01174557690169048,
+        "inside": 0.9985714285714286,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 29.9,
+        "wind_kmh": 11.9,
+        "cloud_pct": 82
+      }
     }
   }
 }
