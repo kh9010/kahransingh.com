@@ -1,18 +1,15 @@
 {
- "key": "2026-12-08 mama /photos/cdmx-plaza.jpg | We're in Bangalore and it's a clear night.",
+ "key": "2026-12-08 today-i-write-about-red /photos/cdmx-plaza.jpg | We're in Bangalore and it's mostly clear.",
  "look": 2,
  "date": "2026-12-08",
- "poem": "mama",
- "title": "Mama",
+ "poem": "today-i-write-about-red",
+ "title": "Today I Write About Red",
  "photo": "/photos/cdmx-plaza.jpg",
  "place": "Roma Norte, Mexico City",
  "how": "live",
- "where": "We're in Bangalore and it's a clear night.",
+ "where": "We're in Bangalore and it's mostly clear.",
  "lines": [
-  "Mama was what we called him",
-  "Because Masseur always seemed to harsh",
-  "Too far away a relation",
-  "For such a man who always kept us"
+  "(not Blue a color so close so dear to near heart I am not sure who I was before I met you)"
  ],
- "made": "2026-12-08T18:41:19.664Z"
+ "made": "2026-12-08T19:13:47.697Z"
 }
