@@ -1,11 +1,11 @@
 {
- "key": "2026-12-09 mama /photos/bar-harbor-maine-bb0a8fe5.jpg | We're in Bangalore and it's mostly clear.",
+ "key": "2026-12-09 mama /photos/hawaii-landscape.jpg | We're in Bangalore and it's mostly clear.",
  "look": 2,
  "date": "2026-12-09",
  "poem": "mama",
  "title": "Mama",
- "photo": "/photos/bar-harbor-maine-bb0a8fe5.jpg",
- "place": "Bar Harbor, Maine",
+ "photo": "/photos/hawaii-landscape.jpg",
+ "place": "Hawaii",
  "how": "live",
  "where": "We're in Bangalore and it's mostly clear.",
  "lines": [
@@ -14,5 +14,5 @@
   "Too far away a relation",
   "For such a man who always kept us"
  ],
- "made": "2026-12-09T06:29:44.966Z"
+ "made": "2026-12-09T09:44:30.731Z"
 }
