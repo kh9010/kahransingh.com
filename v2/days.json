@@ -1400,6 +1400,24 @@
         "wind_kmh": 11.9,
         "cloud_pct": 82
       }
+    },
+    "2026-12-09": {
+      "poem": "mama",
+      "photo": "/photos/bar-harbor-maine-bb0a8fe5.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6722884309968342,
+        "warmth": 0.9828571428571428,
+        "wet": 0.0,
+        "stillness": 0.925,
+        "season": 0.009964543428366723,
+        "inside": 0.9914285714285713,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 29.4,
+        "wind_kmh": 15.0,
+        "cloud_pct": 62
+      }
     }
   }
 }
