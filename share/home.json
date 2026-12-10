@@ -1,18 +1,15 @@
 {
- "key": "2026-12-09 mama /photos/cdmx-plaza.jpg | We're in Bangalore and it's overcast.",
+ "key": "2026-12-10 today-i-write-about-red /photos/cdmx-plaza.jpg | We're in Bangalore and it's overcast.",
  "look": 2,
- "date": "2026-12-09",
- "poem": "mama",
- "title": "Mama",
+ "date": "2026-12-10",
+ "poem": "today-i-write-about-red",
+ "title": "Today I Write About Red",
  "photo": "/photos/cdmx-plaza.jpg",
  "place": "Roma Norte, Mexico City",
  "how": "live",
  "where": "We're in Bangalore and it's overcast.",
  "lines": [
-  "Mama was what we called him",
-  "Because Masseur always seemed to harsh",
-  "Too far away a relation",
-  "For such a man who always kept us"
+  "(not Blue a color so close so dear to near heart I am not sure who I was before I met you)"
  ],
- "made": "2026-12-10T04:21:52.181Z"
+ "made": "2026-12-10T05:21:20.541Z"
 }
