@@ -1418,6 +1418,24 @@
         "wind_kmh": 15.0,
         "cloud_pct": 62
       }
+    },
+    "2026-12-10": {
+      "poem": "delicate-pieces-before-the-end",
+      "photo": "/photos/hawaii-landscape.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6719327383606982,
+        "warmth": 0.9799999999999999,
+        "wet": 0.0,
+        "stillness": 0.9299999999999999,
+        "season": 0.008328519330554895,
+        "inside": 0.99,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 29.3,
+        "wind_kmh": 14.8,
+        "cloud_pct": 70
+      }
     }
   }
 }
