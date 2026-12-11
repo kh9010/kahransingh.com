@@ -1436,6 +1436,24 @@
         "wind_kmh": 14.8,
         "cloud_pct": 70
       }
+    },
+    "2026-12-11": {
+      "poem": "xoxo",
+      "photo": "/photos/roppongi-tokyo-a5f50e72.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6715550662492424,
+        "warmth": 0.9857142857142858,
+        "wet": 0.0,
+        "stillness": 0.9850000000000001,
+        "season": 0.006837988734106681,
+        "inside": 0.9928571428571429,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 29.5,
+        "wind_kmh": 12.6,
+        "cloud_pct": 59
+      }
     }
   }
 }
