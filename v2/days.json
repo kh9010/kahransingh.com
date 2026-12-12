@@ -1454,6 +1454,24 @@
         "wind_kmh": 12.6,
         "cloud_pct": 59
       }
+    },
+    "2026-12-12": {
+      "poem": "i-will-always-be-a-poet",
+      "photo": "/photos/paro-bhutan-08988839.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6711569745561186,
+        "warmth": 0.9828571428571428,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.005493392711005851,
+        "inside": 0.9914285714285713,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 29.4,
+        "wind_kmh": 10.7,
+        "cloud_pct": 43
+      }
     }
   }
 }
