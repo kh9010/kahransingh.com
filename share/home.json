@@ -1,15 +1,18 @@
 {
- "key": "2026-12-12 today-i-write-about-red /photos/restaurant-night.jpg | We're in Bangalore and it's overcast.",
+ "key": "2026-12-12 to-see-such-beauty /photos/paro-bhutan-08988839.jpg | We're in Bangalore and it's clear.",
  "look": 2,
  "date": "2026-12-12",
- "poem": "today-i-write-about-red",
- "title": "Today I Write About Red",
- "photo": "/photos/restaurant-night.jpg",
- "place": "Kerala",
+ "poem": "to-see-such-beauty",
+ "title": "To See Such Beauty",
+ "photo": "/photos/paro-bhutan-08988839.jpg",
+ "place": "Paro, Bhutan",
  "how": "live",
- "where": "We're in Bangalore and it's overcast.",
+ "where": "We're in Bangalore and it's clear.",
  "lines": [
-  "(not Blue a color so close so dear to near heart I am not sure who I was before I met you)"
+  "To stand in a field",
+  "Or the side of a road",
+  "And think only",
+  "Why you, Orange"
  ],
- "made": "2026-12-12T06:27:32.312Z"
+ "made": "2026-12-12T07:19:09.328Z"
 }
