@@ -21,7 +21,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
 const PRIVATE = process.env.NYE_DIR || path.join(os.homedir(), 'Sync/pending-work/nye-2026')
 const BASE = (process.env.NYE_BASE || 'https://kahransingh.com').replace(/\/$/, '')
-const CURRENT = '01'
+export const CURRENT = '01'
 const args = new Set(process.argv.slice(2))
 const CHECK = args.has('--check'), PUBLISH = args.has('--publish'), REDRAW = args.has('--og')
 
@@ -49,6 +49,8 @@ export function render(inv, version, S) {
   const { copy: C, party: P } = S
   const dir = path.join(HERE, 'versions', version)
   const dials = readJSON(path.join(dir, 'defaults.json'))
+  // A version may name its own faces: version.json "font", the css2 query's family= part(s); Bodoni Moda otherwise.
+  const family = readJSON(path.join(dir, 'version.json')).font || 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400'
   const two = inv.names.length > 1
   const label = inv.names.join(' and ')
   const val = (k) => (P[k] == null || P[k] === '' ? { text: P.placeholders[k], html: `<span class="ph">${esc(P.placeholders[k])}</span>` } : { text: P[k], html: esc(P[k]) })
@@ -104,17 +106,17 @@ export function render(inv, version, S) {
     TITLE: "New Year's Eve", OG_TITLE: esc(ogTitle), OG_DESC: esc(ogDesc), OG_URL: esc(url), OG_IMAGE: esc(url + 'og.jpg'),
     THEME: esc(dials.cloth), DIALS: Object.entries(dials).map(([k, v]) => `--${k}: ${v};`).join(' '), VERSION: version,
     OVERLINE: esc(C.overline), FIT: fit.toFixed(2), FRONT: front, OPENING: html(C.opening, V), NOTE: noteHTML, SIGN: esc(C.note_signature),
-    DOORS_CLASS: two ? ' two' : '', NAME_CLASS: two ? '' : ' one', DOORS: two ? '<span class="door"></span><span class="door"></span>' : '<span class="door"></span>',
+    DOORS_CLASS: two ? ' two' : '', NAME_CLASS: two ? '' : ' one', NAME_A: esc(inv.names[0]), NAME_B: esc(inv.names[1] || ''), DOORS: two ? '<span class="door"></span><span class="door"></span>' : '<span class="door"></span>',
     HOOK: esc(c('hook')), IDEA: esc(c('idea')), DETAILS_LABEL: esc(C.details_label), DETAILS: details, RSVP: rsvp,
     DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
   }
-  // A version may add its own tokens, words and font family: versions/NN/parts.cjs, (ctx) => {parts, words, family}.
+  // A version may add its own tokens and words for the font cut: versions/NN/parts.cjs, (ctx) => {parts, words}.
   const own = path.join(dir, 'parts.cjs'), X = existsSync(own) ? createRequire(import.meta.url)(own)({ inv, C, P, V, two, c, esc, html, text, dials }) : {}
   Object.assign(parts, X.parts || {})
   // The font is cut to this page's own letters (Google Fonts' text=), so the first paint waits on a few KB, not a family.
   const words = [...(X.words || []), ogTitle, C.overline, label, '&', note, C.note_signature, text(C.opening, V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
   const chars = [...new Set(words.join('').replace(/\s/g, ''))].sort().join('') + ' '
-  const font = 'https://fonts.googleapis.com/css2?family=' + (X.family || 'Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400') + '&display=swap&text=' + encodeURIComponent(chars)
+  const font = 'https://fonts.googleapis.com/css2?' + family + '&display=swap&text=' + encodeURIComponent(chars)
   parts.FONT_URL = esc(font)
   const fillT = (tpl) => tpl.replace(/%%(\w+)%%/g, (m, k) => { if (!(k in parts)) throw new Error(`template token ${k} has no value`); return parts[k] })
   const page = fillT(readFileSync(path.join(dir, 'template.html'), 'utf8'))
@@ -161,7 +163,7 @@ export function plan(S = sources()) {
   }
   if (tests.length) for (const n of versions()) {
     const r = render(tests[0], n, S)
-    out.push({ file: path.join(ROOT, 'nye', 'versions', n, 'index.html'), content: r.page.replace(/<meta property="og:[^>]*>\n|<meta name="twitter:[^>]*>\n/g, ''), repo: true, kind: 'version' , r })
+    out.push({ file: path.join(ROOT, 'nye', 'versions', n, 'index.html'), content: r.page.replace(/<meta property="og:[^>]*>\n|<meta name="twitter:[^>]*>\n/g, ''), repo: true, kind: 'version', n, r })
   }
   out.push({ file: path.join(ROOT, 'nye', 'versions', 'index.html'), content: rail(), repo: true, kind: 'rail' })
   return out
@@ -209,8 +211,8 @@ async function main() {
       if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og })
       if (!f.r.note) console.log(`  note missing: ${f.inv.names.join(' and ')}`)
     }
-    // A study other than the current one gets its own preview beside its sample (the current one's is the invite page's).
-    if (f.kind === 'version' && path.basename(path.dirname(f.file)) !== CURRENT) { const og = path.join(path.dirname(f.file), 'og.jpg'); if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og }) }
+    // A version that is not current draws its own preview beside its sample (the current one's is the invite page's).
+    if (f.kind === 'version' && f.n !== CURRENT) { const og = path.join(path.dirname(f.file), 'og.jpg'); if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og }) }
   }
   await drawPreviews(draw)
   // The send list: each invite's link and its WhatsApp message, for Kahran. Private; rewritten by every build.

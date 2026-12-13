@@ -49,6 +49,5 @@ module.exports = ({ inv, C, two, c, esc, dials: D }) => {
       HALF_LINE: esc(c('half_line')), TEAR_LABEL: esc(c('tear_label')),
     },
     words: [c('half_line'), '&'],
-    family: 'Instrument+Serif:ital@0;1',
   }
 }
