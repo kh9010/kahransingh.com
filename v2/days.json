@@ -1472,6 +1472,24 @@
         "wind_kmh": 10.7,
         "cloud_pct": 43
       }
+    },
+    "2026-12-13": {
+      "poem": "when-you-were-young",
+      "photo": "/photos/casper-wyoming-cce8cbde.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6707400138846346,
+        "warmth": 1.0,
+        "wet": 0.4,
+        "stillness": 0.9950000000000001,
+        "season": 0.004295129148848109,
+        "inside": 0.8,
+        "mood": 0.5,
+        "weather_code": 45,
+        "tmax": 30.6,
+        "wind_kmh": 12.2,
+        "cloud_pct": 77
+      }
     }
   }
 }
