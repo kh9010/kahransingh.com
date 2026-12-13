@@ -93,7 +93,8 @@ export const checks = {
       const tpl = readFileSync(path.join(HERE, 'versions', v, 'template.html'), 'utf8') + readFileSync(path.join(HERE, 'versions', v, 'og.html'), 'utf8')
       const js = /<script>\n\(\(\) => \{[\s\S]*?<\/script>/.exec(tpl)?.[0] || ''
       for (const k of Object.keys(d)) {
-        if (!tpl.includes(`var(--${k})`) && !js.includes(`ms('${k}')`)) throw new Error(`version ${v}: dial ${k} is read nowhere`)
+        const own = existsSync(path.join(HERE, 'versions', v, 'parts.cjs')) ? readFileSync(path.join(HERE, 'versions', v, 'parts.cjs'), 'utf8') : ''
+        if (!tpl.includes(`var(--${k})`) && !js.includes(`ms('${k}')`) && !own.includes(`D['${k}']`)) throw new Error(`version ${v}: dial ${k} is read nowhere`)
         dials++
       }
       const sample = readFileSync(path.join(NYE, 'versions', v, 'index.html'), 'utf8')
@@ -108,6 +109,15 @@ export const checks = {
     const oks = (r.stdout.match(/^ok /gm) || []).length
     if (r.status !== 0) throw new Error(r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ') || (r.stdout + r.stderr).trim())
     return `${oks} checks at 390x844 and 360x740`
+  },
+
+  'NYE 04: matched halves share one edge; the ticket tears once, meets the screen\'s edge, and answers on WhatsApp': () => {
+    const f = path.join(NYE, 'versions', '04', 'og.jpg')
+    if (!existsSync(f) || readFileSync(f).length >= 300 * 1024) throw new Error('nye/versions/04/og.jpg missing or over 300 KB')
+    const r = spawnSync(process.execPath, [path.join(HERE, 'versions', '04', 'test.mjs')], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, SHOTS: '' } })
+    const oks = (r.stdout.match(/^ok /gm) || []).length
+    if (r.status !== 0) throw new Error(r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ') || (r.stdout + r.stderr).trim())
+    return `${oks} checks at 390x844 and 360x740; its own preview, ${(readFileSync(f).length / 1024).toFixed(0)} KB`
   },
 }
 

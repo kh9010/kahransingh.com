@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSy
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import os from 'node:os'
+import { createRequire } from 'node:module'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
@@ -107,10 +108,13 @@ export function render(inv, version, S) {
     HOOK: esc(c('hook')), IDEA: esc(c('idea')), DETAILS_LABEL: esc(C.details_label), DETAILS: details, RSVP: rsvp,
     DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
   }
+  // A version may add its own tokens, words and font family: versions/NN/parts.cjs, (ctx) => {parts, words, family}.
+  const own = path.join(dir, 'parts.cjs'), X = existsSync(own) ? createRequire(import.meta.url)(own)({ inv, C, P, V, two, c, esc, html, text, dials }) : {}
+  Object.assign(parts, X.parts || {})
   // The font is cut to this page's own letters (Google Fonts' text=), so the first paint waits on a few KB, not a family.
-  const words = [ogTitle, C.overline, label, '&', note, C.note_signature, text(C.opening, V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
+  const words = [...(X.words || []), ogTitle, C.overline, label, '&', note, C.note_signature, text(C.opening, V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
   const chars = [...new Set(words.join('').replace(/\s/g, ''))].sort().join('') + ' '
-  const font = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap&text=' + encodeURIComponent(chars)
+  const font = 'https://fonts.googleapis.com/css2?family=' + (X.family || 'Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400') + '&display=swap&text=' + encodeURIComponent(chars)
   parts.FONT_URL = esc(font)
   const fillT = (tpl) => tpl.replace(/%%(\w+)%%/g, (m, k) => { if (!(k in parts)) throw new Error(`template token ${k} has no value`); return parts[k] })
   const page = fillT(readFileSync(path.join(dir, 'template.html'), 'utf8'))
@@ -157,7 +161,7 @@ export function plan(S = sources()) {
   }
   if (tests.length) for (const n of versions()) {
     const r = render(tests[0], n, S)
-    out.push({ file: path.join(ROOT, 'nye', 'versions', n, 'index.html'), content: r.page.replace(/<meta property="og:[^>]*>\n|<meta name="twitter:[^>]*>\n/g, ''), repo: true, kind: 'version' })
+    out.push({ file: path.join(ROOT, 'nye', 'versions', n, 'index.html'), content: r.page.replace(/<meta property="og:[^>]*>\n|<meta name="twitter:[^>]*>\n/g, ''), repo: true, kind: 'version' , r })
   }
   out.push({ file: path.join(ROOT, 'nye', 'versions', 'index.html'), content: rail(), repo: true, kind: 'rail' })
   return out
@@ -205,6 +209,8 @@ async function main() {
       if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og })
       if (!f.r.note) console.log(`  note missing: ${f.inv.names.join(' and ')}`)
     }
+    // A study other than the current one gets its own preview beside its sample (the current one's is the invite page's).
+    if (f.kind === 'version' && path.basename(path.dirname(f.file)) !== CURRENT) { const og = path.join(path.dirname(f.file), 'og.jpg'); if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og }) }
   }
   await drawPreviews(draw)
   // The send list: each invite's link and its WhatsApp message, for Kahran. Private; rewritten by every build.
