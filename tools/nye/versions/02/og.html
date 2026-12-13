@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="%%FONT_URL%%">
+<style>
+:root { %%DIALS%% }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  font-family: 'EB Garamond', Georgia, serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+  background: radial-gradient(ellipse 80% 70% at 50% 20%, var(--dusk), var(--cloth) 75%), var(--cloth);
+}
+.card {
+  position: relative; width: 640px; height: 420px; border-radius: 4px; color: var(--env-ink); rotate: var(--tilt);
+  background: linear-gradient(162deg, rgb(255 255 255 / .07), transparent 38%, transparent 62%, rgb(0 0 0 / .12)), var(--env);
+  box-shadow: 0 2px 2px rgb(0 0 0 / .18), 0 44px 60px -30px rgb(20 16 30 / .7);
+}
+.name {
+  position: absolute; left: 14%; right: 6%; top: 52%; translate: 0 -40%; rotate: var(--name-tilt);
+  font-family: 'Mrs Saint Delafield', cursive; font-weight: 400; line-height: 1.05; font-size: min(118px, calc(640px * 1.9 / %%FIT%%));
+}
+.name span:first-child { display: block; }
+.name .amp { margin-left: 1.1em; }
+.name .amp + span { margin-left: .3em; }
+.stamp { position: absolute; top: 34px; right: 40px; width: 84px; padding: 4px; rotate: 3deg; background: radial-gradient(circle, transparent 2px, var(--paper) 2.4px) -3px -3px / 8px 8px; }
+.stamp svg, .post svg { display: block; width: 100%; height: auto; }
+.post { position: absolute; top: 52px; right: 92px; width: 200px; opacity: .32; color: var(--env-ink); rotate: -8deg; }
+.under { font-style: italic; font-size: 30px; color: var(--cloth-dim); }
+</style></head>
+<body><div class="card">
+<span class="post"><svg viewBox="0 0 120 44" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="98" cy="22" r="19"/><circle cx="98" cy="22" r="14"/><path d="M0 12q8-5 16 0t16 0 16 0 16 0 12 0M0 22q8-5 16 0t16 0 16 0 16 0 10 0M0 32q8-5 16 0t16 0 16 0 16 0 12 0"/></svg></span>
+<span class="stamp"><svg viewBox="0 0 40 48"><rect width="40" height="48" style="fill: var(--liner)"/><g transform="translate(20 28)" style="fill: var(--bloom)"><ellipse cy="-7" rx="3.6" ry="6.6"/><ellipse cy="-7" rx="3.6" ry="6.6" transform="rotate(72)"/><ellipse cy="-7" rx="3.6" ry="6.6" transform="rotate(144)"/><ellipse cy="-7" rx="3.6" ry="6.6" transform="rotate(216)"/><ellipse cy="-7" rx="3.6" ry="6.6" transform="rotate(288)"/><circle r="1.9" style="fill: var(--liner)"/></g><path d="M11 5.5a5.4 5.4 0 1 0 6 7.6a4.3 4.3 0 1 1-6-7.6z" style="fill: var(--env)"/></svg></span>
+<div class="name">%%FRONT%%</div>
+</div><p class="under">%%OVERLINE%%</p></body></html>
