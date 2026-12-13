@@ -11,7 +11,7 @@
 //   copy.json    the copy deck's words, {{PLACEHOLDERS}} filled here; copy.placeholder.json fills any missing key
 //   party.json   time, address, rsvp_by, dress, host_whatsapp, google_form; null shows as a visible placeholder
 // Nothing an invite reads is shared: its note, names and answers are inside its own page, never in a JSON beside it.
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, cpSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import os from 'node:os'
@@ -105,7 +105,7 @@ export function render(inv, version, S) {
   const parts = {
     TITLE: "New Year's Eve", OG_TITLE: esc(ogTitle), OG_DESC: esc(ogDesc), OG_URL: esc(url), OG_IMAGE: esc(url + 'og.jpg'),
     THEME: esc(dials.cloth), DIALS: Object.entries(dials).map(([k, v]) => `--${k}: ${v};`).join(' '), VERSION: version,
-    OVERLINE: esc(C.overline), FIT: fit.toFixed(2), FRONT: front, OPENING: html(C.opening, V), NOTE: noteHTML, SIGN: esc(C.note_signature),
+    OVERLINE: esc(C.overline), FIT: fit.toFixed(2), FRONT: front, OPENING: html(c('opening'), V), NOTE: noteHTML, SIGN: esc(C.note_signature),
     DOORS_CLASS: two ? ' two' : '', NAME_CLASS: two ? '' : ' one', NAME_A: esc(inv.names[0]), NAME_B: esc(inv.names[1] || ''), DOORS: two ? '<span class="door"></span><span class="door"></span>' : '<span class="door"></span>',
     HOOK: esc(c('hook')), IDEA: esc(c('idea')), DETAILS_LABEL: esc(C.details_label), DETAILS: details, RSVP: rsvp,
     DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
@@ -114,7 +114,7 @@ export function render(inv, version, S) {
   const own = path.join(dir, 'parts.cjs'), X = existsSync(own) ? createRequire(import.meta.url)(own)({ inv, C, P, V, two, c, esc, html, text, dials }) : {}
   Object.assign(parts, X.parts || {})
   // The font is cut to this page's own letters (Google Fonts' text=), so the first paint waits on a few KB, not a family.
-  const words = [...(X.words || []), ogTitle, C.overline, label, '&', note, C.note_signature, text(C.opening, V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
+  const words = [...(X.words || []), ogTitle, C.overline, label, '&', note, C.note_signature, text(c('opening'), V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
   const chars = [...new Set(words.join('').replace(/\s/g, ''))].sort().join('') + ' '
   const font = 'https://fonts.googleapis.com/css2?' + family + '&display=swap&text=' + encodeURIComponent(chars)
   parts.FONT_URL = esc(font)
@@ -215,6 +215,8 @@ async function main() {
     if (f.kind === 'version' && f.n !== CURRENT) { const og = path.join(path.dirname(f.file), 'og.jpg'); if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og }) }
   }
   await drawPreviews(draw)
+  // The rail and samples, mirrored into the private site folder so a tailnet server there shows the same studies (generated; replaced whole).
+  if (existsSync(PRIVATE)) { const to = path.join(PRIVATE, 'site', 'nye', 'versions'); rmSync(to, { recursive: true, force: true }); cpSync(path.join(ROOT, 'nye', 'versions'), to, { recursive: true }); console.log(`  mirrored nye/versions/ to ${to}`) }
   // The send list: each invite's link and its WhatsApp message, for Kahran. Private; rewritten by every build.
   const lines = ['# NYE 2026: links and messages', '', '_Written by `tools/nye/build.mjs` on every build. Edit guests.json or copy.json, not this file._', '']
   for (const f of files.filter((f) => f.kind === 'page')) lines.push(`## ${f.inv.names.join(' and ')}${f.inv.test ? ' (test guest)' : ''}`, '', f.r.url, '', '> ' + f.r.wa, '', `Note: ${f.r.note ? 'written' : '**missing**'}. Page: ${f.repo ? 'in the repo' : 'private build only'}.`, '')

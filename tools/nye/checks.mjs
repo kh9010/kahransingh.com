@@ -114,10 +114,18 @@ export const checks = {
 
   // Versions share no files: each study past the first carries its own test.mjs, and every version but the current
   // one draws its own preview beside its sample (the current one's preview is the invite page's, checked above).
-  'NYE: every study has its own 1200x630 preview and passes its own test': () => {
+  'NYE: every study loads its own faces, has its own 1200x630 preview and passes its own test': () => {
     const out = []
     for (const v of readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d))) {
       const bits = []
+      // Each face the version's CSS asks for first (a font-family or a --_face variable) is in the font its sample requests.
+      const css = readFileSync(path.join(HERE, 'versions', v, 'template.html'), 'utf8') + readFileSync(path.join(HERE, 'versions', v, 'og.html'), 'utf8')
+      const faces = [...new Set([...css.matchAll(/(?:font-family|--_\w+):\s*'([^']+)'/g)].map((m) => m[1]))]
+      const sample = readFileSync(path.join(NYE, 'versions', v, 'index.html'), 'utf8')
+      const asked = unesc((/href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]*)"/.exec(sample) || [])[1] || '')
+      const missing = faces.filter((f) => !asked.includes('family=' + f.replace(/ /g, '+')))
+      if (!faces.length || missing.length) throw new Error(`version ${v}: its sample does not load ${missing.join(', ') || 'any face of its own'}`)
+      bits.push(faces.join(' + '))
       if (v !== CURRENT) {
         const f = path.join(NYE, 'versions', v, 'og.jpg')
         if (!existsSync(f)) throw new Error(`version ${v}: no og.jpg beside its sample`)
