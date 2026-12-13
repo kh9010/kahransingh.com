@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="%%FONT_URL%%">
+<style>
+:root { %%DIALS%% }
+:root { --_w: 600px; }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { font-family: 'Instrument Serif', Georgia, serif; background: var(--night); color: var(--night-ink); position: relative; }
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.tickets { display: flex; flex-direction: column; gap: 26px; }
+.tickets.two { gap: 30px; }
+.ticket { position: relative; width: var(--_w); aspect-ratio: 1 / .7; }
+.tickets.two .ticket { aspect-ratio: 1 / .36; }
+.ticket[data-hue="1"] { --pc: var(--pair-1); } .ticket[data-hue="2"] { --pc: var(--pair-2); } .ticket[data-hue="3"] { --pc: var(--pair-3); }
+.ticket[data-hue="4"] { --pc: var(--pair-4); } .ticket[data-hue="5"] { --pc: var(--pair-5); } .ticket[data-hue="6"] { --pc: var(--pair-6); }
+.gone, .pen { display: none; }
+.piece { position: absolute; inset: 0; filter: drop-shadow(0 22px 24px rgb(0 0 0 / .4)); }
+.lip, .paper { position: absolute; inset: 0; display: block; }
+.lip { background: color-mix(in srgb, var(--pc), #fff var(--lip-mix)); }
+.paper { background: var(--pc); color: var(--ink); background-image: radial-gradient(130% 100% at 15% 0%, rgb(255 255 255 / .2), transparent 62%); }
+.spot { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
+.side-a .mine .spot { left: 0; right: calc(100% - (var(--at) - var(--tear-wander)) * 1%); }
+.side-b .mine .spot { right: 0; left: calc((var(--at) + var(--tear-wander)) * 1%); }
+.side-a { translate: calc(var(--_w) * (50 - var(--at) / 2) / 100) 0; }
+.side-b { translate: calc(var(--_w) * (var(--at) / 2 - 50) / 100) 0; }
+.side-a .mine .spot, .side-b .mine .spot { padding: 0 4%; }
+.name { font-size: min(140px, calc(var(--_w) * var(--name-fit) / var(--n))); line-height: .9; white-space: nowrap; }
+.tickets.two .name { font-size: min(110px, calc(var(--_w) * var(--name-fit) * .9 / var(--n))); }
+.over { font-style: italic; font-size: 32px; color: var(--night-dim); }
+</style></head>
+<body>
+<div class="card"><div class="tickets%%TICKETS_CLASS%%">%%TICKETS%%</div><p class="over">%%OVERLINE%%</p></div>
+</body></html>

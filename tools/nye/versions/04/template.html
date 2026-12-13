@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%OG_DESC%%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%%OG_TITLE%%">
+<meta property="og:description" content="%%OG_DESC%%">
+<meta property="og:url" content="%%OG_URL%%">
+<meta property="og:image" content="%%OG_IMAGE%%">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%OG_TITLE%%">
+<meta name="twitter:description" content="%%OG_DESC%%">
+<meta name="twitter:image" content="%%OG_IMAGE%%">
+<meta name="theme-color" content="%%THEME%%">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="%%FONT_URL%%" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="%%FONT_URL%%"></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H63H3KD6WQ"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-H63H3KD6WQ');</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root { %%DIALS%% }
+:root {
+  --_serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --_w: min(var(--ticket-vw), var(--ticket-max));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--night); }
+body {
+  font-family: var(--_serif); color: var(--night-ink); background: var(--night);
+  font-size: 1.2rem; line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+}
+::selection { background: var(--night-ink); color: var(--night); }
+main { display: flex; flex-direction: column; align-items: center; }
+
+/* the first screen: the date, the ticket, and once it is torn, why */
+.table {
+  width: 100%; min-height: var(--table-h); padding: 1.3rem 0 1.4rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1.2rem; text-align: center; overflow-x: clip;
+}
+.overline { font-style: italic; font-size: 1.02rem; color: var(--night-dim); }
+.tickets { width: var(--_w); display: grid; gap: 1.15rem; margin: auto 0; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.tickets:focus-visible { outline: 1.5px solid var(--night-ink); outline-offset: 10px; }
+.tickets.torn { cursor: default; }
+.ticket { position: relative; width: 100%; aspect-ratio: 1 / var(--ratio-one); }
+.tickets.two .ticket { aspect-ratio: 1 / var(--ratio-two); }
+.ticket[data-hue="1"] { --pc: var(--pair-1); } .ticket[data-hue="2"] { --pc: var(--pair-2); } .ticket[data-hue="3"] { --pc: var(--pair-3); }
+.ticket[data-hue="4"] { --pc: var(--pair-4); } .ticket[data-hue="5"] { --pc: var(--pair-5); } .ticket[data-hue="6"] { --pc: var(--pair-6); }
+.side-a { --dir: 1; } .side-b { --dir: -1; }
+.piece { position: absolute; inset: 0; filter: drop-shadow(0 16px 16px rgb(0 0 0 / .32)); }
+.lip, .paper { position: absolute; inset: 0; display: block; }
+.lip { background: color-mix(in srgb, var(--pc), #fff var(--lip-mix)); }
+.paper { background: var(--pc); color: var(--ink); background-image: radial-gradient(130% 100% at 15% 0%, rgb(255 255 255 / .2), transparent 62%); }
+.spot { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 5%; }
+.side-a .mine .spot, .side-b .gone .spot { left: 0; right: calc(100% - (var(--at) - var(--tear-wander)) * 1%); }
+.side-b .mine .spot, .side-a .gone .spot { right: 0; left: calc((var(--at) + var(--tear-wander)) * 1%); }
+.name { font-size: min(var(--name-max), calc(var(--_w) * var(--name-fit) / var(--n))); line-height: .9; letter-spacing: -.012em; white-space: nowrap; }
+.amp { font-style: italic; font-size: calc(var(--_w) * .2); line-height: .8; opacity: .55; }
+.blank { display: block; width: 62%; height: 1px; margin-top: .9rem; background: currentColor; opacity: .5; }
+.pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pen polyline { fill: none; stroke: var(--ink); stroke-opacity: var(--pen); stroke-width: 1.3; stroke-dasharray: 4 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* the tear: once, remembered. The other half goes; theirs moves to the edge of the screen, where the match's will meet it */
+.gone { transform-origin: calc(var(--at) * 1%) 0; }
+.tickets.hint .gone { animation: peek var(--hint-dur-ms) cubic-bezier(.4,0,.2,1); }
+@keyframes peek { 40% { transform: translate(calc(var(--dir) * var(--hint-px)), 0) rotate(calc(var(--dir) * .9deg)); } }
+.tickets.torn .gone { animation: rip var(--tear-ms) var(--tear-ease) forwards; pointer-events: none; }
+@keyframes rip {
+  20% { transform: translate(calc(var(--dir) * var(--hint-px) * 1.4), 2px) rotate(calc(var(--dir) * 1.4deg)); opacity: 1; }
+  70% { opacity: 1; }
+  to { transform: translate(calc(var(--dir) * 30vw), var(--gone-drop)) rotate(calc(var(--dir) * var(--gone-rot))); opacity: 0; }
+}
+.tickets.torn .pen { opacity: 0; transition: opacity calc(var(--fade-ms) * .5) ease; }
+.mine { transition: translate var(--settle-ms) var(--settle-ease) var(--settle-delay-ms); }
+@media (max-width: 600px) {
+  .tickets.torn .mine, html:not(.js) .mine { translate: calc(var(--dir) * ((100vw - var(--_w)) / 2 + var(--_w) * var(--reach))) 0; }
+}
+.reveal { display: grid; gap: .55rem; padding: 0 20px; max-width: 26rem; }
+.reveal h2 { font-weight: 400; font-style: italic; font-size: 1.9rem; line-height: 1.08; text-wrap: balance; }
+.reveal p { color: var(--night-dim); font-size: 1.08rem; line-height: 1.35; text-wrap: balance; }
+.js .tickets:not(.torn) ~ .reveal { opacity: 0; }
+.reveal { transition: opacity var(--hook-ms) ease var(--hook-delay-ms); }
+.instant .gone, html:not(.js) .gone, html:not(.js) .pen { display: none; }
+.instant .mine, .instant ~ .reveal, .instant .pen { transition: none; }
+.js .tickets.arriving { animation: arrive var(--arrive-ms) cubic-bezier(.2,.7,.2,1) var(--arrive-delay-ms) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
+
+/* the letter: theirs, in the hosts' voice */
+.letter { width: 100%; max-width: 30rem; padding: 3rem 22px 1rem; text-align: left; }
+.opening { font-size: 2.35rem; line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+.note { font-size: 1.24rem; line-height: 1.5; margin-top: 1.3rem; text-wrap: pretty; }
+.sign { font-style: italic; font-size: 1.4rem; margin-top: 1.4rem; text-align: right; }
+.idea { width: 100%; max-width: 30rem; padding: 1.6rem 22px 0; color: var(--night-dim); font-size: 1.12rem; text-wrap: pretty; }
+
+/* the details */
+section { width: 100%; padding: 3rem 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.label { font-style: italic; font-size: 1rem; color: var(--night-dim); margin-bottom: 1.3rem; }
+.rule { width: 2.4rem; height: 1px; background: color-mix(in srgb, var(--night-ink) 35%, transparent); margin: 0 auto 1.6rem; }
+.details dl { display: grid; gap: 1.2rem; }
+.details dt { font-style: italic; font-size: .98rem; color: var(--night-dim); }
+.details dd { font-size: 1.45rem; line-height: 1.25; }
+.ph { border-bottom: 1px dashed currentColor; opacity: .7; }
+
+/* the answer */
+.rsvp { padding-bottom: 2.4rem; }
+.rsvp h2 { font-weight: 400; font-style: italic; font-size: 1.9rem; line-height: 1.1; }
+.rsvp .by { color: var(--night-dim); font-size: 1.06rem; margin-top: .5rem; }
+.choices { display: grid; gap: .7rem; width: min(100%, 21rem); margin-top: 1.7rem; }
+.choice {
+  display: flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .6rem 1rem;
+  font: 400 1.38rem/1.2 var(--_serif); text-decoration: none; cursor: pointer; border-radius: 2px;
+  background: var(--night-ink); color: var(--night); border: 1px solid var(--night-ink); -webkit-tap-highlight-color: transparent;
+}
+.choice.alt { background: transparent; color: var(--night-ink); border-color: color-mix(in srgb, var(--night-ink) 38%, transparent); }
+.choice:active { transform: translateY(1px); }
+.choice:focus-visible, .skip:focus-visible, .change:focus-visible, textarea:focus-visible { outline: 2px solid var(--night-ink); outline-offset: 3px; }
+.after { font-size: 1.4rem; line-height: 1.3; max-width: 19em; font-style: italic; text-wrap: balance; }
+.q { display: grid; gap: .8rem; width: min(100%, 21rem); margin-top: 2rem; text-align: left; }
+.q label { font-style: italic; font-size: 1.15rem; text-align: center; }
+.q .field { display: grid; gap: .3rem; }
+.q .who { font-size: 1rem; font-style: italic; color: var(--night-dim); }
+textarea {
+  width: 100%; min-height: 4.6rem; resize: vertical; padding: .7rem .8rem; border-radius: 2px; border: 0;
+  background: var(--night-ink); color: var(--night); font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.row { display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: center; }
+.skip, .change {
+  background: none; border: 0; color: var(--night-dim); font: italic 1.12rem/1 var(--_serif); padding: .9rem .6rem; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+}
+.change { margin-top: 1.4rem; }
+[hidden] { display: none !important; }
+footer { padding: 2.4rem 16px calc(3rem + env(safe-area-inset-bottom)); text-align: center; }
+footer p { font-style: italic; font-size: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tickets.hint .gone { animation: none; }
+  .tickets.torn .gone { animation: fadeout var(--fade-ms) ease forwards; }
+  .mine { transition: none; }
+  .reveal { transition: opacity var(--fade-ms) ease; }
+  .js .tickets.arriving { animation: fadein var(--fade-ms) ease both; }
+}
+@keyframes fadein { from { opacity: 0; } }
+@keyframes fadeout { to { opacity: 0; } }
+</style>
+</head>
+<body>
+<main>
+<div class="table">
+  <p class="overline">%%OVERLINE%%</p>
+  <div class="tickets%%TICKETS_CLASS%% arriving" id="tickets" role="button" tabindex="0" aria-pressed="false" aria-label="%%TEAR_LABEL%%">
+  %%TICKETS%%
+  </div>
+  <div class="reveal" id="reveal">
+    <h2>%%HOOK%%</h2>
+    <p>%%HALF_LINE%%</p>
+  </div>
+</div>
+
+<div class="letter">
+  <p class="opening">%%OPENING%%</p>
+  %%NOTE%%
+  <p class="sign">%%SIGN%%</p>
+</div>
+<p class="idea">%%IDEA%%</p>
+
+<section class="details">
+  <div class="rule"></div>
+  <p class="label">%%DETAILS_LABEL%%</p>
+  <dl>%%DETAILS%%</dl>
+</section>
+
+%%RSVP%%
+
+<footer><div class="rule"></div><p>%%SIGN%%</p></footer>
+</main>
+<script type="application/json" id="d">%%DATA%%</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('d').textContent);
+  const root = document.documentElement, css = (k) => getComputedStyle(root).getPropertyValue('--' + k).trim();
+  const ms = (k) => parseFloat(css(k)) || 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const key = (k) => 'nye26:' + D.slug + ':' + k;
+  const get = (k) => { try { return JSON.parse(localStorage.getItem(key(k))) } catch { return null } };
+  const put = (k, v) => { try { v == null ? localStorage.removeItem(key(k)) : localStorage.setItem(key(k), JSON.stringify(v)) } catch {} };
+
+  // the ticket: arrives whole, the far half shifts on its line twice if left alone, tears once and stays torn
+  const t = document.getElementById('tickets');
+  let hints, peeks = 0;
+  const tear = (instant) => {
+    if (t.classList.contains('torn')) return;
+    clearTimeout(hints);
+    t.classList.remove('hint', 'arriving');
+    if (instant) t.classList.add('instant');
+    t.classList.add('torn'); t.setAttribute('aria-pressed', 'true'); t.removeAttribute('tabindex'); t.removeAttribute('role');
+    put('torn', 1);
+    if (!instant) try { gtag('event', 'nye_open') } catch {}
+  };
+  const peek = () => {
+    if (t.classList.contains('torn') || still) return;
+    t.classList.remove('hint'); void t.offsetWidth; t.classList.add('hint');
+    if (++peeks < 2) hints = setTimeout(peek, ms('hint-gap-ms'));
+  };
+  if (get('torn') || location.hash === '#open') tear(true);
+  else hints = setTimeout(peek, ms('hint-ms') + ms('arrive-delay-ms') + ms('arrive-ms'));
+  t.addEventListener('click', () => tear(false));
+  t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tear(false) } });
+
+  // the answer: one seam, sendRsvp; WhatsApp until a form is configured
+  const box = document.getElementById('rsvp');
+  if (!box) return;
+  const fill = (s, o) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in o ? o[k] : m));
+  const T = D.t;
+  const compose = (r) => {
+    let s = fill(T.reply, { NAMES: D.label, ANSWER: r.text });
+    for (const [who, talk] of Object.entries(r.talk || {})) if (talk.trim()) s += '\n' + fill(T.reply_talk, { WHO: D.names.length > 1 ? who : 'I', TALK: talk.trim() });
+    return s;
+  };
+  const waLink = (text) => 'https://wa.me/' + (D.host || '') + '?text=' + encodeURIComponent(text);
+  async function sendRsvp(r) {
+    try { gtag('event', 'nye_rsvp', { answer: r.answer }) } catch {}
+    if (D.form && D.form.id) {
+      const body = new URLSearchParams(), e = D.form.entries || {};
+      const vals = { slug: D.slug, names: D.label, answer: r.answer, coming: r.coming.join(', '), talk: Object.entries(r.talk || {}).map(([w, t]) => w + ': ' + t).join(' | ') };
+      for (const k in e) if (e[k]) body.append(e[k], vals[k] || '');
+      try { await fetch('https://docs.google.com/forms/d/e/' + D.form.id + '/formResponse', { method: 'POST', mode: 'no-cors', body }); return } catch {}
+    }
+    location.href = waLink(compose(r));
+  }
+
+  const st = (name) => { for (const el of box.querySelectorAll('.st')) el.hidden = !el.classList.contains(name); box.dataset.state = name; };
+  const doneText = (r) => r.answer === 'no' ? T.after_no : r.sent ? T.after_question : (r.coming.length > 1 ? T.after_yes_couple : T.after_yes);
+  const finish = (r) => {
+    put('reply', r);
+    box.querySelector('.st.done .after').textContent = doneText(r);
+    st('done');
+    sendRsvp(r);
+  };
+  let pending = null;
+  const ask = (coming) => {
+    pending = { answer: coming.length === D.names.length ? 'yes' : 'one', coming };
+    const q = box.querySelector('.st.yes');
+    q.querySelector('.after').textContent = coming.length > 1 ? T.after_yes_couple : T.after_yes;
+    for (const f of q.querySelectorAll('.field')) f.hidden = !coming.includes(f.dataset.who);
+    st('yes');
+  };
+  box.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]');
+    if (a) {
+      e.preventDefault();
+      if (a.dataset.a === 'yes') ask(D.names.slice());
+      else if (a.dataset.a === 'one') st('one');
+      else finish({ answer: 'no', coming: [], text: T.answer_no });
+      return;
+    }
+    const who = e.target.closest('[data-who-pick]');
+    if (who) { ask([who.dataset.whoPick]); return; }
+    if (e.target.closest('.skip')) { submit(false); return; }
+    if (e.target.closest('.change')) { put('reply', null); st('ask'); box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }
+  });
+  const submit = (withTalk) => {
+    const r = pending; if (!r) return;
+    r.talk = {};
+    if (withTalk) for (const w of r.coming) { const x = box.querySelector(`.field[data-who="${w}"] textarea`); if (x && x.value.trim()) r.talk[w] = x.value.trim(); }
+    r.sent = withTalk && Object.keys(r.talk).length > 0;
+    r.text = r.answer === 'yes' ? T.answer_yes : fill(T.partial, { NAME: r.coming[0] });
+    finish(r);
+  };
+  box.querySelector('form.q').addEventListener('submit', (e) => { e.preventDefault(); submit(true); });
+  const prior = get('reply');
+  if (prior) { box.querySelector('.st.done .after').textContent = doneText(prior); st('done'); }
+})();
+</script>
+<script>if (/[?&]tune\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const s = document.createElement('script'); s.src = '/tools/nye/versions/%%VERSION%%/tune.js'; document.body.append(s); }</script>
+</body>
+</html>

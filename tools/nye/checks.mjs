@@ -94,7 +94,8 @@ export const checks = {
       const tpl = readFileSync(path.join(HERE, 'versions', v, 'template.html'), 'utf8') + readFileSync(path.join(HERE, 'versions', v, 'og.html'), 'utf8')
       const js = /<script>\n\(\(\) => \{[\s\S]*?<\/script>/.exec(tpl)?.[0] || ''
       for (const k of Object.keys(d)) {
-        if (!tpl.includes(`var(--${k})`) && !js.includes(`ms('${k}')`)) throw new Error(`version ${v}: dial ${k} is read nowhere`)
+        const own = existsSync(path.join(HERE, 'versions', v, 'parts.cjs')) ? readFileSync(path.join(HERE, 'versions', v, 'parts.cjs'), 'utf8') : ''
+        if (!tpl.includes(`var(--${k})`) && !js.includes(`ms('${k}')`) && !own.includes(`D['${k}']`)) throw new Error(`version ${v}: dial ${k} is read nowhere`)
         dials++
       }
       const sample = readFileSync(path.join(NYE, 'versions', v, 'index.html'), 'utf8')

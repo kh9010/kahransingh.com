@@ -43,5 +43,8 @@
   "overline": "31 December 2026",
   "wa_reply": "Hi Kahran and Gourav, it's {{NAMES}}. {{ANSWER}}",
   "wa_reply_talk": "One thing {{WHO}} could talk about for an hour: {{TALK}}",
-  "wa_answer_partial": "Just {{NAME}} is coming."
+  "wa_answer_partial": "Just {{NAME}} is coming.",
+  "half_line": "Someone coming on the 31st is holding the other half.",
+  "half_line_couple": "Two people coming on the 31st are holding the other halves.",
+  "tear_label": "Tear along the line"
 }

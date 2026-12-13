@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSy
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import os from 'node:os'
+import { createRequire } from 'node:module'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
@@ -109,8 +110,11 @@ export function render(inv, version, S) {
     HOOK: esc(c('hook')), IDEA: esc(c('idea')), DETAILS_LABEL: esc(C.details_label), DETAILS: details, RSVP: rsvp,
     DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
   }
+  // A version may add its own tokens and words for the font cut: versions/NN/parts.cjs, (ctx) => {parts, words}.
+  const own = path.join(dir, 'parts.cjs'), X = existsSync(own) ? createRequire(import.meta.url)(own)({ inv, C, P, V, two, c, esc, html, text, dials }) : {}
+  Object.assign(parts, X.parts || {})
   // The font is cut to this page's own letters (Google Fonts' text=), so the first paint waits on a few KB, not a family.
-  const words = [ogTitle, C.overline, label, '&', note, C.note_signature, text(C.opening, V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
+  const words = [...(X.words || []), ogTitle, C.overline, label, '&', note, C.note_signature, text(C.opening, V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
   const chars = [...new Set(words.join('').replace(/\s/g, ''))].sort().join('') + ' '
   const font = 'https://fonts.googleapis.com/css2?' + family + '&display=swap&text=' + encodeURIComponent(chars)
   parts.FONT_URL = esc(font)
