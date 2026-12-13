@@ -1,0 +1,117 @@
+// The New Year's Eve invitations' rulings, as checks verify.mjs runs one by one (each returns its PASS detail or throws).
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+import os from 'node:os'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(HERE, '../..')
+const NYE = path.join(ROOT, 'nye')
+const PRIVATE = process.env.NYE_DIR || path.join(os.homedir(), 'Sync/pending-work/nye-2026')
+const pages = (d = NYE) => readdirSync(d).flatMap((f) => { const p = path.join(d, f); return statSync(p).isDirectory() ? pages(p) : f.endsWith('.html') ? [p] : [] })
+const invitePages = () => readdirSync(NYE).filter((d) => d !== 'versions' && existsSync(path.join(NYE, d, 'index.html')))
+const tracked = () => spawnSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\n').filter(Boolean)
+const meta = (h, attr, name) => (new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`).exec(h) || [])[1]
+const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+
+export const checks = {
+  'NYE: every invitation page is noindex, nofollow and carries the Analytics tag': () => {
+    const all = pages()
+    for (const p of all) {
+      const h = readFileSync(p, 'utf8')
+      if (!/<meta name="robots" content="noindex, nofollow">/.test(h)) throw new Error(`${path.relative(ROOT, p)} has no noindex, nofollow`)
+      if (!/G-H63H3KD6WQ/.test(h)) throw new Error(`${path.relative(ROOT, p)} has no Analytics tag`)
+    }
+    return `${all.length} pages under nye/`
+  },
+
+  'NYE: the guest list stays out of the repo, and no guest can fetch another\'s': () => {
+    const files = tracked()
+    const bad = files.filter((f) => /(^|\/)(guests|party|copy)\.json$/.test(f) || (f.startsWith('nye/') && /\.json$/.test(f)))
+    if (bad.length) throw new Error('tracked: ' + bad.join(', '))
+    if (readdirSync(NYE).some((f) => /\.json$/.test(f))) throw new Error('a JSON under nye/')
+    const shared = pages().flatMap((p) => [...readFileSync(p, 'utf8').matchAll(/(?:src|href)="(\/nye\/[^"]*\.(?:json|js))"/g)].map((m) => m[1]))
+    if (shared.length) throw new Error('a page loads a shared file: ' + shared.join(', '))
+    let real = 0, held = 0
+    const gp = path.join(PRIVATE, 'guests.json')
+    if (existsSync(gp)) {
+      const invites = JSON.parse(readFileSync(gp, 'utf8')).invites
+      const secret = invites.filter((i) => !i.test)
+      const text = files.filter((f) => /\.(html|js|mjs|cjs|json|md|txt|xml)$/.test(f) && existsSync(path.join(ROOT, f))).map((f) => [f, readFileSync(path.join(ROOT, f), 'utf8')])
+      for (const i of secret) {
+        const inRepo = existsSync(path.join(NYE, i.slug))
+        if (inRepo && !(i.note || '').trim()) throw new Error(`a real invite's page is in the repo before its note is written (${i.slug.replace(/-[a-z0-9]{6}$/, '-…')})`)
+        if (inRepo) { real++; continue }
+        held++
+        for (const [f, t] of text) if (t.includes(i.slug)) throw new Error(`${f} carries an unpublished invite's link`)
+      }
+    }
+    return `no guests, party or copy JSON tracked, no JSON under nye/, no page loads a shared file; ${invitePages().length} invite page(s) in the repo (${real} real), ${held} real invite(s) held back${existsSync(gp) ? '' : ' (private guest list not on this machine: slug sweep skipped)'}`
+  },
+
+  'NYE: each invitation carries its own link preview': () => {
+    const names = invitePages()
+    if (!names.length) throw new Error('no invite page under nye/')
+    for (const slug of names) {
+      const h = readFileSync(path.join(NYE, slug, 'index.html'), 'utf8')
+      const d = JSON.parse(/<script type="application\/json" id="d">([\s\S]*?)<\/script>/.exec(h)[1])
+      const t = unesc(meta(h, 'property', 'og:title') || ''), desc = meta(h, 'property', 'og:description'), img = meta(h, 'property', 'og:image'), url = meta(h, 'property', 'og:url')
+      if (!d.names.every((n) => t.includes(n))) throw new Error(`${slug}: og:title "${t}" does not name ${d.label}`)
+      if (!desc) throw new Error(`${slug}: no og:description`)
+      if (!url || !url.endsWith(`/nye/${slug}/`)) throw new Error(`${slug}: og:url is ${url}`)
+      if (img !== url + 'og.jpg' || !/^https:\/\//.test(img)) throw new Error(`${slug}: og:image is ${img}`)
+      const f = path.join(NYE, slug, 'og.jpg')
+      if (!existsSync(f)) throw new Error(`${slug}: og.jpg missing`)
+      const b = readFileSync(f)
+      if (b.length >= 300 * 1024) throw new Error(`${slug}: og.jpg is ${b.length} bytes, over 300 KB`)
+      let i = 2, w = 0, hgt = 0
+      while (i < b.length) { const m = b[i + 1], len = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) { hgt = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break } i += 2 + len }
+      if (w !== 1200 || hgt !== 630) throw new Error(`${slug}: og.jpg is ${w}x${hgt}, not 1200x630`)
+      const title = (/<title>([^<]*)<\/title>/.exec(h) || [])[1] || ''
+      if (d.names.some((n) => title.includes(n))) throw new Error(`${slug}: the tab title names the guest (it is sent to Analytics)`)
+    }
+    return `${names.length} invite page(s): og:title names the guests, og:description, og:url, og:image a 1200x630 JPEG under 300 KB beside it`
+  },
+
+  'NYE: nothing on the site leads to /nye/, and it is not in the sitemap': () => {
+    const hits = tracked().filter((f) => !f.startsWith('nye/') && !f.startsWith('tools/nye/') && f !== 'HANDOFF.md' && /\.(html|js|xml|txt|json)$/.test(f) && existsSync(path.join(ROOT, f)) && /["'(]\/nye\/|kahransingh\.com\/nye/.test(readFileSync(path.join(ROOT, f), 'utf8')))
+    if (hits.length) throw new Error('links to /nye/ from ' + hits.join(', '))
+    if (/\/nye/.test(readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8'))) throw new Error('sitemap.xml lists /nye/')
+    if (/nye/i.test(readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'))) throw new Error('robots.txt names nye (a Disallow would hide the noindex)')
+    return 'no page, script or sitemap entry outside nye/ points at it; robots.txt leaves it to the noindex'
+  },
+
+  'NYE: the committed pages are the build\'s, and every dial is read': () => {
+    // The pages are built from the private folder; without it (another machine) a rebuild would use the fallbacks and differ.
+    const own = existsSync(path.join(PRIVATE, 'guests.json'))
+    const r = own ? spawnSync(process.execPath, [path.join(HERE, 'build.mjs'), '--check'], { cwd: ROOT, encoding: 'utf8' }) : { status: 0, stdout: '' }
+    if (r.status !== 0) throw new Error((r.stdout + r.stderr).trim().split('\n').pop())
+    let dials = 0
+    for (const v of readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d))) {
+      const d = JSON.parse(readFileSync(path.join(HERE, 'versions', v, 'defaults.json'), 'utf8'))
+      const tpl = readFileSync(path.join(HERE, 'versions', v, 'template.html'), 'utf8') + readFileSync(path.join(HERE, 'versions', v, 'og.html'), 'utf8')
+      const js = /<script>\n\(\(\) => \{[\s\S]*?<\/script>/.exec(tpl)?.[0] || ''
+      for (const k of Object.keys(d)) {
+        if (!tpl.includes(`var(--${k})`) && !js.includes(`ms('${k}')`)) throw new Error(`version ${v}: dial ${k} is read nowhere`)
+        dials++
+      }
+      const sample = readFileSync(path.join(NYE, 'versions', v, 'index.html'), 'utf8')
+      for (const [k, x] of Object.entries(d)) if (!sample.includes(`--${k}: ${x};`)) throw new Error(`version ${v}: the sample page does not carry ${k} = ${x}`)
+      if (/\b\d{3,4}ms\b|setTimeout\([^,]+,\s*\d{3,}/.test(js)) throw new Error(`version ${v}: a timing in the script that is not a dial`)
+    }
+    return `${own ? (r.stdout.trim().match(/ok (\d+)/) || [])[1] + ' committed pages equal a fresh build' : 'rebuild comparison skipped (private folder not on this machine)'}; ${dials} dials, each read by the page and carried by its sample`
+  },
+
+  'NYE: the test guest\'s page unfolds once, honours reduced motion, and answers on WhatsApp': () => {
+    const r = spawnSync(process.execPath, [path.join(HERE, 'test.mjs')], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, SHOTS: '' } })
+    const oks = (r.stdout.match(/^ok /gm) || []).length
+    if (r.status !== 0) throw new Error(r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ') || (r.stdout + r.stderr).trim())
+    return `${oks} checks at 390x844 and 360x740`
+  },
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const only = process.env.ONLY || ''
+  for (const [name, fn] of Object.entries(checks)) { if (only && !name.includes(only)) continue; try { console.log(`PASS ${name}: ${fn()}`) } catch (e) { console.log(`FAIL ${name}: ${e.message}`); process.exitCode = 1 } }
+}

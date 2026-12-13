@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>New Year's Eve</title>
+<meta name="description" content="Thursday 31 December, Bangalore. We've picked one person for you to meet.">
+<meta name="theme-color" content="#1c2440">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&amp;display=swap&amp;text=%26'%2C.0123456789%3A%3B%3FABCDEFGHIJKLMNOPRSTWY%5B%5Dabcdefghiklmnoprstuvwy%7B%7D%E2%80%98%E2%80%99%20" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&amp;display=swap&amp;text=%26'%2C.0123456789%3A%3B%3FABCDEFGHIJKLMNOPRSTWY%5B%5Dabcdefghiklmnoprstuvwy%7B%7D%E2%80%98%E2%80%99%20"></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H63H3KD6WQ"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-H63H3KD6WQ');</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root { --cloth: #1c2440; --lamp: #33406a; --weave: 0.05; --paper: #f4f2ec; --ink: #1c2440; --cloth-ink: #ece7dc; --cloth-dim: #a4a9bc; --card-vw: 86vw; --card-max: 348px; --card-ratio: 0.6; --name-max: 3.3rem; --name-max-one: 4.4rem; --name-fit: 1.75; --note-size: 1.06rem; --door-w: 0.56; --door-tilt: 5deg; --arrive-ms: 900ms; --arrive-delay-ms: 120ms; --hint-ms: 2400ms; --hint-gap-ms: 5000ms; --hint-deg: 16deg; --hint-dur-ms: 1100ms; --open-ms: 1250ms; --open-ease: cubic-bezier(.32,.72,.18,1); --inside-delay-ms: 380ms; --fade-ms: 420ms; }
+:root {
+  --_serif: 'Bodoni Moda', 'Bodoni 72', Didot, 'Noto Serif Display', Georgia, serif;
+  --_card-w: min(var(--card-vw), var(--card-max));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--cloth); }
+body {
+  font-family: var(--_serif); font-optical-sizing: auto; color: var(--cloth-ink);
+  font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  background-color: var(--cloth);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / var(--weave)) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / var(--weave)) 0 1px, transparent 1px 3px);
+  overflow-x: hidden;
+}
+::selection { background: var(--paper); color: var(--ink); }
+main { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+/* the table: the place card in a pool of lamplight */
+.table {
+  width: 100%; min-height: 100svh; padding: 1.4rem 16px 1rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1.2rem;
+  background: radial-gradient(ellipse 85% 50% at 50% 48%, color-mix(in srgb, var(--lamp) 70%, transparent), transparent 72%);
+}
+.overline { font-style: italic; font-size: .82rem; letter-spacing: .02em; color: var(--cloth-dim); }
+.card {
+  width: var(--_card-w); display: grid; grid-template-rows: 1fr 1fr; perspective: 1500px; perspective-origin: 50% 50%;
+  margin: auto 0; transition: translate var(--open-ms) var(--open-ease);
+}
+.js .card:not(.open) { translate: 0 -25%; }
+.inside, .leaf { grid-row: 2; grid-column: 1; }
+.inside {
+  min-height: calc(var(--_card-w) * var(--card-ratio)); background: var(--paper); color: var(--ink);
+  padding: 1.35rem 1.4rem 1.2rem; text-align: left; border-radius: 0 0 2px 2px;
+  box-shadow: 0 1px 0 rgb(0 0 0 / .08), 0 18px 34px -14px rgb(0 0 0 / .55);
+  display: flex; flex-direction: column; justify-content: center; gap: .8rem;
+  background-image: linear-gradient(to bottom, rgb(0 0 0 / .07), transparent 9px);
+}
+.inside .note { font-size: var(--note-size); line-height: 1.62; text-wrap: pretty; font-variation-settings: 'opsz' 11; }
+.inside .sign { font-style: italic; font-size: 1.12rem; text-align: right; }
+.leaf {
+  position: relative; display: block; width: 100%; border: 0; padding: 0; background: none; color: inherit; font: inherit;
+  cursor: pointer; transform-origin: 50% 0; transform-style: preserve-3d; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--open-ms) var(--open-ease);
+}
+.leaf:focus-visible { outline: 2px solid var(--cloth-ink); outline-offset: 6px; }
+.face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--paper); color: var(--ink); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  padding: 1.2rem 1.1rem;
+}
+.front { box-shadow: 0 1px 0 rgb(0 0 0 / .08), 0 18px 34px -14px rgb(0 0 0 / .55); border-radius: 2px 2px 0 0; }
+.front::before { content: ""; position: absolute; inset: 9px; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); pointer-events: none; }
+.front::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+.back { transform: rotateX(180deg); border-radius: 2px 2px 0 0; box-shadow: 0 -1px 0 rgb(0 0 0 / .05); background-image: linear-gradient(to top, rgb(0 0 0 / .06), transparent 9px); }
+.name {
+  font-style: italic; font-weight: 400; line-height: .98; letter-spacing: -.01em;
+  font-size: min(var(--name-max), calc(var(--_card-w) * var(--name-fit) / var(--fit)));
+}
+.name.one { font-size: min(var(--name-max-one), calc(var(--_card-w) * var(--name-fit) / var(--fit))); }
+.name span { display: block; }
+.name .amp { font-size: .42em; line-height: 1.25; opacity: .72; }
+.opening { font-style: italic; font-size: 1.42rem; line-height: 1.28; max-width: 15em; text-wrap: balance; }
+
+/* the unfold: the leaf turns up on its top edge; once only, remembered */
+.card.open .leaf { transform: rotateX(-180deg); cursor: default; }
+.card.open .front::after { animation: shade var(--open-ms) var(--open-ease); }
+@keyframes shade { 45% { opacity: .16; } }
+.js .card:not(.open) .inside > * { opacity: 0; }
+.inside > * { transition: opacity calc(var(--open-ms) * .5) ease var(--inside-delay-ms); }
+.card.instant, .card.instant .leaf, .card.instant .inside > * { transition: none; animation: none; }
+.card.hint .leaf { animation: peek var(--hint-dur-ms) cubic-bezier(.4,0,.2,1); }
+@keyframes peek { 40% { transform: rotateX(calc(var(--hint-deg) * -1)); } }
+.js .card.arriving { animation: arrive var(--arrive-ms) cubic-bezier(.2,.7,.2,1) var(--arrive-delay-ms) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-10px); } }
+html:not(.js) .leaf { transform: rotateX(-180deg); }
+
+/* the game: their door card(s), face down */
+section { width: 100%; padding: 2.8rem 16px; display: flex; flex-direction: column; align-items: center; }
+.doors { position: relative; width: var(--_card-w); height: calc(var(--_card-w) * var(--door-w) * .64 + 2.6rem); margin-bottom: 1.6rem; }
+.door {
+  position: absolute; left: 50%; top: .8rem; width: calc(var(--_card-w) * var(--door-w)); aspect-ratio: 1 / .64;
+  translate: -50% 0; rotate: calc(var(--door-tilt) * -.6); background: var(--paper); border-radius: 3px;
+  box-shadow: 0 14px 26px -12px rgb(0 0 0 / .6);
+}
+.door::before {
+  content: ""; position: absolute; inset: 9px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink) 26%, transparent) 0 .7px, transparent .7px 5px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--ink) 26%, transparent) 0 .7px, transparent .7px 5px);
+}
+.door::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 26%; aspect-ratio: 1; translate: -50% -50%; rotate: 45deg;
+  background: var(--paper); border: 1px solid color-mix(in srgb, var(--ink) 42%, transparent); box-shadow: 0 0 0 5px var(--paper);
+}
+.doors.two .door:first-child { translate: calc(-50% - 2.2rem) 0; rotate: calc(var(--door-tilt) * -1); }
+.doors.two .door:last-child { translate: calc(-50% + 2.2rem) .7rem; rotate: var(--door-tilt); }
+h2 { font-weight: 400; font-style: italic; font-size: 1.6rem; line-height: 1.24; max-width: 17em; text-wrap: balance; }
+.idea { margin-top: 1.1rem; max-width: 30em; color: var(--cloth-dim); text-wrap: pretty; }
+.idea, .details dd, .by, .after { font-variation-settings: 'opsz' 12; }
+
+/* the details */
+.label { font-style: italic; font-size: .9rem; color: var(--cloth-dim); margin-bottom: 1.4rem; }
+.rule { width: 2.4rem; height: 1px; background: color-mix(in srgb, var(--cloth-ink) 35%, transparent); margin: 0 auto 1.6rem; }
+.details dl { display: grid; gap: 1.25rem; }
+.details dt { font-style: italic; font-size: .86rem; color: var(--cloth-dim); }
+.details dd { font-size: 1.22rem; line-height: 1.35; }
+.ph { border-bottom: 1px dashed currentColor; opacity: .7; }
+
+/* the answer */
+.rsvp { padding-bottom: 2.4rem; }
+.rsvp .by { color: var(--cloth-dim); font-size: .95rem; margin-top: .5rem; }
+.choices { display: grid; gap: .7rem; width: min(100%, 21rem); margin-top: 1.7rem; }
+.choice {
+  display: flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .6rem 1rem;
+  font: italic 400 1.22rem/1.2 var(--_serif); text-decoration: none; cursor: pointer; border-radius: 2px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--paper);
+  box-shadow: 0 10px 22px -14px rgb(0 0 0 / .7); -webkit-tap-highlight-color: transparent;
+  transition: transform .2s cubic-bezier(.4,0,.2,1), background-color .2s;
+}
+.choice.alt { background: transparent; color: var(--cloth-ink); border-color: color-mix(in srgb, var(--cloth-ink) 38%, transparent); box-shadow: none; }
+.choice:active { transform: translateY(1px) scale(.995); }
+.choice:focus-visible, .skip:focus-visible, .change:focus-visible, textarea:focus-visible { outline: 2px solid var(--cloth-ink); outline-offset: 3px; }
+.after { font-size: 1.22rem; line-height: 1.45; max-width: 19em; font-style: italic; text-wrap: balance; }
+.q { display: grid; gap: .8rem; width: min(100%, 21rem); margin-top: 2rem; text-align: left; }
+.q label { font-style: italic; font-size: 1.02rem; text-align: center; }
+.q .field { display: grid; gap: .3rem; }
+.q .who { font-size: .9rem; font-style: italic; color: var(--cloth-dim); text-align: left; }
+textarea {
+  width: 100%; min-height: 4.6rem; resize: vertical; padding: .7rem .8rem; border-radius: 2px; border: 0;
+  background: color-mix(in srgb, var(--paper) 94%, transparent); color: var(--ink);
+  font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.row { display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: center; }
+.skip, .change {
+  background: none; border: 0; color: var(--cloth-dim); font: italic 1rem/1 var(--_serif); padding: .9rem .6rem; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+}
+.change { margin-top: 1.4rem; }
+[hidden] { display: none !important; }
+
+footer { padding: 2.6rem 16px calc(3rem + env(safe-area-inset-bottom)); }
+footer p { font-style: italic; font-size: 1.05rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .leaf, .inside > * { transition: none; }
+  .card.hint .leaf { animation: none; }
+  .js .card.arriving { animation: fadein var(--fade-ms) ease both; }
+  .card.open .front::after { animation: none; }
+  .card.fading { animation: fadein var(--fade-ms) ease both; }
+  .choice { transition: none; }
+}
+@keyframes fadein { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<main>
+<div class="table">
+  <p class="overline">31 December 2026</p>
+  <div class="card arriving" id="card">
+    <button class="leaf" type="button" aria-expanded="false" aria-controls="inside">
+      <span class="face front"><span class="name" style="--fit: 5.00"><span>Asha</span><span class="amp">&amp;</span><span>Rohan</span></span></span>
+      <span class="face back"><span class="opening">Asha and Rohan, come and see the year out with us.</span></span>
+    </button>
+    <div class="inside" id="inside"><p class="note">We’ve been saying ‘we should do something’ for three years now, and this is it. You two were among the first names on the list, and the evening wouldn’t be the same without you. Come hungry; stay late.</p><p class="sign">Kahran and Gourav</p></div>
+  </div>
+</div>
+
+<section class="game">
+  <div class="doors two" aria-hidden="true"><span class="door"></span><span class="door"></span></div>
+  <h2>We’ve picked one person for each of you to meet. You’ll have to find them.</h2>
+  <p class="idea">We’ve matched each of you with someone else who’s coming. People we think you’ll really like, and probably wouldn’t have met on your own. At the door you’ll each get a card with a few clues.</p>
+</section>
+
+<section class="details">
+  <div class="rule"></div>
+  <p class="label">The details</p>
+  <dl><dt>When</dt><dd>Thursday 31 December, <span class="ph">[time]</span></dd><dt>Where</dt><dd><span class="ph">[address]</span>, Bangalore</dd></dl>
+</section>
+
+<section class="rsvp" id="rsvp" data-state="ask">
+  <div class="rule"></div>
+  <div class="st ask">
+    <h2>Can you both come?</h2>
+    <p class="by">Let us know by <span class="ph">[26 December]</span>.</p>
+    <div class="choices">
+      <a class="choice" data-a="yes" href="https://wa.me/?text=Hi%20Kahran%20and%20Gourav%2C%20it's%20Asha%20and%20Rohan.%20We%E2%80%99ll%20both%20be%20there.">We’ll both be there</a>
+      <a class="choice alt" data-a="one" href="https://wa.me/?text=Hi%20Kahran%20and%20Gourav%2C%20it's%20Asha%20and%20Rohan.%20Just%20one%20of%20us.">Just one of us</a>
+      <a class="choice alt" data-a="no" href="https://wa.me/?text=Hi%20Kahran%20and%20Gourav%2C%20it's%20Asha%20and%20Rohan.%20We%20can%E2%80%99t%20make%20it.">We can’t make it</a>
+    </div>
+  </div>
+  <div class="st one" hidden>
+    <p class="after">Got it. Tell us which of you is coming, so we match the right person.</p>
+    <div class="choices"><button class="choice" type="button" data-who-pick="Asha">Asha</button><button class="choice" type="button" data-who-pick="Rohan">Rohan</button></div>
+  </div>
+  <div class="st yes" hidden>
+    <p class="after"></p>
+    <form class="q">
+      <label>One thing you could talk about for an hour.</label>
+      <div class="field" data-who="Asha"><p class="who">Asha</p><textarea name="talk-Asha" rows="3" maxlength="400" aria-label="One thing you could talk about for an hour. Asha"></textarea></div><div class="field" data-who="Rohan"><p class="who">Rohan</p><textarea name="talk-Rohan" rows="3" maxlength="400" aria-label="One thing you could talk about for an hour. Rohan"></textarea></div>
+      <div class="row"><button class="choice" type="submit">Send</button><button class="skip" type="button">Skip</button></div>
+    </form>
+  </div>
+  <div class="st done" hidden>
+    <p class="after"></p>
+    <button class="change" type="button">Change my answer</button>
+  </div>
+</section>
+
+<footer><div class="rule"></div><p>Kahran and Gourav</p></footer>
+</main>
+<script type="application/json" id="d">{"slug":"asha-rohan-ehp6u6","names":["Asha","Rohan"],"label":"Asha and Rohan","host":"","form":null,"t":{"reply":"Hi Kahran and Gourav, it's {{NAMES}}. {{ANSWER}}","reply_talk":"One thing {{WHO}} could talk about for an hour: {{TALK}}","partial":"Just {{NAME}} is coming.","answer_yes":"We’ll both be there.","answer_no":"We can’t make it.","after_yes":"We’re really glad. We’ll see you on the 31st. So will someone you haven’t met yet.","after_yes_couple":"We’re really glad. We’ll see you both on the 31st. So will two people you haven’t met yet.","after_question":"Got it. See you on the 31st.","after_no":"We’ll miss you. If anything changes before [26 December], come back and tell us."}}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('d').textContent);
+  const root = document.documentElement, css = (k) => getComputedStyle(root).getPropertyValue('--' + k).trim();
+  const ms = (k) => parseFloat(css(k)) || 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const key = (k) => 'nye26:' + D.slug + ':' + k;
+  const get = (k) => { try { return JSON.parse(localStorage.getItem(key(k))) } catch { return null } };
+  const put = (k, v) => { try { v == null ? localStorage.removeItem(key(k)) : localStorage.setItem(key(k), JSON.stringify(v)) } catch {} };
+
+  // the card: arrives, peeks twice if left alone, unfolds once and stays unfolded on every later visit
+  const card = document.getElementById('card'), leaf = card.querySelector('.leaf');
+  const open = (instant) => {
+    if (card.classList.contains('open')) return;
+    clearTimeout(hints);
+    card.classList.remove('hint', 'arriving');
+    if (instant) card.classList.add('instant');
+    if (still && !instant) { card.classList.add('fading'); }
+    card.classList.add('open'); leaf.setAttribute('aria-expanded', 'true'); leaf.tabIndex = -1;
+    put('open', 1);
+    if (!instant) try { gtag('event', 'nye_open') } catch {}
+  };
+  let hints, peeks = 0;
+  const peek = () => {
+    if (card.classList.contains('open') || still) return;
+    card.classList.remove('hint'); void card.offsetWidth; card.classList.add('hint');
+    if (++peeks < 2) hints = setTimeout(peek, ms('hint-gap-ms'));
+  };
+  if (get('open') || location.hash === '#open') open(true);
+  else hints = setTimeout(peek, ms('hint-ms') + ms('arrive-delay-ms') + ms('arrive-ms'));
+  leaf.addEventListener('click', () => open(false));
+
+  // the answer: one seam, sendRsvp; WhatsApp until a form is configured
+  const box = document.getElementById('rsvp');
+  if (!box) return;
+  const fill = (s, o) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in o ? o[k] : m));
+  const T = D.t;
+  const compose = (r) => {
+    let s = fill(T.reply, { NAMES: D.label, ANSWER: r.text });
+    for (const [who, talk] of Object.entries(r.talk || {})) if (talk.trim()) s += '\n' + fill(T.reply_talk, { WHO: D.names.length > 1 ? who : 'I', TALK: talk.trim() });
+    return s;
+  };
+  const waLink = (text) => 'https://wa.me/' + (D.host || '') + '?text=' + encodeURIComponent(text);
+  async function sendRsvp(r) {
+    try { gtag('event', 'nye_rsvp', { answer: r.answer }) } catch {}
+    if (D.form && D.form.id) {
+      const body = new URLSearchParams(), e = D.form.entries || {};
+      const vals = { slug: D.slug, names: D.label, answer: r.answer, coming: r.coming.join(', '), talk: Object.entries(r.talk || {}).map(([w, t]) => w + ': ' + t).join(' | ') };
+      for (const k in e) if (e[k]) body.append(e[k], vals[k] || '');
+      try { await fetch('https://docs.google.com/forms/d/e/' + D.form.id + '/formResponse', { method: 'POST', mode: 'no-cors', body }); return } catch {}
+    }
+    location.href = waLink(compose(r));
+  }
+
+  const st = (name) => { for (const el of box.querySelectorAll('.st')) el.hidden = !el.classList.contains(name); box.dataset.state = name; };
+  const doneText = (r) => r.answer === 'no' ? T.after_no : r.sent ? T.after_question : (r.coming.length > 1 ? T.after_yes_couple : T.after_yes);
+  const finish = (r) => {
+    put('reply', r);
+    box.querySelector('.st.done .after').textContent = doneText(r);
+    st('done');
+    sendRsvp(r);
+  };
+  let pending = null;
+  const ask = (coming) => {
+    pending = { answer: coming.length === D.names.length ? 'yes' : 'one', coming };
+    const q = box.querySelector('.st.yes');
+    q.querySelector('.after').textContent = coming.length > 1 ? T.after_yes_couple : T.after_yes;
+    for (const f of q.querySelectorAll('.field')) f.hidden = !coming.includes(f.dataset.who);
+    st('yes');
+  };
+  box.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]');
+    if (a) {
+      e.preventDefault();
+      if (a.dataset.a === 'yes') ask(D.names.slice());
+      else if (a.dataset.a === 'one') st('one');
+      else finish({ answer: 'no', coming: [], text: T.answer_no });
+      return;
+    }
+    const who = e.target.closest('[data-who-pick]');
+    if (who) { ask([who.dataset.whoPick]); return; }
+    if (e.target.closest('.skip')) { submit(false); return; }
+    if (e.target.closest('.change')) { put('reply', null); st('ask'); box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }
+  });
+  const submit = (withTalk) => {
+    const r = pending; if (!r) return;
+    r.talk = {};
+    if (withTalk) for (const w of r.coming) { const t = box.querySelector(`.field[data-who="${w}"] textarea`); if (t && t.value.trim()) r.talk[w] = t.value.trim(); }
+    r.sent = withTalk && Object.keys(r.talk).length > 0;
+    r.text = r.answer === 'yes' ? T.answer_yes : fill(T.partial, { NAME: r.coming[0] });
+    finish(r);
+  };
+  box.querySelector('form.q').addEventListener('submit', (e) => { e.preventDefault(); submit(true); });
+  const prior = get('reply');
+  if (prior) { box.querySelector('.st.done .after').textContent = doneText(prior); st('done'); }
+})();
+</script>
+<script>if (/[?&]tune\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const s = document.createElement('script'); s.src = '/tools/nye/versions/01/tune.js'; document.body.append(s); }</script>
+</body>
+</html>

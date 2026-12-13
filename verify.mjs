@@ -838,4 +838,7 @@ checkNow("every page carries the Analytics tag, and track.js still finds what it
   return `${tagged} pages tagged, ${exempt} exempt (study drafts, redirects, the weekly record copy); track.js loaded on the home (the stone, /v3/ and /v2/), the three Abouts, the photography page and every poem`;
 });
 
+// The New Year's Eve invitations (/nye/, built by tools/nye/build.mjs): noindex, no guest list in the repo, a preview per invite.
+{ const { checks } = await import("./tools/nye/checks.mjs"); for (const [name, fn] of Object.entries(checks)) checkNow(name, fn); }
+
 process.exit(0)
