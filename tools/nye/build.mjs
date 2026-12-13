@@ -20,7 +20,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
 const PRIVATE = process.env.NYE_DIR || path.join(os.homedir(), 'Sync/pending-work/nye-2026')
 const BASE = (process.env.NYE_BASE || 'https://kahransingh.com').replace(/\/$/, '')
-const CURRENT = '01'
+export const CURRENT = '01'
 const args = new Set(process.argv.slice(2))
 const CHECK = args.has('--check'), PUBLISH = args.has('--publish'), REDRAW = args.has('--og')
 
@@ -48,7 +48,8 @@ export function render(inv, version, S) {
   const { copy: C, party: P } = S
   const dir = path.join(HERE, 'versions', version)
   const dials = readJSON(path.join(dir, 'defaults.json'))
-  const family = readJSON(path.join(dir, 'version.json')).font || 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400' // a version may name its own faces
+  // A version may name its own faces: version.json "font", the css2 query's family= part(s); Bodoni Moda otherwise.
+  const family = readJSON(path.join(dir, 'version.json')).font || 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400'
   const two = inv.names.length > 1
   const label = inv.names.join(' and ')
   const val = (k) => (P[k] == null || P[k] === '' ? { text: P.placeholders[k], html: `<span class="ph">${esc(P.placeholders[k])}</span>` } : { text: P[k], html: esc(P[k]) })
@@ -104,7 +105,7 @@ export function render(inv, version, S) {
     TITLE: "New Year's Eve", OG_TITLE: esc(ogTitle), OG_DESC: esc(ogDesc), OG_URL: esc(url), OG_IMAGE: esc(url + 'og.jpg'),
     THEME: esc(dials.cloth), DIALS: Object.entries(dials).map(([k, v]) => `--${k}: ${v};`).join(' '), VERSION: version,
     OVERLINE: esc(C.overline), FIT: fit.toFixed(2), FRONT: front, OPENING: html(C.opening, V), NOTE: noteHTML, SIGN: esc(C.note_signature),
-    DOORS_CLASS: two ? ' two' : '', NAME_CLASS: two ? '' : ' one', DOORS: two ? '<span class="door"></span><span class="door"></span>' : '<span class="door"></span>',
+    DOORS_CLASS: two ? ' two' : '', NAME_CLASS: two ? '' : ' one', NAME_A: esc(inv.names[0]), NAME_B: esc(inv.names[1] || ''), DOORS: two ? '<span class="door"></span><span class="door"></span>' : '<span class="door"></span>',
     HOOK: esc(c('hook')), IDEA: esc(c('idea')), DETAILS_LABEL: esc(C.details_label), DETAILS: details, RSVP: rsvp,
     DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
   }
@@ -206,7 +207,7 @@ async function main() {
       if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og })
       if (!f.r.note) console.log(`  note missing: ${f.inv.names.join(' and ')}`)
     }
-    // A version that is not current draws its own preview beside its sample, so its link picture can be looked at too.
+    // A version that is not current draws its own preview beside its sample (the current one's is the invite page's).
     if (f.kind === 'version' && f.n !== CURRENT) { const og = path.join(path.dirname(f.file), 'og.jpg'); if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og }) }
   }
   await drawPreviews(draw)
