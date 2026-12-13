@@ -109,6 +109,16 @@ export const checks = {
     if (r.status !== 0) throw new Error(r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ') || (r.stdout + r.stderr).trim())
     return `${oks} checks at 390x844 and 360x740`
   },
+
+  'NYE: every study with its own test passes it': () => {
+    const vs = readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d) && existsSync(path.join(HERE, 'versions', d, 'test.mjs')))
+    const out = vs.map((v) => {
+      const r = spawnSync(process.execPath, [path.join(HERE, 'versions', v, 'test.mjs')], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, SHOTS: '' } })
+      if (r.status !== 0) throw new Error(`version ${v}: ` + (r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ') || (r.stdout + r.stderr).trim()))
+      return `${v} ${(r.stdout.match(/^ok /gm) || []).length} checks`
+    })
+    return out.join(', ') || 'no study carries a test'
+  },
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
