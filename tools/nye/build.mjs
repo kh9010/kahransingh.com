@@ -20,7 +20,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
 const PRIVATE = process.env.NYE_DIR || path.join(os.homedir(), 'Sync/pending-work/nye-2026')
 const BASE = (process.env.NYE_BASE || 'https://kahransingh.com').replace(/\/$/, '')
-const CURRENT = '01'
+export const CURRENT = '01'
 const args = new Set(process.argv.slice(2))
 const CHECK = args.has('--check'), PUBLISH = args.has('--publish'), REDRAW = args.has('--og')
 
@@ -48,7 +48,8 @@ export function render(inv, version, S) {
   const { copy: C, party: P } = S
   const dir = path.join(HERE, 'versions', version)
   const dials = readJSON(path.join(dir, 'defaults.json'))
-  const vj = readJSON(path.join(dir, 'version.json'))
+  // A version may name its own faces: version.json "font", the css2 query's family= part(s); Bodoni Moda otherwise.
+  const family = readJSON(path.join(dir, 'version.json')).font || 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400'
   const two = inv.names.length > 1
   const label = inv.names.join(' and ')
   const val = (k) => (P[k] == null || P[k] === '' ? { text: P.placeholders[k], html: `<span class="ph">${esc(P.placeholders[k])}</span>` } : { text: P[k], html: esc(P[k]) })
@@ -111,8 +112,7 @@ export function render(inv, version, S) {
   // The font is cut to this page's own letters (Google Fonts' text=), so the first paint waits on a few KB, not a family.
   const words = [ogTitle, C.overline, label, '&', note, C.note_signature, text(C.opening, V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
   const chars = [...new Set(words.join('').replace(/\s/g, ''))].sort().join('') + ' '
-  // A version may name its own families (version.json "font", the css2 query's family= part); Bodoni Moda otherwise.
-  const font = 'https://fonts.googleapis.com/css2?' + (vj.font || 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400') + '&display=swap&text=' + encodeURIComponent(chars)
+  const font = 'https://fonts.googleapis.com/css2?' + family + '&display=swap&text=' + encodeURIComponent(chars)
   parts.FONT_URL = esc(font)
   const fillT = (tpl) => tpl.replace(/%%(\w+)%%/g, (m, k) => { if (!(k in parts)) throw new Error(`template token ${k} has no value`); return parts[k] })
   const page = fillT(readFileSync(path.join(dir, 'template.html'), 'utf8'))
@@ -207,7 +207,7 @@ async function main() {
       if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og })
       if (!f.r.note) console.log(`  note missing: ${f.inv.names.join(' and ')}`)
     }
-    // A study other than the current one draws its own link preview beside its sample (the current one's is the invite's).
+    // A version that is not current draws its own preview beside its sample (the current one's is the invite page's).
     if (f.kind === 'version' && f.n !== CURRENT) { const og = path.join(path.dirname(f.file), 'og.jpg'); if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og }) }
   }
   await drawPreviews(draw)

@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import os from 'node:os'
+import { CURRENT } from './build.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
@@ -110,14 +111,31 @@ export const checks = {
     return `${oks} checks at 390x844 and 360x740`
   },
 
-  'NYE: every study with its own test passes it': () => {
-    const vs = readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d) && existsSync(path.join(HERE, 'versions', d, 'test.mjs')))
-    const out = vs.map((v) => {
-      const r = spawnSync(process.execPath, [path.join(HERE, 'versions', v, 'test.mjs')], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, SHOTS: '' } })
-      if (r.status !== 0) throw new Error(`version ${v}: ` + (r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ') || (r.stdout + r.stderr).trim()))
-      return `${v} ${(r.stdout.match(/^ok /gm) || []).length} checks`
-    })
-    return out.join(', ') || 'no study carries a test'
+  // Versions share no files: each study past the first carries its own test.mjs, and every version but the current
+  // one draws its own preview beside its sample (the current one's preview is the invite page's, checked above).
+  'NYE: every study has its own 1200x630 preview and passes its own test': () => {
+    const out = []
+    for (const v of readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d))) {
+      const bits = []
+      if (v !== CURRENT) {
+        const f = path.join(NYE, 'versions', v, 'og.jpg')
+        if (!existsSync(f)) throw new Error(`version ${v}: no og.jpg beside its sample`)
+        const b = readFileSync(f)
+        if (b.length >= 300 * 1024) throw new Error(`version ${v}: og.jpg is ${b.length} bytes, over 300 KB`)
+        let i = 2, w = 0, hgt = 0
+        while (i < b.length) { const m = b[i + 1], len = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) { hgt = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break } i += 2 + len }
+        if (w !== 1200 || hgt !== 630) throw new Error(`version ${v}: og.jpg is ${w}x${hgt}, not 1200x630`)
+        bits.push(`preview ${Math.round(b.length / 1024)} KB`)
+      }
+      const t = path.join(HERE, 'versions', v, 'test.mjs')
+      if (existsSync(t)) {
+        const r = spawnSync(process.execPath, [t], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, SHOTS: '' } })
+        if (r.status !== 0) throw new Error(`version ${v}: ` + (r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ') || (r.stdout + r.stderr).trim()))
+        bits.push(`${(r.stdout.match(/^ok /gm) || []).length} checks`)
+      } else if (v !== CURRENT) throw new Error(`version ${v}: no test.mjs of its own`)
+      if (bits.length) out.push(`${v}: ${bits.join(', ')}`)
+    }
+    return out.join('; ') || 'no study yet'
   },
 }
 
