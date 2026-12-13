@@ -124,7 +124,41 @@ export function render(inv, version, S) {
   return { page, og, url, note: !!note, ogTitle, wa: text(two ? C.wa_couple : C.wa_single, { ...V, LINK: url }) }
 }
 
-const versions = () => readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d)).sort()
+export const versions = () => readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d)).sort()
+// Two kinds share the rail: an engine version (template, dials, faces, preview, test) and a board ("kind": "board"
+// in version.json), which shows sketches side by side and is copied, not rendered. The per-version rules are an engine's.
+const kindOf = (n) => readJSON(path.join(HERE, 'versions', n, 'version.json')).kind || 'version'
+export const engines = () => versions().filter((n) => kindOf(n) === 'version')
+export const boards = () => versions().filter((n) => kindOf(n) === 'board')
+
+// A board's options: versions/NN/options/<letter>/{index.html, meta.json}; a letter with meta but no index.html is "coming".
+export function boardOptions(n) {
+  const dir = path.join(HERE, 'versions', n, 'options')
+  return readdirSync(dir).filter((l) => /^[a-z]$/.test(l)).sort().map((l) => {
+    const live = existsSync(path.join(dir, l, 'index.html')), m = existsSync(path.join(dir, l, 'meta.json')) ? readJSON(path.join(dir, l, 'meta.json')) : {}
+    return { l, live: live && !!m.title, title: m.title || '', line: m.line || '' }
+  })
+}
+
+// The sketches are copied as they are, with the two lines every page under nye/ carries put into their head.
+const HEAD = `<meta name="robots" content="noindex, nofollow">\n<script async src="https://www.googletagmanager.com/gtag/js?id=G-H63H3KD6WQ"></script>\n<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-H63H3KD6WQ');</script>\n`
+const stamp = (h) => (/name="robots"/.test(h) ? h : h.replace(/(<meta charset="[^"]*">\n?)/i, `$1${HEAD}`))
+
+function board(n) {
+  const src = path.join(HERE, 'versions', n), to = path.join(ROOT, 'nye', 'versions', n)
+  const opts = boardOptions(n)
+  const earlier = engines().map((v) => ({ v, t: readJSON(path.join(HERE, 'versions', v, 'version.json')).title })).map(({ v, t }) =>
+    `<a href="../${v}/"><span class="mini"><iframe src="../${v}/" loading="lazy" tabindex="-1" title="${esc(t)}"></iframe></span><b>${v}</b><i>${esc(t)}</i></a>`).join('')
+  const cards = opts.map((o) => `<section class="opt" data-letter="${o.l}">
+  <h2><span>${o.l.toUpperCase()}</span>${esc(o.title || 'Coming')}</h2>
+  <p>${esc(o.line)}</p>
+  ${o.live ? `<div class="frame" id="f-${o.l}"><iframe data-src="${o.l}/" loading="lazy" title="${esc(o.title)}"></iframe></div>
+  <div class="row"><button type="button" data-replay="${o.l}">replay</button><a href="${o.l}/">open full screen</a></div>` : '<div class="frame coming">coming</div>'}
+</section>`).join('\n')
+  const page = readFileSync(path.join(src, 'board.html'), 'utf8').replace('%%EARLIER%%', earlier).replace('%%OPTIONS%%', cards)
+  return [{ file: path.join(to, 'index.html'), content: page, repo: true, kind: 'board', n },
+    ...opts.filter((o) => o.live).map((o) => ({ file: path.join(to, o.l, 'index.html'), content: stamp(readFileSync(path.join(src, 'options', o.l, 'index.html'), 'utf8')), repo: true, kind: 'option', n }))]
+}
 
 function rail() {
   const vs = versions().reverse().map((n) => ({ ...readJSON(path.join(HERE, 'versions', n, 'version.json')) }))
@@ -161,10 +195,11 @@ export function plan(S = sources()) {
     const dir = inRepo ? path.join(ROOT, 'nye', inv.slug) : path.join(PRIVATE, 'site', 'nye', inv.slug)
     out.push({ file: path.join(dir, 'index.html'), content: r.page, inv, r, repo: inRepo, kind: 'page' })
   }
-  if (tests.length) for (const n of versions()) {
+  if (tests.length) for (const n of engines()) {
     const r = render(tests[0], n, S)
     out.push({ file: path.join(ROOT, 'nye', 'versions', n, 'index.html'), content: r.page.replace(/<meta property="og:[^>]*>\n|<meta name="twitter:[^>]*>\n/g, ''), repo: true, kind: 'version', n, r })
   }
+  for (const n of boards()) out.push(...board(n))
   out.push({ file: path.join(ROOT, 'nye', 'versions', 'index.html'), content: rail(), repo: true, kind: 'rail' })
   return out
 }

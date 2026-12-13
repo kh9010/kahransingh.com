@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H63H3KD6WQ"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-H63H3KD6WQ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaushik and Swati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #1f2c8f;      /* ultramarine, the whole sheet */
+    --ink: #f7f2e8;       /* paper-white type */
+    --ink-2: #b9c2ff;     /* quiet lines */
+    --blank: #ffcf5a;     /* the unknown name */
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --sans: "Space Grotesk", system-ui, sans-serif;
+    --g: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--page); color: var(--ink); }
+  body {
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body.closed { overflow: hidden; height: 100svh; cursor: pointer; }
+  ::selection { background: var(--blank); color: var(--page); }
+
+  .sheet { padding: 0 var(--g); }
+
+  /* ---------- arrival: the names, enormous ---------- */
+  .stage { min-height: 100svh; }
+  .closed .stage {
+    display: grid;
+    align-content: center;
+    grid-template-columns: 1fr;
+    padding-bottom: 6svh;
+  }
+  .closed .l1, .closed .blanks { display: contents; }
+  .closed .w, .closed .lines { display: none; }
+
+  .nm, .bl { display: inline-block; transform-origin: 0 0; will-change: transform; }
+
+  .closed .nm {
+    display: block;
+    font-size: clamp(74px, 27.5vw, 116px);
+    line-height: .86;
+    letter-spacing: -.02em;
+  }
+  .closed .n1 { grid-row: 1; }
+  .closed .b1 { grid-row: 2; }
+  .closed .n2 { grid-row: 3; margin-top: .14em; }
+  .closed .b2 { grid-row: 4; }
+  .closed .bl {
+    display: block;
+    font-size: clamp(34px, 12vw, 50px);
+    font-style: italic;
+    color: var(--ink-2);
+    padding-left: 1.55em;
+    margin-top: .12em;
+    line-height: 1.1;
+  }
+
+  /* the blank: the width of a name, a caret waiting at its start */
+  .rule {
+    display: inline-block;
+    width: 3.5em;
+    height: .82em;
+    border-bottom: .055em solid var(--blank);
+    vertical-align: -.06em;
+    position: relative;
+    margin-left: .12em;
+  }
+  .rule::before {
+    content: "";
+    position: absolute; left: .08em; bottom: .1em;
+    width: .045em; height: .78em;
+    background: var(--blank);
+    animation: caret 1.1s steps(1) infinite;
+  }
+  .b2 .rule::before { animation-delay: .55s; }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  .tap {
+    position: fixed; left: 0; right: 0; bottom: 22px;
+    text-align: center;
+    font: 500 11px/1 var(--sans);
+    letter-spacing: .14em;
+    color: var(--ink-2);
+    transition: opacity .3s;
+  }
+  .tap::before {
+    content: ""; display: block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blank); margin: 0 auto 10px;
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe { 50% { transform: scale(1.8); opacity: .4; } }
+  .open .tap { opacity: 0; pointer-events: none; }
+
+  /* ---------- open: the poem ---------- */
+  .open .stage { min-height: 0; padding-top: 64px; padding-bottom: 0; }
+  .open .l1 {
+    font-size: clamp(38px, 11.4vw, 46px);
+    line-height: 1.02;
+    letter-spacing: -.01em;
+  }
+  .open .w { animation: in .7s .75s both; }
+
+  .lines { font-size: clamp(29px, 8.6vw, 34px); line-height: 1.12; }
+  .lines p { animation: in .8s both; }
+  .lines .gap { margin-top: .75em; }
+  .lines .in { padding-left: 1.2em; }
+  .lines p:nth-child(1) { margin-top: .55em; animation-delay: .95s; }
+  .lines p:nth-child(2) { animation-delay: 1.1s; }
+  .lines p:nth-child(3) { animation-delay: 1.3s; }
+  .lines p:nth-child(4) { animation-delay: 1.42s; }
+  .lines p:nth-child(5) { animation-delay: 1.54s; }
+
+  .open .blanks { display: block; margin-top: .5em; font-size: clamp(29px, 8.6vw, 34px); }
+  .open .bl {
+    display: block; font-style: italic; color: var(--ink-2);
+    padding-left: 2.4em; line-height: 1.28;
+  }
+  .open .rule { width: 3.5em; }
+
+  @keyframes in { from { opacity: 0; transform: translateY(.35em); } to { opacity: 1; transform: none; } }
+
+  /* ---------- after the fold ---------- */
+  .rest { display: none; }
+  .open .rest { display: block; }
+
+  .note {
+    margin: 30px 0 0;
+    animation: in .8s 1.75s both;
+    font-style: italic;
+    font-size: 25px;
+    line-height: 1.22;
+    color: var(--ink);
+    max-width: 15em;
+    margin-left: auto;
+    text-align: right;
+  }
+  .note .sig {
+    display: block; margin-top: 14px;
+    font: 400 13px/1.4 var(--sans); font-style: normal;
+    letter-spacing: .02em; color: var(--ink-2);
+  }
+
+  .game { margin-top: 150px; }
+  .game h2 {
+    font-weight: 400;
+    font-size: clamp(44px, 13.4vw, 56px);
+    line-height: .92;
+    letter-spacing: -.02em;
+  }
+  .game h2 span { display: block; }
+  .game h2 span + span { padding-left: .9em; font-style: italic; }
+  .game .how {
+    margin-top: 30px;
+    font-size: 23px; line-height: 1.24; color: var(--ink-2);
+  }
+  .game .how span { display: block; }
+  .game .how span:nth-child(2) { padding-left: 1.2em; }
+  .game .how span:nth-child(4) { color: var(--ink); margin-top: .4em; }
+
+  .rsvp { margin-top: 120px; padding-bottom: 72px; }
+  .date {
+    font: 500 12px/1 var(--sans); letter-spacing: .14em; color: var(--ink-2);
+  }
+  .rsvp h3 {
+    font-weight: 400; font-style: italic;
+    font-size: clamp(64px, 20vw, 82px); line-height: .95; margin: 14px 0 26px;
+    letter-spacing: -.02em;
+  }
+  .btns { display: grid; gap: 10px; }
+  .btns button {
+    font: 500 16px/1 var(--sans);
+    text-align: left;
+    padding: 18px 18px;
+    border-radius: 6px;
+    border: 1px solid rgba(247, 242, 232, .35);
+    background: transparent; color: var(--ink);
+    cursor: pointer;
+  }
+  .btns button:first-child { background: var(--ink); color: var(--page); border-color: var(--ink); }
+  .btns button:focus-visible { outline: 2px solid var(--blank); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rule::before, .tap::before { animation: none; }
+    .open .w, .lines p, .note { animation: fade .6s both !important; animation-delay: 0s !important; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  }
+</style>
+</head>
+<body class="closed">
+<main class="sheet" id="card" aria-live="polite">
+  <section class="stage">
+    <p class="l1"><span class="nm n1" data-flip>Kaushik</span><span class="w"> and </span><span class="nm n2" data-flip>Swati</span><span class="w">.</span></p>
+    <div class="lines">
+      <p>New Year's.</p>
+      <p class="in">Our place.</p>
+      <p class="gap">There's someone</p>
+      <p>we want each of you</p>
+      <p class="in">to meet.</p>
+    </div>
+    <p class="blanks" aria-label="and someone you have not met yet, twice">
+      <span class="bl b1" data-flip>&amp;<i class="rule"></i></span>
+      <span class="bl b2" data-flip>&amp;<i class="rule"></i></span>
+    </p>
+  </section>
+
+  <div class="rest">
+    <p class="note">It's not New Year's without you two. Come hungry, stay late.<span class="sig">Kahran and Gourav</span></p>
+
+    <section class="game">
+      <h2><span>We picked them.</span><span>You find them.</span></h2>
+      <p class="how"><span>One each.</span><span>People you've never met.</span><span>Clues at the door.</span><span>The rest is on you.</span></p>
+    </section>
+
+    <section class="rsvp">
+      <p class="date">31 December 2026</p>
+      <h3>You two in?</h3>
+      <div class="btns">
+        <button type="button">We're in</button>
+        <button type="button">Just one of us</button>
+        <button type="button">Can't, sadly</button>
+      </div>
+    </section>
+  </div>
+</main>
+<p class="tap">tap</p>
+
+<script>
+(() => {
+  const body = document.body;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let done = false;
+  function open() {
+    if (done) return; done = true;
+    const els = [...document.querySelectorAll('[data-flip]')];
+    const first = els.map(e => e.getBoundingClientRect());
+    body.classList.remove('closed');
+    body.classList.add('open');
+    window.scrollTo(0, 0);
+    const last = els.map(e => e.getBoundingClientRect());
+    els.forEach((e, i) => {
+      const f = first[i], l = last[i];
+      if (reduce) {
+        e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, fill: 'both' });
+        return;
+      }
+      const s = f.height / l.height;
+      e.animate([
+        { transform: `translate(${f.left - l.left}px, ${f.top - l.top}px) scale(${s})` },
+        { transform: 'none' }
+      ], { duration: 1050, delay: i * 40, easing: 'cubic-bezier(.75,0,.2,1)', fill: 'both' });
+    });
+  }
+  document.addEventListener('click', open);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
+})();
+</script>
+</body>
+</html>

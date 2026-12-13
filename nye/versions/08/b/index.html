@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H63H3KD6WQ"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-H63H3KD6WQ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaushik and Swati. One night only.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Big+Shoulders+Display:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#34373c; --paper:#f3d84b; --paper-hi:#f8e477; --ink:#1d1b18; --blue:#1f3bc4;
+  --pink:#ef9bb4; --white:#ecebe4;
+  --roll:1.7s;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--wall);overflow-x:clip}
+body{
+  font-family:"Big Shoulders Display",Impact,sans-serif;color:var(--ink);
+  min-height:100svh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg,#3d4046,#2b2d31);
+}
+body.closed{overflow:hidden;height:100svh}
+
+.wall{position:relative;overflow:clip;padding:14px 10px 40px;max-width:440px;margin:0 auto}
+/* scraps of older posters underneath */
+.wall::before,.wall::after{content:"";position:absolute;z-index:0}
+.wall::before{top:4px;right:-30px;width:150px;height:120px;background:var(--pink);transform:rotate(7deg);
+  clip-path:polygon(0 6%,100% 0,100% 100%,12% 92%,4% 60%,9% 34%)}
+.wall::after{top:240px;left:-20px;width:60px;height:180px;background:var(--white);transform:rotate(-4deg);
+  clip-path:polygon(0 0,100% 4%,82% 30%,100% 52%,76% 78%,96% 100%,0 100%)}
+
+.poster{
+  position:relative;z-index:1;cursor:pointer;overflow:hidden;
+  background:
+    radial-gradient(140% 60% at 30% 0%, var(--paper-hi) 0%, transparent 60%),
+    linear-gradient(97deg, transparent 48%, rgba(0,0,0,.035) 50%, transparent 53%),
+    linear-gradient(180deg, transparent 31%, rgba(0,0,0,.04) 32%, transparent 34%),
+    var(--paper);
+  padding:44px 16px 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.3) inset, 0 20px 40px -18px rgba(0,0,0,.8);
+}
+.poster::after{ /* paper tooth */
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+body.open .poster{cursor:default}
+.poster:focus-visible{outline:3px dashed var(--blue);outline-offset:4px}
+
+/* registration marks */
+.reg{position:absolute;width:14px;height:14px;top:44px}
+.reg::before,.reg::after{content:"";position:absolute;background:var(--ink)}
+.reg::before{left:6.5px;top:0;width:1px;height:14px}
+.reg::after{top:6.5px;left:0;height:1px;width:14px}
+.reg i{position:absolute;inset:3px;border:1px solid var(--ink);border-radius:50%}
+.reg.l{left:8px}.reg.r{right:8px}
+
+.date{font-weight:800;font-size:1.25rem;letter-spacing:.14em;text-align:center;margin-top:6px}
+.date::before,.date::after{content:"";display:inline-block;width:22px;height:3px;background:var(--ink);vertical-align:middle;margin:0 10px 4px}
+
+/* the halftone moon, second pass */
+.moon{position:absolute;right:-70px;top:150px;width:270px;height:270px;border-radius:50%;
+  background:radial-gradient(circle, #3d5ce0 34%, transparent 38%) 0 0/8px 8px;
+  -webkit-mask:radial-gradient(circle at 60% 40%, #000 30%, rgba(0,0,0,.55) 60%, transparent 71%);
+          mask:radial-gradient(circle at 60% 40%, #000 30%, rgba(0,0,0,.55) 60%, transparent 71%);
+  opacity:0;transition:opacity .5s ease;z-index:0}
+
+.head{position:relative;z-index:1;font-family:"Alfa Slab One",serif;font-weight:400;text-align:center;line-height:.86;margin-top:22px}
+.fit{display:block;white-space:nowrap}
+.head .n1,.head .n2{font-size:68px}
+.head .and{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.6rem;line-height:1;margin:6px auto 4px;letter-spacing:.06em;width:max-content;position:relative;z-index:2}
+
+/* second pass: blind-debossed until the roller inks it */
+.p2{position:relative;z-index:1;color:var(--paper);
+  text-shadow:1px 1px 0 rgba(255,250,210,.75), -1px -1px 0 rgba(110,84,0,.32);
+  transition:color .22s ease, text-shadow .22s ease;}
+.p2.inked{color:var(--blue);text-shadow:.6px .4px 0 rgba(31,59,196,.35)}
+.l1,.l2{font-weight:900;text-align:center;line-height:.86;text-transform:none}
+.l1{font-size:96px;margin-top:22px}
+.l2{font-size:96px}
+.l3{font-family:"Alfa Slab One",serif;font-size:1.42rem;line-height:1.1;text-align:center;margin:16px auto 0;max-width:15em;text-wrap:balance}
+.quote{margin:24px 4px 0;padding:14px 0 0;border-top:3px solid currentColor;font-weight:600;font-size:1.5rem;line-height:1.08;text-align:left}
+.quote.inked{border-color:var(--blue)}
+.quote cite{display:block;font-style:normal;font-weight:800;font-size:1.05rem;letter-spacing:.1em;margin-top:8px;text-align:right}
+.quote cite::before{content:"";display:inline-block;width:20px;height:2px;background:currentColor;vertical-align:middle;margin-right:8px}
+
+/* the roller */
+.brayer{position:absolute;left:-6px;right:-6px;top:-4px;height:40px;z-index:3;pointer-events:none;
+  transform:translateY(0);animation:bob 2.6s ease-in-out .8s infinite}
+.brayer svg{display:block;width:100%;height:100%}
+@keyframes bob{0%,70%,100%{transform:translateY(0)}82%{transform:translateY(10px)}}
+body.open .brayer{animation:roll var(--roll) cubic-bezier(.45,.05,.55,.95) forwards}
+@keyframes roll{0%{transform:translateY(0)}88%{opacity:1}100%{transform:translateY(var(--dist,640px));opacity:0}}
+
+/* below the fold: black pass */
+.stars{display:flex;justify-content:center;gap:14px;margin:40px 0 0;font-family:"Alfa Slab One",serif;font-size:1.1rem}
+.support{text-align:center;margin-top:26px}
+.support h2{font-family:"Alfa Slab One",serif;font-weight:400;line-height:.95}
+.slots{display:flex;gap:14px;margin:22px 6px 0}
+.slot{flex:1;height:58px;border-bottom:4px solid var(--ink);position:relative}
+.slot span{position:absolute;right:4px;bottom:4px;font-family:"Alfa Slab One",serif;font-size:2.4rem;line-height:1}
+.lineup{margin-top:20px;text-align:center}
+.lineup .s{font-weight:800;font-size:1.35rem;letter-spacing:.06em}
+.lineup .b{font-weight:900;font-size:3.2rem;line-height:.9;margin:4px 0 8px}
+.lineup .b .fit{display:block}
+
+.ask{font-family:"Alfa Slab One",serif;font-weight:400;font-size:2.7rem;text-align:center;margin-top:44px}
+.tabs{display:flex;margin:22px -16px 0;border-top:2px dashed var(--ink)}
+.tab{flex:1;height:150px;border:0;background:transparent;cursor:pointer;color:var(--ink);
+  border-left:2px dashed var(--ink);display:flex;align-items:center;justify-content:center;
+  font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:.04em;
+  transition:background .2s cubic-bezier(.4,0,.2,1)}
+.tab:first-child{border-left:0}
+.tab span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.tab:active{background:rgba(29,27,24,.08)}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:-6px}
+.tab:nth-child(1){transform:rotate(-1.5deg);transform-origin:top center}
+.tab:nth-child(3){transform:rotate(1deg);transform-origin:top center}
+
+@media (prefers-reduced-motion:reduce){
+  .brayer{animation:none!important;opacity:0}
+  .p2{transition:color .6s ease, text-shadow .6s ease!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body class="closed">
+<div class="wall">
+  <article class="poster" id="poster" tabindex="0" role="button" aria-label="Kaushik and Swati. Ink the poster">
+    <div class="brayer" aria-hidden="true">
+      <svg viewBox="0 0 400 40" preserveAspectRatio="none">
+        <defs><linearGradient id="rl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4b66e8"/><stop offset=".45" stop-color="#1f3bc4"/><stop offset="1" stop-color="#0f1f72"/></linearGradient></defs>
+        <rect x="6" y="8" width="388" height="26" rx="13" fill="url(#rl)"/>
+        <rect x="14" y="12" width="372" height="4" rx="2" fill="#fff" opacity=".28"/>
+        <rect x="0" y="17" width="8" height="8" rx="2" fill="#1d1b18"/><rect x="392" y="17" width="8" height="8" rx="2" fill="#1d1b18"/>
+      </svg>
+    </div>
+    <span class="reg l"><i></i></span><span class="reg r"><i></i></span>
+
+    <p class="date">31 December 2026</p>
+    <div class="moon p2-art" aria-hidden="true"></div>
+    <h1 class="head">
+      <span class="fit n1">Kaushik</span>
+      <span class="and">and</span>
+      <span class="fit n2">Swati.</span>
+    </h1>
+
+    <p class="p2 l1"><span class="fit">New Year's.</span></p>
+    <p class="p2 l2"><span class="fit">Our place.</span></p>
+    <p class="p2 l3">There's someone we want each of you to meet.</p>
+    <blockquote class="p2 quote">“It's not New Year's without you two. Come hungry, stay late.”<cite>Kahran and Gourav</cite></blockquote>
+
+    <div class="stars" aria-hidden="true"><span>✶</span><span>✶</span><span>✶</span></div>
+    <section class="support">
+      <h2><span class="fit">We picked them.</span><span class="fit">You find them.</span></h2>
+      <div class="slots" aria-hidden="true"><div class="slot"><span>?</span></div><div class="slot"><span>?</span></div></div>
+      <div class="lineup">
+        <p class="s">One each.</p>
+        <p class="b"><span class="fit">People you've</span><span class="fit">never met.</span></p>
+        <p class="s">Clues at the door.</p>
+        <p class="s">The rest is on you.</p>
+      </div>
+    </section>
+
+    <h3 class="ask">You two in?</h3>
+    <div class="tabs">
+      <button class="tab" type="button"><span>We're in</span></button>
+      <button class="tab" type="button"><span>Just one of us</span></button>
+      <button class="tab" type="button"><span>Can't, sadly</span></button>
+    </div>
+  </article>
+</div>
+
+<script>
+(function(){
+  var poster=document.getElementById('poster');
+  // fit each headline line to the poster's measure, like setting wood type to the chase
+  function fit(){
+    var w=poster.clientWidth-32;
+    document.querySelectorAll('.fit').forEach(function(el){
+      el.style.fontSize='';
+      var cs=parseFloat(getComputedStyle(el).fontSize);
+      el.style.display='inline-block';
+      var sw=el.scrollWidth; el.style.display='';
+      var max=el.closest('.support')? 52 : (el.closest('.lineup')? 60 : 200);
+      el.style.fontSize=Math.min(max,cs*w/sw)+'px';
+    });
+  }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);
+  window.addEventListener('resize',fit);
+
+  var done=false;
+  function ink(){
+    if(done) return; done=true;
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var roll=1.7, top=poster.getBoundingClientRect().top;
+    var dist=Math.min(window.innerHeight, poster.offsetHeight)-24;
+    poster.style.setProperty('--dist',dist+'px');
+    document.querySelectorAll('.p2').forEach(function(el){
+      var y=el.getBoundingClientRect().top-top+el.offsetHeight*.4;
+      var d=reduce?0:Math.max(0,Math.min(roll,roll*y/dist));
+      el.style.transitionDelay=d.toFixed(2)+'s';
+      el.classList.add('inked');
+    });
+    var moon=document.querySelector('.moon');
+    moon.style.transitionDelay=reduce?'0s':'.25s';
+    moon.style.opacity='1';
+    document.body.classList.remove('closed');
+    document.body.classList.add('open');
+    poster.removeAttribute('role'); poster.removeAttribute('tabindex');
+    poster.setAttribute('aria-label','Kaushik and Swati. New Year\'s. Our place.');
+  }
+  poster.addEventListener('click',function(e){ if(!e.target.closest('.tab')) ink(); });
+  poster.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ink(); } });
+})();
+</script>
+</body>
+</html>

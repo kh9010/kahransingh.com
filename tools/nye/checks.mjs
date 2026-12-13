@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import os from 'node:os'
-import { CURRENT } from './build.mjs'
+import { CURRENT, engines, boards, boardOptions } from './build.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
@@ -89,7 +89,7 @@ export const checks = {
     const r = own ? spawnSync(process.execPath, [path.join(HERE, 'build.mjs'), '--check'], { cwd: ROOT, encoding: 'utf8' }) : { status: 0, stdout: '' }
     if (r.status !== 0) throw new Error((r.stdout + r.stderr).trim().split('\n').pop())
     let dials = 0
-    for (const v of readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d))) {
+    for (const v of engines()) {
       const d = JSON.parse(readFileSync(path.join(HERE, 'versions', v, 'defaults.json'), 'utf8'))
       const tpl = readFileSync(path.join(HERE, 'versions', v, 'template.html'), 'utf8') + readFileSync(path.join(HERE, 'versions', v, 'og.html'), 'utf8')
       const js = /<script>\n\(\(\) => \{[\s\S]*?<\/script>/.exec(tpl)?.[0] || ''
@@ -116,7 +116,7 @@ export const checks = {
   // one draws its own preview beside its sample (the current one's preview is the invite page's, checked above).
   'NYE: every study loads its own faces, has its own 1200x630 preview and passes its own test': () => {
     const out = []
-    for (const v of readdirSync(path.join(HERE, 'versions')).filter((d) => /^\d\d$/.test(d))) {
+    for (const v of engines()) {
       const bits = []
       // Each face the version's CSS asks for first (a font-family or a --_face variable) is in the font its sample requests.
       const css = readFileSync(path.join(HERE, 'versions', v, 'template.html'), 'utf8') + readFileSync(path.join(HERE, 'versions', v, 'og.html'), 'utf8')
@@ -145,6 +145,29 @@ export const checks = {
       if (bits.length) out.push(`${v}: ${bits.join(', ')}`)
     }
     return out.join('; ') || 'no study yet'
+  },
+
+  // A board ("kind": "board") shows sketches side by side; it is not an engine version, so the rules above skip it.
+  'NYE: every board shows exactly the sketches it has, each with its page and its words, and is noindex': () => {
+    const out = []
+    for (const v of boards()) {
+      const opts = boardOptions(v), src = path.join(HERE, 'versions', v, 'options'), built = path.join(NYE, 'versions', v)
+      for (const o of opts.filter((o) => o.live)) {
+        if (!existsSync(path.join(src, o.l, 'meta.json')) || !o.line) throw new Error(`board ${v}: option ${o.l} has no meta.json with a title and a line`)
+        if (!existsSync(path.join(built, o.l, 'index.html'))) throw new Error(`board ${v}: option ${o.l} has no built page`)
+      }
+      const h = readFileSync(path.join(built, 'index.html'), 'utf8')
+      if (!/<meta name="robots" content="noindex, nofollow">/.test(h)) throw new Error(`board ${v}: no noindex, nofollow`)
+      const shown = [...h.matchAll(/<iframe data-src="([a-z])\/"/g)].map((m) => m[1]).join('')
+      const have = opts.filter((o) => o.live).map((o) => o.l).join('')
+      if (shown !== have) throw new Error(`board ${v}: shows [${shown}], has [${have}]`)
+      const pages = readdirSync(built).filter((d) => /^[a-z]$/.test(d)).join('')
+      if (pages !== have) throw new Error(`board ${v}: built pages [${pages}], options [${have}]`)
+      for (const o of opts.filter((o) => o.live)) if (!h.includes(`</span>${o.title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</h2>`)) throw new Error(`board ${v}: option ${o.l}'s title is not on the board`)
+      const coming = opts.filter((o) => !o.live).map((o) => o.l)
+      out.push(`${v}: ${have.length} live${coming.length ? `, coming ${coming.join('')}` : ''}`)
+    }
+    return out.join('; ') || 'no board'
   },
 }
 

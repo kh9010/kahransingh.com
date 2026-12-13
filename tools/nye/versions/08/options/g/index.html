@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kaushik and Swati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oxide:#7a2a1d; --sun:#f6b81a; --rani:#b3145a; --leaf:#15834a;
+  --ink:#2a1410; --paper:#fdf4dc; --kraft:#c99a5e;
+  --w:min(300px, calc(100vw - 56px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--oxide)}
+body{
+  min-height:100vh; overflow-x:hidden; color:var(--ink);
+  font-family:Mukta, system-ui, sans-serif;
+  background:
+    radial-gradient(90% 46% at 50% 22%, rgba(255,170,120,.28), transparent 70%),
+    radial-gradient(40% 30% at 12% 70%, rgba(0,0,0,.18), transparent 70%),
+    radial-gradient(50% 30% at 90% 88%, rgba(0,0,0,.16), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--oxide);
+}
+body.shut{overflow:hidden;height:100vh}
+
+.stage{width:var(--w);margin:0 auto;padding-top:max(30px, calc((100vh - var(--w) * 1.1) / 2 - 14px));transition:padding-top 1.5s cubic-bezier(.3,.7,.15,1)}
+.stage.open{padding-top:22px}
+
+/* ---------- the box ---------- */
+.box{
+  position:relative; display:block; width:100%; aspect-ratio:300/330;
+  border:0; background:none; cursor:pointer; font:inherit; color:inherit; text-align:left; -webkit-tap-highlight-color:transparent;
+  margin-bottom:34px;
+  transition:margin-bottom 1.5s cubic-bezier(.3,.7,.15,1);
+}
+.box:focus-visible{outline:3px solid var(--paper);outline-offset:8px;border-radius:4px}
+.sleeve{
+  position:absolute; inset:0; z-index:2; border-radius:3px; overflow:hidden;
+  box-shadow:0 22px 34px -14px rgba(25,5,2,.75), 0 0 0 1px rgba(60,10,20,.25);
+}
+.sleeve svg{display:block;width:100%;height:100%}
+.sleeve::after{ /* printed card, slightly worn */
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(115deg, rgba(255,255,255,.16), transparent 40%, rgba(0,0,0,.08));
+  mix-blend-mode:soft-light;
+}
+.tray{
+  position:absolute; left:4%; right:4%; top:2%; height:96%; z-index:1;
+  transform:translateY(6.5%);
+  transition:transform 1.5s cubic-bezier(.3,.7,.15,1);
+  background:#e9d3a6;
+  border:6px solid var(--kraft); border-top-width:7px; border-radius:2px;
+  box-shadow:inset 0 3px 8px rgba(80,40,10,.35), 0 14px 22px -12px rgba(25,5,2,.7);
+  display:flex; align-items:flex-end; gap:10px; padding:10px 10px 12px 8px;
+}
+.tray::before{ /* thumb notch on the tray end */
+  content:""; position:absolute; left:50%; bottom:-6px; width:34px; height:6px;
+  transform:translateX(-50%); background:#a77b45; border-radius:0 0 17px 17px;
+}
+.nudge .tray{animation:nudge .9s ease-in-out 1}
+@keyframes nudge{0%,100%{transform:translateY(6.5%)}45%{transform:translateY(10%)}}
+
+.matches{display:flex;gap:7px;align-self:stretch;align-items:flex-end;padding:0 2px 6px 4px;flex:none}
+.match{position:relative;width:7px;height:150px;border-radius:1.5px;
+  background:linear-gradient(90deg,#f7e3b8,#d9b06e);box-shadow:1px 2px 2px rgba(80,40,10,.3)}
+.match + .match{height:142px;transform:rotate(3deg)}
+.match::before{content:"";position:absolute;left:-3.5px;top:-15px;width:14px;height:21px;
+  border-radius:50% 50% 44% 44%;
+  background:radial-gradient(circle at 34% 28%,#ff7c97 0,var(--rani) 48%,#5c0a2c 100%)}
+
+.slip{
+  flex:1; min-width:0; background:var(--paper); padding:13px 13px 11px;
+  transform:rotate(-1.4deg); box-shadow:0 3px 8px rgba(80,40,10,.3);
+  opacity:0; transition:opacity .5s ease .9s;
+}
+.open .slip{opacity:1}
+.lead{font-family:"Rozha One",serif;font-size:19px;line-height:1.16;color:var(--ink)}
+.lead b{font-weight:400;color:var(--rani);display:block;font-size:23px;line-height:1.05;margin-bottom:3px}
+.note{font-size:15.5px;line-height:1.35;margin-top:9px}
+.sig{font-family:"Rozha One",serif;font-size:16px;color:var(--leaf);margin-top:6px;text-align:right}
+
+.open .box{margin-bottom:calc(var(--w) * 1.1 * .9 + 22px)}
+.open .tray{transform:translateY(94%)}
+
+/* ---------- the back of the box ---------- */
+.more{visibility:hidden;opacity:0;transition:opacity .6s ease 1.2s;padding-bottom:56px}
+.open .more{visibility:visible;opacity:1}
+.back{
+  position:relative; background:var(--rani); color:var(--paper);
+  padding:28px 30px 26px; text-align:center; border-radius:3px;
+  box-shadow:0 22px 34px -14px rgba(25,5,2,.75);
+}
+.back::before,.back::after{ /* striker strips */
+  content:""; position:absolute; top:0; bottom:0; width:12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .03 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23g)'/%3E%3C/svg%3E"),
+    #6a3a22;
+}
+.back::before{left:0;border-radius:3px 0 0 3px}
+.back::after{right:0;border-radius:0 3px 3px 0}
+.back .frame{border:1.5px solid var(--sun);outline:1.5px solid var(--sun);outline-offset:3px;padding:22px 14px 20px}
+.back h2{font-family:"Rozha One",serif;font-weight:400;font-size:clamp(30px,9vw,36px);line-height:1.02;color:var(--sun)}
+.back p{font-size:17px;line-height:1.4;margin-top:14px}
+.duo{display:block;margin:0 auto 14px;width:64px;height:40px}
+
+.ribbon{
+  display:block; width:fit-content; margin:26px auto 0; padding:8px 30px 6px;
+  background:var(--leaf); color:var(--paper);
+  font-family:"Rozha One",serif; font-size:22px; line-height:1.1;
+  clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);
+}
+.ask{font-family:"Rozha One",serif;font-weight:400;font-size:34px;color:var(--paper);text-align:center;margin:30px 0 14px}
+.rsvp{display:grid;gap:10px}
+.rsvp button{
+  font:600 18px/1 Mukta,sans-serif; padding:15px 12px 13px; border-radius:3px; cursor:pointer;
+  border:2px solid var(--sun); background:transparent; color:var(--paper);
+}
+.rsvp button.yes{background:var(--sun);color:var(--ink);border-color:var(--sun);box-shadow:0 4px 0 #a5750a}
+.rsvp button.part{background:var(--paper);color:var(--rani);border-color:var(--paper)}
+.rsvp button[aria-pressed="true"]{outline:3px solid var(--paper);outline-offset:3px}
+.rsvp button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media (prefers-reduced-motion: reduce){
+  .stage,.box,.tray{transition:none}
+  .nudge .tray{animation:none}
+  .slip{transition:opacity .6s ease}
+  .more{transition:opacity .6s ease}
+}
+</style>
+</head>
+<body class="shut">
+<main class="stage" id="stage">
+  <button class="box" id="box" aria-label="Open the matchbox" aria-expanded="false">
+    <div class="tray" aria-hidden="false">
+      <div class="matches" aria-hidden="true"><i class="match"></i><i class="match"></i></div>
+      <div class="slip">
+        <p class="lead"><b>Kaushik and Swati.</b> New Year's. Our place. There's someone we want each of you to meet.</p>
+        <p class="note">It's not New Year's without you two. Come hungry, stay late.</p>
+        <p class="sig">Kahran and Gourav</p>
+      </div>
+    </div>
+    <div class="sleeve">
+      <svg viewBox="0 0 300 330" role="img" aria-label="Kaushik and Swati, safety matches">
+        <defs>
+          <path id="arc" d="M36 132 A 114 74 0 0 1 264 132"/>
+          <clipPath id="field"><rect x="15" y="15" width="270" height="300"/></clipPath>
+          <g id="parrot">
+            <path d="M30 92 C 20 112, 12 128, 4 146 L 11 148 C 20 130, 30 114, 40 98 Z" fill="#0d6232"/>
+            <path d="M37 96 C 32 116, 28 132, 25 150 L 32 150 C 35 132, 41 116, 46 100 Z" fill="#15834a"/>
+            <path d="M58 40 C 79 46, 82 78, 67 98 C 57 112, 38 112, 32 98 C 24 80, 34 52, 58 40 Z" fill="#23a656"/>
+            <path d="M44 56 C 62 58, 67 82, 55 104 C 43 100, 31 90, 32 76 C 33 66, 38 58, 44 56 Z" fill="#11703a"/>
+            <path d="M40 72 C 48 74, 54 80, 56 88 M37 82 C 45 84, 50 90, 51 97" stroke="#f6b81a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <circle cx="62" cy="34" r="18" fill="#2cb862"/>
+            <path d="M48 46 C 57 55, 72 53, 79 44" stroke="#2a1410" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M47 50 C 57 59, 73 57, 80 48" stroke="#ff7c97" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M75 25 C 88 22, 97 31, 95 44 C 94 50, 89 51, 87 46 C 87 40, 83 37, 76 38 Z" fill="#e0262b"/>
+            <path d="M77 40 C 82 42, 85 46, 83 51 C 79 51, 76 47, 76 42 Z" fill="#8f1216"/>
+            <circle cx="68" cy="30" r="5" fill="#fdf4dc"/><circle cx="69" cy="30" r="2.4" fill="#2a1410"/>
+            <path d="M50 106 l-5 9 M58 107 l1 9" stroke="#6b3b1f" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g id="marigold">
+            <circle r="13" fill="#e8700f"/>
+            <circle r="13" fill="none" stroke="#c4520a" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle r="8.5" fill="#f59a1c"/><circle r="4" fill="#ffd25a"/>
+          </g>
+        </defs>
+        <rect width="300" height="330" fill="#b3145a"/>
+        <rect x="8.5" y="8.5" width="283" height="313" fill="none" stroke="#f6b81a" stroke-width="1.5"/>
+        <rect x="15" y="15" width="270" height="300" fill="#f6b81a"/>
+        <g clip-path="url(#field)"><g id="rays" fill="#fbd04d"></g></g>
+        <rect x="21" y="21" width="258" height="288" fill="none" stroke="#b3145a" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round"/>
+
+        <text font-family="'Rozha One',serif" font-size="32" text-anchor="middle" fill="#b3145a"
+              stroke="#fdf4dc" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
+          <textPath href="#arc" startOffset="50%">Kaushik &amp; Swati</textPath>
+        </text>
+
+        <!-- night above them -->
+        <path d="M156 78 a14 14 0 1 0 0 24 a11 11 0 1 1 0 -24 z" fill="#1d3f8f"/>
+        <g fill="#1d3f8f"><circle cx="124" cy="96" r="2"/><circle cx="180" cy="86" r="2.4"/><circle cx="110" cy="80" r="1.4"/><circle cx="194" cy="102" r="1.4"/></g>
+
+        <path d="M26 230 C 90 212, 210 212, 274 230" stroke="#6b3b1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g fill="#15834a">
+          <ellipse cx="70" cy="226" rx="10" ry="4" transform="rotate(-30 70 226)"/>
+          <ellipse cx="232" cy="226" rx="10" ry="4" transform="rotate(30 232 226)"/>
+          <ellipse cx="150" cy="213" rx="9" ry="3.5" transform="rotate(-8 150 213)"/>
+        </g>
+        <use href="#parrot" transform="translate(44 118)"/>
+        <use href="#parrot" transform="translate(256 118) scale(-1 1)"/>
+        <use href="#marigold" transform="translate(34 229)"/>
+        <use href="#marigold" transform="translate(266 229)"/>
+
+        <path d="M40 258 H260 L250 274 L260 290 H40 L50 274 Z" fill="#15834a"/>
+        <text x="150" y="281" font-family="'Rozha One',serif" font-size="17" text-anchor="middle" fill="#fdf4dc" letter-spacing=".5">Safety Matches</text>
+        <text x="150" y="304" font-family="Mukta,sans-serif" font-weight="700" font-size="10.5" text-anchor="middle" fill="#b3145a" letter-spacing=".6">contents: 2</text>
+      </svg>
+    </div>
+  </button>
+
+  <section class="more" id="more" aria-hidden="true">
+    <div class="back">
+      <div class="frame">
+        <svg class="duo" viewBox="0 0 64 40" aria-hidden="true">
+          <g transform="rotate(-6 26 38)"><rect x="22" y="6" width="5" height="32" rx="1" fill="#f7e3b8"/><ellipse cx="24.5" cy="6" rx="5" ry="7" fill="#f6b81a"/></g>
+          <g transform="rotate(5 38 38)"><rect x="36" y="6" width="5" height="32" rx="1" fill="#f7e3b8"/><ellipse cx="38.5" cy="6" rx="5" ry="7" fill="#f6b81a"/></g>
+        </svg>
+        <h2>We picked them. You find them.</h2>
+        <p>One each. People you've never met. Clues at the door. The rest is on you.</p>
+      </div>
+    </div>
+    <span class="ribbon">31 December 2026</span>
+    <h3 class="ask">You two in?</h3>
+    <div class="rsvp">
+      <button class="yes" type="button" aria-pressed="false">We're in</button>
+      <button class="part" type="button" aria-pressed="false">Just one of us</button>
+      <button type="button" aria-pressed="false">Can't, sadly</button>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  // sunburst behind the label art
+  var g=document.getElementById('rays'),cx=150,cy=178,R=320,n=36,s='';
+  for(var i=0;i<n;i+=2){
+    var a1=i/n*2*Math.PI,a2=(i+1)/n*2*Math.PI;
+    s+='<path d="M'+cx+' '+cy+'L'+(cx+R*Math.cos(a1)).toFixed(1)+' '+(cy+R*Math.sin(a1)).toFixed(1)+
+       'L'+(cx+R*Math.cos(a2)).toFixed(1)+' '+(cy+R*Math.sin(a2)).toFixed(1)+'Z"/>';
+  }
+  g.innerHTML=s;
+
+  var body=document.body,stage=document.getElementById('stage'),box=document.getElementById('box'),more=document.getElementById('more');
+  var nudge=setTimeout(function(){stage.classList.add('nudge')},1400);
+  function open(){
+    if(stage.classList.contains('open'))return;
+    clearTimeout(nudge);stage.classList.remove('nudge');
+    stage.classList.add('open');box.setAttribute('aria-expanded','true');
+    more.setAttribute('aria-hidden','false');body.classList.remove('shut');
+  }
+  box.addEventListener('click',open);
+  document.addEventListener('click',function(e){if(body.classList.contains('shut')&&!box.contains(e.target))open();});
+  document.querySelectorAll('.rsvp button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.rsvp button').forEach(function(o){o.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+    });
+  });
+})();
+</script>
+</body>
+</html>
