@@ -1,0 +1,23 @@
+{
+  "shutter": "#1f4f8f",
+  "yellow": "#ffc72c",
+  "red": "#d4232b",
+  "wall": "#3fa89c",
+  "cream": "#fff8e6",
+  "ink": "#1b1310",
+  "slat": "1",
+  "grain": "0.5",
+  "name-max": "112px",
+  "name-min": "40px",
+  "name-pair-ratio": "1.25",
+  "sign-max": "64px",
+  "sign-min": "30px",
+  "shout-max": "40px",
+  "hook-max": "34px",
+  "unlock-ms": "260ms",
+  "roll-ms": "1500ms",
+  "hint-ms": "2400ms",
+  "hint-gap-ms": "4200ms",
+  "hint-dur-ms": "900ms",
+  "hint-px": "14px"
+}

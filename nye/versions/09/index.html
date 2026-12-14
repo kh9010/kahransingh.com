@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>New Year's Eve</title>
+<meta name="description" content="31 December, Bangalore. We've picked someone for you to meet.">
+<meta name="theme-color" content="#f2d64b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Big+Shoulders+Display:wght@600;800;900&amp;display=swap&amp;text=%26'%2C.0123456789%3A%3FABCDEFGHIJKLMNOPRSTWY%5B%5Dabcdefghiklmnoprstuvwy%7B%7D%E2%80%99%20" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Big+Shoulders+Display:wght@600;800;900&amp;display=swap&amp;text=%26'%2C.0123456789%3A%3FABCDEFGHIJKLMNOPRSTWY%5B%5Dabcdefghiklmnoprstuvwy%7B%7D%E2%80%99%20"></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H63H3KD6WQ"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-H63H3KD6WQ');</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root { --wall: #2c2e33; --paper: #f2d64b; --ink: #1d1b18; --blue: #1f3bc4; --texture: 0.5; --name-max: 112px; --name-min: 46px; --name-pair-ratio: 1.3; --shout-max: 104px; --hook-max: 52px; --roll-ms: 1600ms; --ink-ms: 240ms; --hint-ms: 2600ms; --hint-gap-ms: 4200ms; --hint-dur-ms: 900ms; --hint-px: 16px; }
+:root {
+  --_slab: 'Alfa Slab One', Rockwell, 'Roboto Slab', Georgia, serif;
+  --_cond: 'Big Shoulders Display', 'Arial Narrow', 'Roboto Condensed', Impact, sans-serif;
+  --_w: min(100vw - 20px, 440px);
+  --_in: calc(var(--_w) - 36px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--wall); overflow-x: clip; }
+body {
+  font-family: var(--_cond); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent; overflow-x: hidden; min-height: 100svh;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--wall), white 6%), var(--wall));
+}
+::selection { background: var(--blue); color: var(--paper); }
+main { padding: 10px 10px calc(28px + env(safe-area-inset-bottom)); }
+
+/* the poster: yellow stock, a soft fold and a little tooth (both scaled by the texture dial) */
+.poster {
+  position: relative; width: var(--_w); margin: 0 auto; padding: 38px 18px 0; overflow: hidden; text-align: center;
+  background:
+    linear-gradient(97deg, transparent 49.2%, rgb(0 0 0 / calc(.05 * var(--texture))) 50%, transparent 51.4%),
+    linear-gradient(180deg, transparent 32%, rgb(0 0 0 / calc(.05 * var(--texture))) 33%, transparent 34.6%),
+    radial-gradient(140% 50% at 30% 0%, color-mix(in srgb, var(--paper), white 26%), transparent 62%),
+    var(--paper);
+  box-shadow: 0 20px 40px -18px rgb(0 0 0 / .8);
+}
+.poster::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: calc(.5 * var(--texture));
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.reg { position: absolute; top: 40px; width: 14px; height: 14px; }
+.reg::before, .reg::after { content: ""; position: absolute; background: var(--ink); }
+.reg::before { left: 6.5px; top: 0; width: 1px; height: 14px; }
+.reg::after { top: 6.5px; left: 0; height: 1px; width: 14px; }
+.reg i { position: absolute; inset: 3px; border: 1px solid var(--ink); border-radius: 50%; }
+.reg.l { left: 9px; } .reg.r { right: 9px; }
+
+.date { font-weight: 800; font-size: 1.2rem; letter-spacing: .14em; line-height: 1.3; }
+.date::before, .date::after { content: ""; display: inline-block; width: 20px; height: 3px; background: var(--ink); vertical-align: middle; margin: 0 10px 4px; }
+
+/* fitted type: each line set to the poster's measure, between a floor and a ceiling (the script refits after fonts) */
+.fit { display: block; width: max-content; max-width: none; margin-inline: auto; white-space: nowrap; }
+.head { font: 400 1rem/.86 var(--_slab); margin-top: 20px; }
+.head .nm { font-size: clamp(var(--name-min), calc(var(--_in) * 1.22 / var(--n)), var(--name-max)); }
+.head .and { display: block; font: 800 1.5rem/1 var(--_cond); letter-spacing: .06em; margin: 8px auto 6px; }
+
+/* the blue pass: blind-debossed until the roller inks it */
+.pass { position: relative; padding-top: 46px; cursor: pointer; }
+.printed .pass { cursor: default; }
+.p2 { color: var(--blue); }
+.js .poster:not(.printed) .p2:not(.inked) {
+  color: var(--paper);
+  text-shadow: 1px 1px 0 color-mix(in srgb, var(--paper), white 55%), -1px -1px 0 rgb(110 84 0 / calc(.15 + .3 * var(--texture)));
+}
+.js .p2 { transition: color var(--ink-ms) ease, text-shadow var(--ink-ms) ease; }
+.shout { font-weight: 900; line-height: .86; }
+.shout .fit { font-size: clamp(2.6rem, calc(var(--_in) * 2.1 / var(--n)), var(--shout-max)); }
+.meet { font: 400 1.36rem/1.14 var(--_slab); max-width: 15em; margin: 18px auto 0; text-wrap: balance; }
+.quote { margin: 26px 2px 0; padding-top: 16px; border-top: 3px solid currentColor; font-weight: 600; font-size: 1.5rem; line-height: 1.1; text-align: left; text-wrap: pretty; }
+.quote p + p { margin-top: .5em; }
+.quote p:first-child::before { content: "\201C"; }
+.quote p:last-child::after { content: "\201D"; }
+.sign { font-weight: 800; font-size: 1.05rem; letter-spacing: .1em; margin-top: 18px; text-align: right; }
+.sign::before { content: ""; display: inline-block; width: 20px; height: 2px; background: currentColor; vertical-align: middle; margin-right: 8px; }
+.meet + .sign { text-align: center; }
+
+/* the roller: parked at the head of the pass; a tap rolls it down and it prints what it passes */
+.roller {
+  position: absolute; left: -6px; right: -6px; top: -2px; height: 44px; z-index: 3; border: 0; padding: 0; background: none;
+  color: var(--paper); font: 800 1.02rem/1 var(--_cond); letter-spacing: .14em; cursor: pointer;
+}
+.roller svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.roller .lbl { position: relative; display: block; padding-top: 1px; }
+.roller:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.roller.hint { animation: nudge var(--hint-dur-ms) cubic-bezier(.4,0,.2,1); }
+@keyframes nudge { 45% { transform: translateY(var(--hint-px)); } }
+.rolling .roller { animation: roll var(--roll-ms) cubic-bezier(.45,.05,.55,.95) forwards; pointer-events: none; }
+.rolling .roller .lbl { opacity: 0; transition: opacity calc(var(--ink-ms) * .6) ease; }
+@keyframes roll { 85% { opacity: 1; } to { transform: translateY(var(--dist, 600px)); opacity: 0; } }
+.printed .roller, html:not(.js) .roller { display: none; }
+
+/* below the pass: black again */
+.stars { display: flex; justify-content: center; gap: 16px; margin-top: 40px; }
+.stars svg { width: 18px; height: 18px; fill: var(--ink); }
+.hook { font: 400 1rem/.95 var(--_slab); margin-top: 22px; }
+.hook .fit { font-size: clamp(1.7rem, calc(var(--_in) * 1.3 / var(--n)), var(--hook-max)); }
+.plan { margin: 32px 0 0; border-block: 3px solid var(--ink); padding: 14px 0 15px; }
+.plan .row { font-weight: 800; font-size: 1.85rem; line-height: 1.02; letter-spacing: .03em; text-wrap: balance; }
+.plan .row + .row { margin-top: 10px; padding-top: 10px; background: linear-gradient(var(--ink), var(--ink)) top center / 36px 2px no-repeat; }
+
+/* the answer: the ask, then tear-off stubs along the foot of the poster */
+.rsvp { margin-top: 40px; }
+.rsvp h2 { font: 400 2.3rem/1 var(--_slab); }
+.rsvp .by { font-weight: 600; font-size: 1.25rem; margin-top: 8px; }
+.rsvp .rule { display: none; }
+.st:not(.ask) { padding-bottom: 30px; }
+.choices { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 24px -18px 0; border-top: 2px dashed var(--ink); }
+.choice {
+  display: flex; align-items: center; justify-content: center; min-height: 6.2rem; padding: .9rem .5rem 1rem;
+  font: 800 1.45rem/1.05 var(--_cond); letter-spacing: .03em; text-decoration: none; text-wrap: balance;
+  color: var(--ink); background: transparent; border: 0; border-left: 2px dashed var(--ink); cursor: pointer;
+  transition: background-color .2s cubic-bezier(.4,0,.2,1);
+}
+.choice:first-child { border-left: 0; }
+.choice[data-a="yes"] { background: var(--ink); color: var(--paper); }
+.choice:active { background: rgb(29 27 24 / .1); }
+.choice[data-a="yes"]:active { background: color-mix(in srgb, var(--ink), white 14%); }
+.choice:focus-visible, .skip:focus-visible, .change:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: -5px; }
+.after { font: 400 1.4rem/1.15 var(--_slab); max-width: 15em; margin: 0 auto; text-wrap: balance; }
+.q { display: grid; gap: 10px; margin-top: 22px; text-align: left; }
+.q label { font-weight: 800; font-size: 1.3rem; line-height: 1.1; text-align: center; }
+.q .field { display: grid; gap: 4px; }
+.q .who { font-weight: 800; font-size: 1.05rem; letter-spacing: .06em; }
+textarea {
+  width: 100%; min-height: 4.6rem; resize: vertical; padding: .7rem .8rem; border: 2px solid var(--ink); border-radius: 0;
+  background: color-mix(in srgb, var(--paper), white 45%); color: var(--ink); font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.q .row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.q .choice { min-height: 3.4rem; border: 0; background: var(--ink); color: var(--paper); }
+.skip, .change {
+  background: none; border: 0; color: var(--ink); font: 700 1.15rem/1 var(--_cond); letter-spacing: .04em; padding: .9rem .6rem; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em;
+}
+.change { margin-top: 12px; }
+[hidden] { display: none !important; }
+
+.instant .p2, .instant .roller { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .p2, .choice { transition: none !important; }
+  .roller { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<article class="poster" id="poster">
+  <span class="reg l" aria-hidden="true"><i></i></span><span class="reg r" aria-hidden="true"><i></i></span>
+  <p class="date">31 December 2026</p>
+  <h1 class="head two"><span class="fit nm" data-fit="name" style="--n: 7">Kaushik</span><span class="and">and</span><span class="fit nm" data-fit="name" style="--n: 6">Swati.</span></h1>
+
+  <div class="pass" id="pass">
+    <button class="roller" id="roller" type="button" aria-controls="pass" aria-expanded="false">
+      <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="rl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--paper)" stop-opacity=".22"/><stop offset=".45" style="stop-color: var(--blue)" stop-opacity="0"/><stop offset="1" style="stop-color: var(--ink)" stop-opacity=".45"/></linearGradient></defs>
+        <rect x="0" y="18" width="10" height="8" rx="2" style="fill: var(--ink)"/><rect x="390" y="18" width="10" height="8" rx="2" style="fill: var(--ink)"/>
+        <rect x="8" y="4" width="384" height="36" rx="18" style="fill: var(--blue)"/>
+        <rect x="8" y="4" width="384" height="36" rx="18" fill="url(#rl)"/>
+        <rect x="22" y="9" width="356" height="3" rx="1.5" style="fill: var(--paper)" opacity=".35"/>
+      </svg>
+      <span class="lbl">Tap to print</span>
+    </button>
+    <p class="p2 shout"><span class="fit" data-fit="shout" style="--n: 11">New Year’s.</span></p><p class="p2 shout"><span class="fit" data-fit="shout" style="--n: 10">Our place.</span></p>
+    <p class="p2 meet">There’s someone we want each of you to meet.</p>
+    <blockquote class="p2 quote"><p>It’s not New Year’s without you two. Come hungry, stay late.</p></blockquote>
+    <p class="p2 sign">Kahran and Gourav</p>
+  </div>
+
+  <div class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0l2.2 6.2L18.7 5l-4.3 5 4.3 5-6.5-1.2L10 20l-2.2-6.2L1.3 15l4.3-5-4.3-5 6.5 1.2z"/></svg><svg viewBox="0 0 20 20"><path d="M10 0l2.2 6.2L18.7 5l-4.3 5 4.3 5-6.5-1.2L10 20l-2.2-6.2L1.3 15l4.3-5-4.3-5 6.5 1.2z"/></svg><svg viewBox="0 0 20 20"><path d="M10 0l2.2 6.2L18.7 5l-4.3 5 4.3 5-6.5-1.2L10 20l-2.2-6.2L1.3 15l4.3-5-4.3-5 6.5 1.2z"/></svg></div>
+  <h2 class="hook"><span class="fit" data-fit="hook" style="--n: 15">We picked them.</span><span class="fit" data-fit="hook" style="--n: 14">You find them.</span></h2>
+  <div class="plan"><p class="row first">Thursday 31 December, 7pm</p><p class="row">Bangalore</p></div>
+
+  <section class="rsvp" id="rsvp" data-state="ask">
+  <div class="rule"></div>
+  <div class="st ask">
+    <h2>You two in?</h2>
+    <div class="choices">
+      <a class="choice" data-a="yes" href="https://wa.me/14259414613?text=Hi%20Kahran%20and%20Gourav%2C%20it's%20Kaushik%20and%20Swati.%20We%E2%80%99re%20in.">We’re in</a>
+      <a class="choice alt" data-a="one" href="https://wa.me/14259414613?text=Hi%20Kahran%20and%20Gourav%2C%20it's%20Kaushik%20and%20Swati.%20Just%20one%20of%20us.">Just one of us</a>
+      <a class="choice alt" data-a="no" href="https://wa.me/14259414613?text=Hi%20Kahran%20and%20Gourav%2C%20it's%20Kaushik%20and%20Swati.%20Can%E2%80%99t%2C%20sadly.">Can’t, sadly</a>
+    </div>
+  </div>
+  <div class="st one" hidden>
+    <p class="after">Which one of you?</p>
+    <div class="choices"><button class="choice" type="button" data-who-pick="Kaushik">Kaushik</button><button class="choice" type="button" data-who-pick="Swati">Swati</button></div>
+  </div>
+  <div class="st yes" hidden>
+    <p class="after"></p>
+    <form class="q">
+      <label>Something you could talk about for an hour?</label>
+      <div class="field" data-who="Kaushik"><p class="who">Kaushik</p><textarea name="talk-Kaushik" rows="3" maxlength="400" aria-label="Something you could talk about for an hour? Kaushik"></textarea></div><div class="field" data-who="Swati"><p class="who">Swati</p><textarea name="talk-Swati" rows="3" maxlength="400" aria-label="Something you could talk about for an hour? Swati"></textarea></div>
+      <div class="row"><button class="choice" type="submit">Send</button><button class="skip" type="button">Skip</button></div>
+    </form>
+  </div>
+  <div class="st done" hidden>
+    <p class="after"></p>
+    <button class="change" type="button">Change my answer</button>
+  </div>
+</section>
+</article>
+</main>
+<script type="application/json" id="d">{"slug":"kaushik-swati-l5l64o","names":["Kaushik","Swati"],"label":"Kaushik and Swati","host":"14259414613","form":null,"t":{"reply":"Hi Kahran and Gourav, it's {{NAMES}}. {{ANSWER}}","reply_talk":"One thing {{WHO}} could talk about for an hour: {{TALK}}","partial":"Just {{NAME}} is coming.","answer_yes":"We’re in.","answer_no":"Can’t, sadly.","after_yes":"Knew it. See you on the 31st.","after_yes_couple":"Knew it. See you both on the 31st.","after_question":"Perfect. See you on the 31st.","after_no":"Boo. If that changes, come back."}}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('d').textContent);
+  const root = document.documentElement, css = (k) => getComputedStyle(root).getPropertyValue('--' + k).trim();
+  // ms() reads any numeric dial (milliseconds or pixels) off :root
+  const ms = (k) => parseFloat(css(k)) || 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const key = (k) => 'nye26:' + D.slug + ':' + k;
+  const get = (k) => { try { return JSON.parse(localStorage.getItem(key(k))) } catch { return null } };
+  const put = (k, v) => { try { v == null ? localStorage.removeItem(key(k)) : localStorage.setItem(key(k), JSON.stringify(v)) } catch {} };
+
+  // fitted type: every .fit line set to its block's measure, kept between its kind's floor and ceiling
+  const caps = { name: () => [ms('name-min'), ms('name-max')], shout: () => [0, ms('shout-max')], hook: () => [0, ms('hook-max')] };
+  const fit = () => {
+    for (const el of document.querySelectorAll('.fit')) {
+      const box = el.parentElement, cs = getComputedStyle(box);
+      const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      el.style.cssText = el.style.cssText.replace(/(white-space|width):[^;]*;?/g, ''); el.style.fontSize = '100px';
+      const w = el.getBoundingClientRect().width || 1;
+      const [lo, hi] = (caps[el.dataset.fit] || caps.hook)();
+      let size = Math.min(hi, room * 100 / w);
+      // a name holds its floor, breaking between words if it must; a single word too long for the measure at the floor
+      // (none on the list) is set to the measure instead, never broken mid-word
+      if (size < lo && /\s/.test(el.textContent.trim())) { size = lo; el.style.whiteSpace = 'normal'; el.style.width = 'auto'; }
+      el.style.fontSize = size.toFixed(2) + 'px';
+    }
+    // a couple reads as a pair: the shorter name may stand at most name-pair-ratio times the longer one's size
+    const nm = [...document.querySelectorAll('.head .nm')], least = Math.min(...nm.map((el) => parseFloat(el.style.fontSize)));
+    if (nm.length > 1) for (const el of nm) el.style.fontSize = Math.min(parseFloat(el.style.fontSize), least * ms('name-pair-ratio')).toFixed(2) + 'px';
+  };
+  fit();
+  if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); }
+  addEventListener('resize', fit);
+
+  // the pass: the roller rolls down once and prints each line as it reaches it; remembered; printed at once under reduced motion
+  const poster = document.getElementById('poster'), pass = document.getElementById('pass'), roller = document.getElementById('roller');
+  const inks = [...pass.querySelectorAll('.p2')];
+  let hints, nudges = 0, done;
+  const finish = () => {
+    poster.classList.remove('rolling'); poster.classList.add('printed');
+    for (const el of inks) { el.classList.add('inked'); el.style.transitionDelay = ''; }
+    roller.setAttribute('aria-expanded', 'true');
+  };
+  const print = (instant) => {
+    if (done) return; done = true;
+    clearTimeout(hints); roller.classList.remove('hint');
+    if (instant) { poster.classList.add('instant'); finish(); return; }
+    put('open', 1);
+    try { gtag('event', 'nye_open') } catch {}
+    const top = roller.getBoundingClientRect().top, dist = pass.getBoundingClientRect().bottom - top - roller.offsetHeight * .5;
+    poster.style.setProperty('--dist', dist.toFixed(0) + 'px');
+    for (const el of inks) {
+      const y = el.getBoundingClientRect().top - top + el.offsetHeight * .4;
+      el.style.transitionDelay = (ms('roll-ms') * Math.max(0, Math.min(1, y / dist))).toFixed(0) + 'ms';
+      el.classList.add('inked');
+    }
+    poster.classList.add('rolling');
+    setTimeout(finish, ms('roll-ms') + ms('ink-ms'));
+  };
+  const nudge = () => {
+    if (done) return;
+    roller.classList.remove('hint'); void roller.offsetWidth; roller.classList.add('hint');
+    if (++nudges < 2) hints = setTimeout(nudge, ms('hint-gap-ms'));
+  };
+  if (still || get('open') || location.hash === '#open') print(true);
+  else hints = setTimeout(nudge, ms('hint-ms'));
+  roller.addEventListener('click', (e) => { e.stopPropagation(); print(false); });
+  pass.addEventListener('click', () => print(false));
+
+  // the answer: one seam, sendRsvp; WhatsApp until a form is configured (01's, unchanged)
+  const box = document.getElementById('rsvp');
+  if (!box) return;
+  const fill = (s, o) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in o ? o[k] : m));
+  const T = D.t;
+  const compose = (r) => {
+    let s = fill(T.reply, { NAMES: D.label, ANSWER: r.text });
+    for (const [who, talk] of Object.entries(r.talk || {})) if (talk.trim()) s += '\n' + fill(T.reply_talk, { WHO: D.names.length > 1 ? who : 'I', TALK: talk.trim() });
+    return s;
+  };
+  const waLink = (text) => 'https://wa.me/' + (D.host || '') + '?text=' + encodeURIComponent(text);
+  async function sendRsvp(r) {
+    try { gtag('event', 'nye_rsvp', { answer: r.answer }) } catch {}
+    if (D.form && D.form.id) {
+      const body = new URLSearchParams(), e = D.form.entries || {};
+      const vals = { slug: D.slug, names: D.label, answer: r.answer, coming: r.coming.join(', '), talk: Object.entries(r.talk || {}).map(([w, t]) => w + ': ' + t).join(' | ') };
+      for (const k in e) if (e[k]) body.append(e[k], vals[k] || '');
+      try { await fetch('https://docs.google.com/forms/d/e/' + D.form.id + '/formResponse', { method: 'POST', mode: 'no-cors', body }); return } catch {}
+    }
+    location.href = waLink(compose(r));
+  }
+
+  const st = (name) => { for (const el of box.querySelectorAll('.st')) el.hidden = !el.classList.contains(name); box.dataset.state = name; };
+  const doneText = (r) => r.answer === 'no' ? T.after_no : r.sent ? T.after_question : (r.coming.length > 1 ? T.after_yes_couple : T.after_yes);
+  const end = (r) => {
+    put('reply', r);
+    box.querySelector('.st.done .after').textContent = doneText(r);
+    st('done');
+    sendRsvp(r);
+  };
+  let pending = null;
+  const ask = (coming) => {
+    pending = { answer: coming.length === D.names.length ? 'yes' : 'one', coming };
+    const q = box.querySelector('.st.yes');
+    q.querySelector('.after').textContent = coming.length > 1 ? T.after_yes_couple : T.after_yes;
+    for (const f of q.querySelectorAll('.field')) f.hidden = !coming.includes(f.dataset.who);
+    st('yes');
+  };
+  box.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]');
+    if (a) {
+      e.preventDefault();
+      if (a.dataset.a === 'yes') ask(D.names.slice());
+      else if (a.dataset.a === 'one') st('one');
+      else end({ answer: 'no', coming: [], text: T.answer_no });
+      return;
+    }
+    const who = e.target.closest('[data-who-pick]');
+    if (who) { ask([who.dataset.whoPick]); return; }
+    if (e.target.closest('.skip')) { submit(false); return; }
+    if (e.target.closest('.change')) { put('reply', null); st('ask'); box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }
+  });
+  const submit = (withTalk) => {
+    const r = pending; if (!r) return;
+    r.talk = {};
+    if (withTalk) for (const w of r.coming) { const t = box.querySelector(`.field[data-who="${w}"] textarea`); if (t && t.value.trim()) r.talk[w] = t.value.trim(); }
+    r.sent = withTalk && Object.keys(r.talk).length > 0;
+    r.text = r.answer === 'yes' ? T.answer_yes : fill(T.partial, { NAME: r.coming[0] });
+    end(r);
+  };
+  box.querySelector('form.q').addEventListener('submit', (e) => { e.preventDefault(); submit(true); });
+  const prior = get('reply');
+  if (prior) { box.querySelector('.st.done .after').textContent = doneText(prior); st('done'); }
+})();
+</script>
+<script>if (/[?&]tune\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const s = document.createElement('script'); s.src = '/tools/nye/versions/09/tune.js'; document.body.append(s); }</script>
+</body>
+</html>

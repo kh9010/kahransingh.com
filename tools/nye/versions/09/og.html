@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="%%FONT_URL%%">
+<style>
+:root { %%DIALS%% }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { background: var(--wall); padding: 24px 40px 0; }
+.card {
+  position: relative; height: 100%; padding: 40px 80px 34px; text-align: center; color: var(--ink); overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  background:
+    linear-gradient(180deg, transparent 52%, rgb(0 0 0 / calc(.05 * var(--texture))) 53%, transparent 55%),
+    radial-gradient(120% 70% at 30% 0%, color-mix(in srgb, var(--paper), white 26%), transparent 62%),
+    var(--paper);
+}
+.reg { position: absolute; top: 50px; width: 22px; height: 22px; }
+.reg::before, .reg::after { content: ""; position: absolute; background: var(--ink); }
+.reg::before { left: 10.5px; top: 0; width: 1.5px; height: 22px; }
+.reg::after { top: 10.5px; left: 0; height: 1.5px; width: 22px; }
+.reg i { position: absolute; inset: 5px; border: 1.5px solid var(--ink); border-radius: 50%; }
+.reg.l { left: 24px; } .reg.r { right: 24px; }
+.date { font: 800 34px/1.2 'Big Shoulders Display', 'Arial Narrow', sans-serif; letter-spacing: .14em; }
+.date::before, .date::after { content: ""; display: inline-block; width: 34px; height: 5px; background: var(--ink); vertical-align: middle; margin: 0 18px 7px; }
+.fit { display: block; width: max-content; margin: 0 auto; white-space: nowrap; }
+.names { font: 400 150px/.88 'Alfa Slab One', Rockwell, Georgia, serif; margin-top: 22px; }
+.names .and { display: block; font: 800 40px/1 'Big Shoulders Display', 'Arial Narrow', sans-serif; letter-spacing: .06em; margin: 10px auto 8px; }
+.shout { font: 900 110px/.9 'Big Shoulders Display', 'Arial Narrow', sans-serif; color: var(--blue); margin-top: 22px; }
+</style></head>
+<body><div class="card">
+<span class="reg l"><i></i></span><span class="reg r"><i></i></span>
+<p class="date">%%OVERLINE%%</p>
+<p class="names%%NAMES_CLASS%%">%%OG_NAMES%%</p>
+<p class="shout"><span class="fit">%%OG_SHOUT%%</span></p>
+</div>
+<script>
+const fit = () => { for (const el of document.querySelectorAll('.fit')) { el.style.fontSize = '100px'; const w = el.getBoundingClientRect().width || 1, room = el.parentElement.clientWidth; el.style.fontSize = Math.min(el.closest('.names') ? (el.closest('.two') ? 146 : 230) : 100, room * 100 / w) + 'px' } }
+fit(); document.fonts.ready.then(fit)
+</script>
+</body></html>

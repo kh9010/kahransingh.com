@@ -1,0 +1,13 @@
+{
+  "time": null,
+  "address": null,
+  "rsvp_by": null,
+  "dress": null,
+  "host_whatsapp": null,
+  "google_form": null,
+  "placeholders": {
+    "time": "[time]",
+    "address": "[address]",
+    "rsvp_by": "[26 December]"
+  }
+}

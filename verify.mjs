@@ -801,12 +801,18 @@ checkNow("every page carries the Analytics tag, and track.js still finds what it
   //   redirect stubs (meta refresh) hand the visitor on to a tagged page;
   //   lately/record/  tools/weekly_record.py rewrites it each week from its template, which carries the tag, and refuses
   //                   to overwrite a hand edit, so it picks the tag up on the next run rather than by hand.
+  // Not walked: what _config.yml's `exclude` keeps out of the Pages (Jekyll) build, so never served (tools/ holds build
+  // sources such as the NYE templates). Read from the file itself, so taking a path out of `exclude` brings it back here.
+  const EXCLUDED = (/^exclude:\n((?:[ \t]+-[^\n]*\n?)+)/m.exec(readFileSync(path.join(ROOT, "_config.yml"), "utf8")) || [, ""])[1]
+    .split("\n").map((l) => l.replace(/^\s*-\s*/, "").replace(/\/$/, "").trim()).filter(Boolean);
+  if (!EXCLUDED.includes("tools")) throw new Error("_config.yml no longer excludes tools/ (its build sources would be served untagged)");
   const TAG = /googletagmanager\.com\/gtag\/js\?id=G-H63H3KD6WQ[\s\S]*gtag\('config', 'G-H63H3KD6WQ'\)/;
   const pages = [];
   (function walk(dir) {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       if (e.name.startsWith(".") || e.name === "node_modules") continue;
       const p = path.join(dir, e.name);
+      if (EXCLUDED.includes(path.relative(ROOT, p))) continue;
       if (e.isDirectory()) walk(p); else if (e.name.endsWith(".html")) pages.push(path.relative(ROOT, p));
     }
   })(ROOT);
@@ -837,5 +843,8 @@ checkNow("every page carries the Analytics tag, and track.js still finds what it
   has("poems/related.js", "s.src = '/track.js'", "the line that loads /track.js on every poem");
   return `${tagged} pages tagged, ${exempt} exempt (study drafts, redirects, the weekly record copy); track.js loaded on the home (the stone, /v3/ and /v2/), the three Abouts, the photography page and every poem`;
 });
+
+// The New Year's Eve invitations (/nye/, built by tools/nye/build.mjs): noindex, no guest list in the repo, a preview per invite.
+{ const { checks } = await import("./tools/nye/checks.mjs"); for (const [name, fn] of Object.entries(checks)) checkNow(name, fn); }
 
 process.exit(0)

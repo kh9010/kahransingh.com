@@ -1,0 +1,18 @@
+{
+  "wall": "#2c2e33",
+  "paper": "#f2d64b",
+  "ink": "#1d1b18",
+  "blue": "#1f3bc4",
+  "texture": "0.5",
+  "name-max": "112px",
+  "name-min": "46px",
+  "name-pair-ratio": "1.3",
+  "shout-max": "104px",
+  "hook-max": "52px",
+  "roll-ms": "1600ms",
+  "ink-ms": "240ms",
+  "hint-ms": "2600ms",
+  "hint-gap-ms": "4200ms",
+  "hint-dur-ms": "900ms",
+  "hint-px": "16px"
+}

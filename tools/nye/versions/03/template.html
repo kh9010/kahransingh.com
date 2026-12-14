@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%OG_DESC%%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%%OG_TITLE%%">
+<meta property="og:description" content="%%OG_DESC%%">
+<meta property="og:url" content="%%OG_URL%%">
+<meta property="og:image" content="%%OG_IMAGE%%">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%OG_TITLE%%">
+<meta name="twitter:description" content="%%OG_DESC%%">
+<meta name="twitter:image" content="%%OG_IMAGE%%">
+<meta name="theme-color" content="%%THEME%%">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="%%FONT_URL%%" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="%%FONT_URL%%"></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H63H3KD6WQ"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-H63H3KD6WQ');</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root { %%DIALS%% }
+:root {
+  --_text: 'Newsreader', 'Iowan Old Style', 'Palatino', Georgia, serif;
+  --_hand: 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive;
+  --_scene: min(100vw, var(--scene-max));
+  --_place: calc((var(--_scene) - var(--edge) * 2) / 2);
+  --_card: calc(var(--_place) * var(--card-w));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--cloth); }
+body {
+  font-family: var(--_text); font-optical-sizing: auto; color: var(--ink);
+  font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+::selection { background: color-mix(in srgb, var(--gold) 40%, transparent); }
+/* the cloth: linen, block-printed down both edges */
+main {
+  display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 100svh;
+  background-color: var(--cloth);
+  background-image:
+    radial-gradient(circle, var(--red) 1.3px, transparent 1.7px),
+    radial-gradient(circle, var(--red) 1.3px, transparent 1.7px),
+    linear-gradient(var(--red), var(--red)), linear-gradient(var(--red), var(--red)),
+    linear-gradient(var(--red), var(--red)), linear-gradient(var(--red), var(--red)),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / var(--weave)) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(60 40 20 / var(--weave)) 0 1px, transparent 1px 3px);
+  background-size: 8px 12px, 8px 12px, 1px 100%, 1px 100%, 1px 100%, 1px 100%, auto, auto;
+  background-position: left 5px top 0, right 5px top 0, left 3px top 0, left 13px top 0, right 3px top 0, right 13px top 0, 0 0, 0 0;
+  background-repeat: repeat-y, repeat-y, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+
+/* the table from above */
+.table { width: var(--_scene); padding: 1.3rem var(--edge) .4rem; display: flex; flex-direction: column; align-items: center; }
+.overline { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); font-variant-numeric: lining-nums; }
+.seats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.far { display: none; }
+.two .far { display: grid; }
+.place { position: relative; aspect-ratio: 200 / 220; }
+.place svg.set { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.far svg.set { rotate: 180deg; }
+.reg { --_line: var(--red); --_fill: transparent; --_nap: transparent; translate: var(--register-px) var(--register-px); opacity: var(--register-alpha); }
+.ink { --_line: var(--ink); --_fill: color-mix(in srgb, var(--paper) 88%, transparent); --_nap: color-mix(in srgb, var(--paper) 60%, var(--cloth)); }
+.l { fill: none; stroke: var(--_line); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.f { fill: var(--_fill); }
+.n { fill: var(--_nap); }
+.s { fill: none; stroke: var(--red); stroke-width: 1; opacity: .8; }
+.reg .s { stroke: none; }
+.runner { width: calc(100% + var(--edge)); margin: .2rem calc(var(--edge) * -.5); height: auto; display: block; overflow: visible; }
+.mgp { fill: var(--gold); stroke: color-mix(in srgb, var(--red) 70%, var(--gold)); stroke-width: 3.2; stroke-dasharray: 2.1 1.5; }
+.mgc { fill: color-mix(in srgb, var(--red) 80%, var(--ink)); }
+.leaf { fill: none; stroke: var(--ink); stroke-width: 1; opacity: .7; }
+.glow { opacity: var(--glow); }
+
+/* place cards: theirs written in a hand, the other one blank */
+.pc {
+  position: absolute; left: calc((1 - var(--card-w)) * 50%); top: 3%; width: var(--_card); aspect-ratio: 2.2;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper); border-radius: 1.5px;
+  box-shadow: 0 1px 0 rgb(60 40 20 / .12), 0 6px 12px -6px rgb(60 40 20 / .45), var(--register-px) var(--register-px) 0 color-mix(in srgb, var(--red) calc(var(--register-alpha) * 60%), transparent);
+}
+.pc::before { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); pointer-events: none; }
+.far .pc { top: auto; bottom: 3%; }
+.nm { font-family: var(--_hand); font-weight: 400; line-height: 1; white-space: nowrap; padding-top: .1em; font-size: min(var(--name-max), calc(var(--_card) * var(--name-fit) / var(--fit))); }
+.blank::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 31%; border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); }
+.key {
+  position: absolute; inset: 0; border: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; text-align: left;
+}
+.key:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.key .pc { transition: translate var(--slide-ms) var(--slide-ease), rotate var(--slide-ms) var(--slide-ease); translate: var(--slide-x) var(--slide-y); rotate: var(--slide-turn); }
+/* the note from the hosts, tucked under the blank card */
+.tuck {
+  position: absolute; left: 38%; top: 18%; width: 46%; aspect-ratio: 1.45; rotate: 6deg;
+  background: var(--paper); border-radius: 1px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 9%;
+  box-shadow: 0 4px 9px -5px rgb(60 40 20 / .5);
+  background-image: linear-gradient(to bottom, transparent 49.5%, color-mix(in srgb, var(--ink) 10%, transparent) 50%, transparent 51.5%);
+  transition: opacity var(--note-ms) ease var(--note-delay-ms), translate var(--note-ms) ease var(--note-delay-ms), scale var(--note-ms) ease var(--note-delay-ms);
+  opacity: 0; translate: 0 -14%; scale: 1.06;
+}
+.tuck::before { content: ""; position: absolute; left: 50%; top: 30%; width: 15%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--red); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--red) 70%, var(--ink)); }
+.tuck .to { font-family: var(--_hand); font-size: calc(var(--_card) * .17); line-height: 1; white-space: nowrap; }
+.js main:not(.told) .key .pc { translate: 0 0; rotate: 0deg; }
+.js main:not(.told) .tuck { opacity: 1; translate: 0 0; scale: 1; }
+
+/* the letter the note opens into */
+.letter { display: grid; grid-template-rows: 1fr; width: var(--_scene); padding: 0 calc(var(--edge) - 6px); transition: grid-template-rows var(--note-ms) var(--slide-ease) var(--note-delay-ms); }
+.letter > div { overflow: hidden; min-height: 0; padding: 0 6px; }
+.sheet {
+  margin: .9rem 0 1.8rem; padding: 1.5rem 1.35rem 1.2rem; text-align: left; background: var(--paper); rotate: -.6deg;
+  box-shadow: 0 1px 0 rgb(60 40 20 / .1), 0 12px 24px -14px rgb(60 40 20 / .55);
+  background-image: linear-gradient(to bottom, transparent 49.7%, color-mix(in srgb, var(--ink) 7%, transparent) 50%, transparent 50.6%);
+  transition: opacity var(--note-ms) ease var(--note-delay-ms), translate var(--note-ms) var(--slide-ease) var(--note-delay-ms);
+}
+.opening { font-style: italic; font-size: 1.36rem; line-height: 1.3; text-wrap: balance; margin-bottom: .85rem; }
+.note { font-size: var(--note-size); line-height: 1.62; text-wrap: pretty; margin-bottom: .7rem; font-variation-settings: 'opsz' 14; }
+.sign { font-family: var(--_hand); font-size: 1.95rem; line-height: 1.1; text-align: right; }
+.js main:not(.told) .letter { grid-template-rows: 0fr; }
+.js main:not(.told) .sheet { opacity: 0; translate: 0 -2.5rem; }
+
+/* the table being laid: the cards set down, theirs first */
+.js .table.arriving .pc { animation: setdown var(--arrive-ms) cubic-bezier(.2,.7,.2,1) var(--arrive-delay-ms) both; }
+.js .table.arriving .blank { animation-delay: calc(var(--arrive-delay-ms) + var(--arrive-stagger-ms)); }
+.js .table.arriving .tuck { animation: fadein var(--arrive-ms) ease calc(var(--arrive-delay-ms) + var(--arrive-stagger-ms) * .5) both; }
+@keyframes setdown { from { opacity: 0; transform: translateY(-9px) scale(1.05); } }
+.table.nudge .key .pc { animation: nudge var(--nudge-ms) cubic-bezier(.4,0,.2,1); }
+@keyframes nudge { 35% { transform: translate(calc(var(--nudge-px) * -.6), calc(var(--nudge-px) * -1)) rotate(-1.5deg); } }
+.instant .pc, .instant .tuck, .instant ~ .letter, .instant ~ .letter .sheet { transition: none !important; animation: none !important; }
+
+/* the game, the details, the answer */
+section { width: 100%; max-width: var(--scene-max); padding: 2.4rem var(--edge); display: flex; flex-direction: column; align-items: center; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.55rem; line-height: 1.25; max-width: 15em; text-wrap: balance; }
+.idea { margin-top: 1rem; max-width: 30em; color: var(--dim); text-wrap: pretty; }
+.rule { width: 2.8rem; height: 6px; margin: 0 auto 1.5rem; background: radial-gradient(circle, var(--red) 1.4px, transparent 1.8px) 0 0 / 9.33px 6px repeat-x; }
+.label { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 1.3rem; }
+.details dl { display: grid; gap: 1.15rem; }
+.details dt { font-style: italic; font-size: .9rem; color: var(--dim); }
+.details dd { font-size: 1.22rem; line-height: 1.35; }
+.ph { border-bottom: 1px dashed currentColor; opacity: .7; }
+.rsvp { padding-bottom: 2.4rem; }
+.rsvp h2 { font-size: 1.7rem; }
+.rsvp .by { color: var(--dim); font-size: .98rem; margin-top: .45rem; }
+.choices { display: grid; gap: .7rem; width: min(100%, 21rem); margin-top: 1.6rem; }
+.choice {
+  display: flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: .6rem 1rem;
+  font: italic 400 1.2rem/1.2 var(--_text); text-decoration: none; cursor: pointer; border-radius: 2px;
+  background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
+  box-shadow: var(--register-px) var(--register-px) 0 color-mix(in srgb, var(--red) calc(var(--register-alpha) * 100%), transparent);
+  -webkit-tap-highlight-color: transparent; transition: transform .2s cubic-bezier(.4,0,.2,1);
+}
+.choice.alt { background: transparent; color: var(--ink); border-color: color-mix(in srgb, var(--ink) 40%, transparent); box-shadow: none; }
+.choice:active { transform: translateY(1px); }
+.choice:focus-visible, .skip:focus-visible, .change:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.after { font-size: 1.2rem; line-height: 1.45; max-width: 19em; font-style: italic; text-wrap: balance; }
+.q { display: grid; gap: .8rem; width: min(100%, 21rem); margin-top: 1.8rem; text-align: left; }
+.q label { font-style: italic; font-size: 1.02rem; text-align: center; }
+.q .field { display: grid; gap: .3rem; }
+.q .who { font-family: var(--_hand); font-size: 1.5rem; line-height: 1; }
+textarea {
+  width: 100%; min-height: 4.6rem; resize: vertical; padding: .7rem .8rem; border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); background: var(--paper); color: var(--ink);
+  font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.rsvp .row { display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: center; }
+.skip, .change {
+  background: none; border: 0; color: var(--dim); font: italic 1rem/1 var(--_text); padding: .9rem .6rem; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+}
+.change { margin-top: 1.4rem; }
+[hidden] { display: none !important; }
+footer { padding: 1.6rem var(--edge) calc(3rem + env(safe-area-inset-bottom)); }
+footer p { font-family: var(--_hand); font-size: 2rem; line-height: 1.1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .key .pc, .tuck, .letter, .sheet, .choice { transition: none; }
+  .table.nudge .key .pc { animation: none; }
+  .js .table.arriving .pc, .js .table.arriving .tuck { animation: fadein var(--fade-ms) ease both; }
+  .fading ~ .letter .sheet { animation: fadein var(--fade-ms) ease both; }
+}
+@keyframes fadein { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+  <radialGradient id="glow"><stop offset="0" style="stop-color:var(--gold);stop-opacity:.55"/><stop offset=".45" style="stop-color:var(--gold);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></radialGradient>
+  <symbol id="set" viewBox="0 0 200 220">
+    <path class="l n" d="M12 79 L50 76.5 L52.5 196 L14.5 198.5 Z"/>
+    <path class="s" d="M18.5 82 L20.5 193 M44.5 80 L46.5 192"/>
+    <path class="l" d="M33 190 L32.2 128 M32.2 128 C24.5 124 24.2 113 25 89 M32.2 128 C40 124 40.2 113 39.5 89 M29.8 90 L30 113 M34.6 90 L34.8 113"/>
+    <circle class="l f" cx="100" cy="138" r="56"/>
+    <circle class="l" cx="100" cy="138" r="41.5"/>
+    <path class="l" d="M168 192 L167.8 146 M164.6 146 L164.8 98 C165 87 173.5 86.5 173.3 101 L172 146 Z"/>
+    <circle class="l f" cx="178" cy="52" r="13"/>
+    <circle class="l" cx="178" cy="52" r="9.2" style="opacity:.55"/>
+    <path class="l" d="M171.5 48.5 A8 8 0 0 1 175.5 44.5"/>
+  </symbol>
+  <symbol id="mg" viewBox="-10 -10 20 20"><circle class="mgp" r="7"/><circle class="mgc" r="2.6"/></symbol>
+</svg>
+<main id="m">
+<div class="table arriving%%DOORS_CLASS%%" id="table">
+  <p class="overline">%%OVERLINE%%</p>
+  <div class="seats far" aria-hidden="true">
+    <div class="place"><svg class="set" viewBox="0 0 200 220"><g filter="url(#hand)"><use class="reg" href="#set"/><use class="ink" href="#set"/></g></svg><span class="pc blank"></span></div>
+    <div class="place"><svg class="set" viewBox="0 0 200 220"><g filter="url(#hand)"><use class="reg" href="#set"/><use class="ink" href="#set"/></g></svg><span class="pc mine"><span class="nm" style="--fit: %%FIT%%">%%NAME_B%%</span></span></div>
+  </div>
+  <svg class="runner" viewBox="0 0 400 64" aria-hidden="true">
+    <circle cx="200" cy="32" r="58" fill="url(#glow)" class="glow"/>
+    <g filter="url(#hand)">
+      <path class="leaf" d="M18 34 q14 -10 30 -2 M58 30 q16 8 30 0 M104 34 q12 -9 28 -1 M268 31 q14 9 28 1 M312 34 q14 -10 30 -2 M352 30 q14 8 30 0"/>
+      <circle cx="200" cy="32" r="12" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/>
+      <circle cx="200" cy="32" r="6.5" style="fill:none;stroke:var(--ink);stroke-width:.9;opacity:.6"/>
+      <circle cx="200" cy="32" r="2.4" style="fill:var(--gold)"/><circle cx="200" cy="32" r=".9" style="fill:var(--ink)"/>
+    </g>
+    <use class="mg" href="#mg" x="26" y="20" width="20" height="20"/><use class="mg" href="#mg" x="50" y="31" width="14" height="14"/>
+    <use class="mg" href="#mg" x="80" y="21" width="17" height="17"/><use class="mg" href="#mg" x="122" y="28" width="21" height="21"/>
+    <use class="mg" href="#mg" x="152" y="19" width="14" height="14"/><use class="mg" href="#mg" x="230" y="26" width="16" height="16"/>
+    <use class="mg" href="#mg" x="258" y="17" width="21" height="21"/><use class="mg" href="#mg" x="292" y="31" width="14" height="14"/>
+    <use class="mg" href="#mg" x="326" y="20" width="19" height="19"/><use class="mg" href="#mg" x="360" y="30" width="15" height="15"/>
+  </svg>
+  <div class="seats near">
+    <div class="place"><svg class="set" viewBox="0 0 200 220" aria-hidden="true"><g filter="url(#hand)"><use class="reg" href="#set"/><use class="ink" href="#set"/></g></svg><span class="pc mine card"><span class="nm" style="--fit: %%FIT%%">%%NAME_A%%</span></span></div>
+    <div class="place"><svg class="set" viewBox="0 0 200 220" aria-hidden="true"><g filter="url(#hand)"><use class="reg" href="#set"/><use class="ink" href="#set"/></g></svg>
+      <button class="key" id="key" type="button" aria-expanded="false" aria-controls="letter" aria-label="%%HOOK%%"><span class="tuck" aria-hidden="true"><span class="to">%%FRONT%%</span></span><span class="pc blank"></span></button>
+    </div>
+  </div>
+</div>
+<div class="letter" id="letter"><div><div class="sheet"><p class="opening">%%OPENING%%</p>%%NOTE%%<p class="sign">%%SIGN%%</p></div></div></div>
+
+<section class="game">
+  <div class="rule"></div>
+  <h2>%%HOOK%%</h2>
+  <p class="idea">%%IDEA%%</p>
+</section>
+
+<section class="details">
+  <div class="rule"></div>
+  <p class="label">%%DETAILS_LABEL%%</p>
+  <dl>%%DETAILS%%</dl>
+</section>
+
+%%RSVP%%
+
+<footer><div class="rule"></div><p>%%SIGN%%</p></footer>
+</main>
+<script type="application/json" id="d">%%DATA%%</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('d').textContent);
+  const root = document.documentElement, css = (k) => getComputedStyle(root).getPropertyValue('--' + k).trim();
+  const ms = (k) => parseFloat(css(k)) || 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const key = (k) => 'nye26:' + D.slug + ':' + k;
+  const get = (k) => { try { return JSON.parse(localStorage.getItem(key(k))) } catch { return null } };
+  const put = (k, v) => { try { v == null ? localStorage.removeItem(key(k)) : localStorage.setItem(key(k), JSON.stringify(v)) } catch {} };
+
+  // the table: the cards set down, the blank one nudges twice if left alone; a tap moves it and the note under it opens, once
+  const main = document.getElementById('m'), table = document.getElementById('table'), btn = document.getElementById('key');
+  let hints, nudges = 0;
+  const tell = (instant) => {
+    if (main.classList.contains('told')) return;
+    clearTimeout(hints);
+    table.classList.remove('nudge', 'arriving');
+    if (instant) table.classList.add('instant');
+    if (still && !instant) table.classList.add('fading');
+    main.classList.add('told'); btn.setAttribute('aria-expanded', 'true');
+    put('told', 1);
+    if (!instant) try { gtag('event', 'nye_open') } catch {}
+  };
+  const nudge = () => {
+    if (main.classList.contains('told') || still) return;
+    table.classList.remove('arriving', 'nudge'); void table.offsetWidth; table.classList.add('nudge');
+    if (++nudges < 2) hints = setTimeout(nudge, ms('hint-gap-ms'));
+  };
+  if (get('told') || location.hash === '#open') tell(true);
+  else hints = setTimeout(nudge, ms('hint-ms') + ms('arrive-delay-ms') + ms('arrive-stagger-ms') + ms('arrive-ms'));
+  btn.addEventListener('click', () => tell(false));
+
+  // the answer: one seam, sendRsvp; WhatsApp until a form is configured
+  const box = document.getElementById('rsvp');
+  if (!box) return;
+  const fill = (s, o) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in o ? o[k] : m));
+  const T = D.t;
+  const compose = (r) => {
+    let s = fill(T.reply, { NAMES: D.label, ANSWER: r.text });
+    for (const [who, talk] of Object.entries(r.talk || {})) if (talk.trim()) s += '\n' + fill(T.reply_talk, { WHO: D.names.length > 1 ? who : 'I', TALK: talk.trim() });
+    return s;
+  };
+  const waLink = (text) => 'https://wa.me/' + (D.host || '') + '?text=' + encodeURIComponent(text);
+  async function sendRsvp(r) {
+    try { gtag('event', 'nye_rsvp', { answer: r.answer }) } catch {}
+    if (D.form && D.form.id) {
+      const body = new URLSearchParams(), e = D.form.entries || {};
+      const vals = { slug: D.slug, names: D.label, answer: r.answer, coming: r.coming.join(', '), talk: Object.entries(r.talk || {}).map(([w, t]) => w + ': ' + t).join(' | ') };
+      for (const k in e) if (e[k]) body.append(e[k], vals[k] || '');
+      try { await fetch('https://docs.google.com/forms/d/e/' + D.form.id + '/formResponse', { method: 'POST', mode: 'no-cors', body }); return } catch {}
+    }
+    location.href = waLink(compose(r));
+  }
+
+  const st = (name) => { for (const el of box.querySelectorAll('.st')) el.hidden = !el.classList.contains(name); box.dataset.state = name; };
+  const doneText = (r) => r.answer === 'no' ? T.after_no : r.sent ? T.after_question : (r.coming.length > 1 ? T.after_yes_couple : T.after_yes);
+  const finish = (r) => {
+    put('reply', r);
+    box.querySelector('.st.done .after').textContent = doneText(r);
+    st('done');
+    sendRsvp(r);
+  };
+  let pending = null;
+  const ask = (coming) => {
+    pending = { answer: coming.length === D.names.length ? 'yes' : 'one', coming };
+    const q = box.querySelector('.st.yes');
+    q.querySelector('.after').textContent = coming.length > 1 ? T.after_yes_couple : T.after_yes;
+    for (const f of q.querySelectorAll('.field')) f.hidden = !coming.includes(f.dataset.who);
+    st('yes');
+  };
+  box.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]');
+    if (a) {
+      e.preventDefault();
+      if (a.dataset.a === 'yes') ask(D.names.slice());
+      else if (a.dataset.a === 'one') st('one');
+      else finish({ answer: 'no', coming: [], text: T.answer_no });
+      return;
+    }
+    const who = e.target.closest('[data-who-pick]');
+    if (who) { ask([who.dataset.whoPick]); return; }
+    if (e.target.closest('.skip')) { submit(false); return; }
+    if (e.target.closest('.change')) { put('reply', null); st('ask'); box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }
+  });
+  const submit = (withTalk) => {
+    const r = pending; if (!r) return;
+    r.talk = {};
+    if (withTalk) for (const w of r.coming) { const t = box.querySelector(`.field[data-who="${w}"] textarea`); if (t && t.value.trim()) r.talk[w] = t.value.trim(); }
+    r.sent = withTalk && Object.keys(r.talk).length > 0;
+    r.text = r.answer === 'yes' ? T.answer_yes : fill(T.partial, { NAME: r.coming[0] });
+    finish(r);
+  };
+  box.querySelector('form.q').addEventListener('submit', (e) => { e.preventDefault(); submit(true); });
+  const prior = get('reply');
+  if (prior) { box.querySelector('.st.done .after').textContent = doneText(prior); st('done'); }
+})();
+</script>
+<script>if (/[?&]tune\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const s = document.createElement('script'); s.src = '/tools/nye/versions/%%VERSION%%/tune.js'; document.body.append(s); }</script>
+</body>
+</html>

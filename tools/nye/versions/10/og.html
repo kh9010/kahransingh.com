@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="%%FONT_URL%%">
+<style>
+:root { %%DIALS%% }
+:root { --_slab: 'Ultra', Rockwell, Georgia, serif; --_blood: color-mix(in srgb, var(--red), black 45%); }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { position: relative; background: var(--shutter); }
+body::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(180deg,
+    rgb(255 255 255 / calc(.2 * var(--slat))) 0 2px, rgb(255 255 255 / calc(.04 * var(--slat))) 2px 8px,
+    transparent 8px 13px, rgb(0 0 0 / calc(.26 * var(--slat))) 16px 18px);
+}
+.housing { position: absolute; top: 0; left: 0; right: 0; height: 34px; z-index: 2; background: linear-gradient(#5d636a, #3b4046 60%, #2a2e33); box-shadow: 0 3px 6px rgb(0 0 0 / .35); }
+.card {
+  position: absolute; top: 56px; left: 40px; right: 40px; bottom: 86px; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 110px;
+  border: 3.5px solid var(--cream); border-radius: 20px;
+}
+.card::before { content: ""; position: absolute; inset: 9px; border: 1.5px solid var(--yellow); border-radius: 14px; }
+.fan { position: absolute; width: 54px; height: 54px; }
+.fan.tl { top: 18px; left: 18px; } .fan.tr { top: 18px; right: 18px; transform: scaleX(-1); }
+.fan.bl { bottom: 18px; left: 18px; transform: scaleY(-1); } .fan.br { bottom: 18px; right: 18px; transform: scale(-1, -1); }
+.orn { width: 300px; height: 28px; flex: none; }
+.names { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.fit { display: block; width: max-content; white-space: nowrap; }
+.nm {
+  font: 400 120px/1.04 var(--_slab); color: var(--yellow); -webkit-text-stroke: .032em var(--ink); paint-order: stroke fill;
+  text-shadow: .016em .016em 0 var(--red), .032em .032em 0 var(--red), .048em .048em 0 var(--red), .064em .064em 0 var(--red),
+    .08em .08em 0 var(--red), .096em .096em 0 var(--_blood), .112em .112em 0 var(--ink);
+  padding-right: .11em;
+}
+.amp-row { display: flex; align-items: center; gap: 14px; margin: 0 0 4px; }
+.amp { font: 400 64px/1 var(--_slab); color: var(--cream); text-shadow: 3px 3px 0 var(--red), 5px 5px 0 var(--red), 7px 7px 0 var(--_blood); }
+.swash { width: 120px; height: 38px; } .swash.flip { transform: scaleX(-1); }
+.orn:first-of-type { margin-bottom: 14px; } .orn:last-of-type { margin-top: 18px; }
+.rail { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; z-index: 2; background: linear-gradient(#6b7279, #454b52 50%, #30353a); box-shadow: 0 -2px 4px rgb(0 0 0 / .3); }
+.lock { position: absolute; left: 50%; bottom: 7px; width: 54px; height: 72px; margin-left: -27px; z-index: 3; }
+</style></head>
+<body>
+<div class="housing"></div>
+<div class="card">
+<svg class="fan tl" viewBox="0 0 34 34"><path d="M2 2 H30 A28 28 0 0 1 2 30 Z" style="fill: var(--red)"/><path d="M2 2 L30 9 M2 2 L24 22 M2 2 L9 30" style="stroke: var(--yellow)" stroke-width="2"/><circle cx="2" cy="2" r="5" style="fill: var(--cream)"/></svg><svg class="fan tr" viewBox="0 0 34 34"><path d="M2 2 H30 A28 28 0 0 1 2 30 Z" style="fill: var(--red)"/><path d="M2 2 L30 9 M2 2 L24 22 M2 2 L9 30" style="stroke: var(--yellow)" stroke-width="2"/><circle cx="2" cy="2" r="5" style="fill: var(--cream)"/></svg><svg class="fan bl" viewBox="0 0 34 34"><path d="M2 2 H30 A28 28 0 0 1 2 30 Z" style="fill: var(--red)"/><path d="M2 2 L30 9 M2 2 L24 22 M2 2 L9 30" style="stroke: var(--yellow)" stroke-width="2"/><circle cx="2" cy="2" r="5" style="fill: var(--cream)"/></svg><svg class="fan br" viewBox="0 0 34 34"><path d="M2 2 H30 A28 28 0 0 1 2 30 Z" style="fill: var(--red)"/><path d="M2 2 L30 9 M2 2 L24 22 M2 2 L9 30" style="stroke: var(--yellow)" stroke-width="2"/><circle cx="2" cy="2" r="5" style="fill: var(--cream)"/></svg>
+<svg class="orn" viewBox="0 0 230 22"><path d="M6 11 H92 M138 11 H224" style="stroke: var(--cream)" stroke-width="2.5" stroke-linecap="round"/><path d="M115 1 L127 11 L115 21 L103 11 Z" style="fill: var(--yellow); stroke: var(--ink)" stroke-width="1.5"/><circle cx="96" cy="11" r="3" style="fill: var(--red)"/><circle cx="134" cy="11" r="3" style="fill: var(--red)"/></svg>
+<p class="names%%NAMES_CLASS%%">%%OG_NAMES%%</p>
+<svg class="orn" viewBox="0 0 230 22"><path d="M6 11 C 40 2, 70 20, 104 11 M126 11 C 160 2, 190 20, 224 11" style="stroke: var(--cream)" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="115" cy="11" r="5" style="fill: var(--red); stroke: var(--yellow)" stroke-width="2"/></svg>
+</div>
+<div class="rail"></div>
+<svg class="lock" viewBox="0 0 40 54"><path d="M11 25 V15 a9 9 0 0 1 18 0 V25" stroke="#c9ccd0" stroke-width="4.5" fill="none"/><rect x="4" y="23" width="32" height="29" rx="4" fill="#c8961c"/><rect x="4" y="23" width="32" height="6" rx="3" fill="#e8b93a"/><rect x="4" y="46" width="32" height="6" rx="3" fill="#9c7212"/><circle cx="20" cy="36" r="3.6" fill="#3a2a10"/><rect x="18.8" y="37" width="2.4" height="7" fill="#3a2a10"/></svg>
+<script>
+// the names stacked as on the shutter, one size for both, fitted to the card's width and height
+const fit = () => {
+  const row = document.querySelector('.names'), nm = [...row.querySelectorAll('.nm')], room = row.clientWidth
+  for (const el of nm) el.style.fontSize = '120px'
+  const w = Math.max(...nm.map((e) => e.getBoundingClientRect().width))
+  const size = Math.min(nm.length > 1 ? 140 : 210, 120 * room / w)
+  for (const el of nm) el.style.fontSize = size + 'px'
+}
+fit(); document.fonts.ready.then(fit)
+</script>
+</body></html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaushik and Swati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #2a1636;
+    --glow: #48285a;
+    --ink: #f6eadf;
+    --ink-2: #cdb2d6;
+    --slip: #fffdf6;
+    --print: #27358f;     /* fortune-slip blue */
+    --stamp: #b5173a;     /* fortune-slip red */
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Bricolage Grotesque", system-ui, sans-serif;
+    --ease: cubic-bezier(.6,0,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--night); }
+  body {
+    min-height: 100svh;
+    color: var(--ink);
+    font-family: var(--sans);
+    background:
+      radial-gradient(120% 60% at 50% 34%, var(--glow) 0%, rgba(72,40,90,0) 60%),
+      var(--night);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body.closed { overflow: hidden; height: 100svh; cursor: pointer; }
+
+  .stage { position: relative; min-height: 100svh; padding: 214px 16px 24px; }
+
+  /* ---------- the cookie ---------- */
+  .cookie {
+    position: absolute; top: 34px; left: 50%;
+    width: 340px; margin-left: -170px;
+    transform: translateY(calc(50svh - 160px));
+    transition: transform 1s var(--ease);
+  }
+  .cookie svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .half { transform-box: view-box; transform-origin: 150px 120px; transition: transform .9s var(--ease); }
+  .tail { transform-box: view-box; transform-origin: 150px 112px; transition: opacity .25s ease, transform .4s var(--ease); }
+  .crumb { transform-box: view-box; transform-origin: 150px 110px; opacity: 0; }
+
+  .closed .cookie { animation: bob 3.2s ease-in-out infinite; }
+  @keyframes bob { 50% { translate: 0 -5px; } }
+
+  .open .cookie { transform: translateY(0) scale(.8); }
+  .open .left  { transform: translate(-46px, 14px) rotate(-13deg); }
+  .open .right { transform: translate(46px, 14px) rotate(13deg); }
+  .open .tail  { opacity: 0; transform: translateY(-24px); }
+  .open .crumb { animation: crumb .8s .15s var(--ease) both; }
+  .open .crumb:nth-of-type(2n) { animation-delay: .2s; }
+  @keyframes crumb {
+    0% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+  }
+
+  /* ---------- the slip ---------- */
+  .slip {
+    position: relative;
+    max-width: 350px; margin: 0 auto;
+    background: var(--slip);
+    color: var(--print);
+    padding: 20px 30px 16px 22px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 14px 30px -12px rgba(10,0,20,.55);
+    clip-path: inset(0 50% 0 50%);
+    opacity: 0;
+    transform: translateY(-70px) scale(.7);
+    transition: clip-path .95s .3s var(--ease), opacity .3s .25s, transform .7s .2s var(--ease);
+  }
+  /* the end that still wants to curl back up */
+  .slip::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 22px;
+    background: linear-gradient(90deg, rgba(39,53,143,0) 0%, rgba(39,53,143,.07) 45%, rgba(255,255,255,.9) 70%, rgba(39,53,143,.12) 100%);
+  }
+  .open .slip { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(-1.2deg); }
+
+  .slip .to { font: 600 23px/1.1 var(--sans); letter-spacing: -.01em; }
+  .slip .msg { margin-top: 8px; font: 400 16.5px/1.35 var(--sans); }
+  .slip .foot {
+    margin-top: 12px; padding-top: 9px;
+    border-top: 1px dashed rgba(39,53,143,.3);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font: 600 12px/1 var(--sans); letter-spacing: .06em; color: var(--stamp);
+  }
+  .slip .foot b { font-weight: 600; letter-spacing: .3em; }
+
+  .note {
+    margin: 34px auto 0; max-width: 330px;
+    font: italic 400 24px/1.22 var(--serif); text-wrap: balance;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity .7s 1.35s, transform .7s 1.35s var(--ease);
+  }
+  .note .sig { display: block; margin-top: 12px; font: 400 14px/1 var(--sans); color: var(--ink-2); }
+  .open .note { opacity: 1; transform: none; }
+  .open .stage { min-height: 0; }
+
+  .tap {
+    position: fixed; left: 0; right: 0; bottom: 24px; text-align: center;
+    font: 400 12px/1 var(--sans); letter-spacing: .16em; color: var(--ink-2);
+    transition: opacity .3s;
+  }
+  .open .tap { opacity: 0; }
+
+  /* ---------- after the fold ---------- */
+  .rest { display: none; padding: 0 16px 72px; }
+  .open .rest { display: block; }
+
+  .game { margin-top: 110px; text-align: center; }
+  .pair { display: flex; justify-content: center; gap: 22px; margin-bottom: 26px; }
+  .pair figure { width: 128px; }
+  .pair svg { display: block; width: 100%; height: auto; }
+  .pair figure:last-child svg { transform: scaleX(-1) rotate(-6deg); }
+  .pair figure:first-child svg { transform: rotate(-6deg); }
+  .pair figcaption { margin-top: 6px; font: 400 13px/1 var(--sans); color: var(--ink-2); letter-spacing: .04em; }
+  .game h2 { font: 400 40px/1.02 var(--serif); letter-spacing: -.01em; }
+  .game h2 em { display: block; }
+  .game .how { margin-top: 20px; font: 400 17px/1.5 var(--sans); color: var(--ink-2); }
+  .game .how span { display: block; }
+  .game .how span:last-child { color: var(--ink); }
+
+  .rsvp { margin-top: 110px; text-align: center; }
+  .rsvp h3 { font: italic 400 50px/1 var(--serif); margin-bottom: 24px; }
+  .btns { display: grid; gap: 12px; max-width: 300px; margin: 0 auto; }
+  .btns button {
+    font: 600 16px/1 var(--sans); color: var(--print);
+    background: var(--slip); border: 0; border-radius: 1px;
+    padding: 16px 18px; cursor: pointer;
+    box-shadow: 0 10px 22px -12px rgba(0,0,0,.6);
+  }
+  .btns button:nth-child(1) { transform: rotate(-1.5deg); }
+  .btns button:nth-child(2) { transform: rotate(1deg); background: #f3ecdf; }
+  .btns button:nth-child(3) { transform: rotate(-.5deg); background: #e9e0d2; color: #6a5a7a; }
+  .btns button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .closed .cookie { animation: none; }
+    .cookie, .half, .slip, .note { transition: opacity .6s ease !important; }
+    .open .cookie { transform: translateY(calc(50svh - 160px)); opacity: 0; }
+    .slip { clip-path: none; transform: none; }
+    .open .slip { transform: none; }
+    .note { transform: none; }
+    .open .crumb { animation: none; }
+  }
+</style>
+</head>
+<body class="closed">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="bake" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#f7cf86"/>
+      <stop offset=".55" stop-color="#e3a453"/>
+      <stop offset="1" stop-color="#b8722e"/>
+    </radialGradient>
+    <linearGradient id="fold" x1="0" x2="1">
+      <stop offset="0" stop-color="#c9843c"/>
+      <stop offset="1" stop-color="#8f5320"/>
+    </linearGradient>
+    <g id="ck">
+      <path d="M96 148 C112 128 132 122 150 122 C168 122 188 128 204 148 C186 141 168 139 150 139 C132 139 114 141 96 148 Z" fill="#6e3a14"/>
+      <path d="M30 140 C18 82 78 30 150 30 C222 30 282 82 270 140 C262 162 238 168 220 152 C204 138 184 121 150 120 C116 121 96 138 80 152 C62 168 38 162 30 140 Z" fill="url(#bake)" stroke="#a5652a" stroke-width="1.5"/>
+      <path d="M150 32 C145 66 145 96 150 120" fill="none" stroke="url(#fold)" stroke-width="7" opacity=".5"/>
+      <path d="M150 32 C146 66 146 96 150 120" fill="none" stroke="#9b5c24" stroke-width="1.6"/>
+      <path d="M62 84 C84 56 114 44 140 42" fill="none" stroke="#fde4b0" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+      <path d="M176 46 C204 52 228 66 242 86" fill="none" stroke="#fde4b0" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+      <path d="M36 138 C44 156 62 160 78 150" fill="none" stroke="#8f5320" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+      <path d="M264 138 C256 156 238 160 222 150" fill="none" stroke="#8f5320" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+      <circle cx="92" cy="96" r="1.6" fill="#b06a2c" opacity=".5"/>
+      <circle cx="206" cy="104" r="1.4" fill="#b06a2c" opacity=".45"/>
+      <circle cx="70" cy="128" r="1.2" fill="#b06a2c" opacity=".4"/>
+      <circle cx="122" cy="80" r="1.1" fill="#b06a2c" opacity=".4"/>
+      <circle cx="232" cy="124" r="1.2" fill="#b06a2c" opacity=".4"/>
+    </g>
+    <clipPath id="cl" clipPathUnits="userSpaceOnUse"><rect x="-20" y="0" width="170" height="200"/></clipPath>
+    <clipPath id="cr" clipPathUnits="userSpaceOnUse"><rect x="150" y="0" width="170" height="200"/></clipPath>
+  </defs>
+</svg>
+
+<main>
+  <section class="stage">
+    <div class="cookie" aria-hidden="true">
+      <svg viewBox="0 0 340 200">
+        <g class="crumb" style="--x:-70px;--y:40px"><circle cx="150" cy="110" r="3.5" fill="#e3a453"/></g>
+        <g class="crumb" style="--x:60px;--y:52px"><circle cx="150" cy="110" r="2.6" fill="#c9843c"/></g>
+        <g class="crumb" style="--x:-30px;--y:70px"><circle cx="150" cy="110" r="2" fill="#f0bb6c"/></g>
+        <g class="crumb" style="--x:92px;--y:20px"><circle cx="150" cy="110" r="2.2" fill="#e3a453"/></g>
+        <g class="crumb" style="--x:12px;--y:84px"><circle cx="150" cy="110" r="3" fill="#c9843c"/></g>
+        <g class="half right"><use href="#ck" clip-path="url(#cr)"/></g>
+        <g class="tail">
+          <g transform="rotate(16 150 124)">
+            <rect x="146" y="114" width="190" height="26" fill="#fffdf6"/>
+            <rect x="146" y="114" width="190" height="26" fill="url(#tailShade)"/>
+            <text x="168" y="132" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="14" font-weight="600" fill="#27358f">Kaushik and Swati</text>
+          </g>
+        </g>
+        <g class="half left"><use href="#ck" clip-path="url(#cl)"/></g>
+        <defs>
+          <linearGradient id="tailShade" x1="0" x2="1">
+            <stop offset="0" stop-color="#5a3a1a" stop-opacity=".35"/>
+            <stop offset=".12" stop-color="#5a3a1a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <article class="slip">
+      <p class="to">Kaushik and Swati.</p>
+      <p class="msg">New Year's. Our place.<br>There's someone we want each of you to meet.</p>
+      <p class="foot"><span>31 December 2026</span><b>&#9679;&#9679;&#9675;&#9675;</b></p>
+    </article>
+
+    <p class="note">It's not New Year's without you two. Come hungry, stay late.<span class="sig">Kahran and Gourav</span></p>
+  </section>
+
+  <div class="rest">
+    <section class="game">
+      <div class="pair" aria-hidden="true">
+        <figure><svg viewBox="0 0 300 190"><use href="#ck"/></svg><figcaption>Kaushik</figcaption></figure>
+        <figure><svg viewBox="0 0 300 190"><use href="#ck"/></svg><figcaption>Swati</figcaption></figure>
+      </div>
+      <h2>We picked them. <em>You find them.</em></h2>
+      <p class="how"><span>One each.</span><span>People you've never met.</span><span>Clues at the door.</span><span>The rest is on you.</span></p>
+    </section>
+
+    <section class="rsvp">
+      <h3>You two in?</h3>
+      <div class="btns">
+        <button type="button">We're in</button>
+        <button type="button">Just one of us</button>
+        <button type="button">Can't, sadly</button>
+      </div>
+    </section>
+  </div>
+</main>
+<p class="tap">tap</p>
+
+<script>
+(() => {
+  let done = false;
+  function open() {
+    if (done) return; done = true;
+    document.body.classList.replace('closed', 'open');
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', open);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
+})();
+</script>
+</body>
+</html>
