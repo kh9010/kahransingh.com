@@ -21,7 +21,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
 const PRIVATE = process.env.NYE_DIR || path.join(os.homedir(), 'Sync/pending-work/nye-2026')
 const BASE = (process.env.NYE_BASE || 'https://kahransingh.com').replace(/\/$/, '')
-export const CURRENT = '01'
+export const CURRENT = '10'
 const args = new Set(process.argv.slice(2))
 const CHECK = args.has('--check'), PUBLISH = args.has('--publish'), REDRAW = args.has('--og')
 

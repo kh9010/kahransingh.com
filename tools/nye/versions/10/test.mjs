@@ -6,7 +6,7 @@
 // ornamental "?", no idea line, unset plan rows absent and the time shown once set, an empty note leaves no note object
 // and the signature on the signboard, a single has no "&" or "and", nothing scrolls sideways at 360); the answer
 // composes the WhatsApp reply as 01's does.
-//   node tools/nye/versions/10/test.mjs              checks only
+//   node tools/nye/versions/10/test.mjs              checks only (its sample; NYE_PAGE=/nye/<slug>/ for an invite page)
 //   SHOTS=<dir> node tools/nye/versions/10/test.mjs  also writes screenshots
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -17,8 +17,8 @@ import { render, sources } from '../../build.mjs'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../../../..')
 const SHOTS = process.env.SHOTS
-const PAGE = '/nye/versions/10/'
-const sample = path.join(ROOT, 'nye', 'versions', '10', 'index.html')
+const PAGE = process.env.NYE_PAGE || '/nye/versions/10/'
+const sample = path.join(ROOT, PAGE, 'index.html')
 if (!existsSync(sample)) { console.log('FAIL no sample at ' + PAGE); process.exit(1) }
 const data = JSON.parse(/<script type="application\/json" id="d">([\s\S]*?)<\/script>/.exec(readFileSync(sample, 'utf8'))[1])
 const dials = JSON.parse(readFileSync(path.join(HERE, 'defaults.json'), 'utf8'))
@@ -207,7 +207,7 @@ try {
   await cdp.eval(`localStorage.clear()`)
 
   // its own link preview
-  const og = path.join(ROOT, 'nye', 'versions', '10', 'og.jpg')
+  const og = path.join(ROOT, PAGE, 'og.jpg')
   const b = existsSync(og) ? readFileSync(og) : Buffer.alloc(0)
   let i = 2, pw = 0, ph = 0
   while (i < b.length - 8) { const m = b[i + 1], len = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) { ph = b.readUInt16BE(i + 5); pw = b.readUInt16BE(i + 7); break } i += 2 + len }

@@ -105,14 +105,17 @@ export const checks = {
     return `${own ? (r.stdout.trim().match(/ok (\d+)/) || [])[1] + ' committed pages equal a fresh build' : 'rebuild comparison skipped (private folder not on this machine)'}; ${dials} dials, each read by the page and carried by its sample`
   },
 
-  'NYE: the test guest\'s page unfolds once, honours reduced motion, and answers on WhatsApp': () => {
-    const r = spawnSync(process.execPath, [path.join(HERE, 'test.mjs')], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, SHOTS: '' } })
+  // The current version's own test, driven against the invite page itself rather than its sample.
+  'NYE: the test guest\'s page opens once, honours reduced motion, and answers on WhatsApp': () => {
+    const slug = invitePages()[0]
+    if (!slug) throw new Error('no invite page under nye/')
+    const r = spawnSync(process.execPath, [path.join(HERE, 'versions', CURRENT, 'test.mjs')], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, SHOTS: '', NYE_PAGE: `/nye/${slug}/` } })
     const oks = (r.stdout.match(/^ok /gm) || []).length
     if (r.status !== 0) throw new Error(r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join(' | ') || (r.stdout + r.stderr).trim())
-    return `${oks} checks at 390x844 and 360x740`
+    return `version ${CURRENT}, ${oks} checks at 390x844 and 360x740`
   },
 
-  // Versions share no files: each study past the first carries its own test.mjs, and every version but the current
+  // Versions share no files: each carries its own test.mjs, and every version but the current
   // one draws its own preview beside its sample (the current one's preview is the invite page's, checked above).
   'NYE: every study loads its own faces, has its own 1200x630 preview and passes its own test': () => {
     const out = []

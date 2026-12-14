@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 // Drives the test guest's page in headless Chrome at phone sizes: the card unfolds once (and at once under reduced
 // motion), the unfold is remembered, the RSVP tap composes the right WhatsApp reply, nothing scrolls sideways.
-//   node tools/nye/test.mjs              checks only
-//   SHOTS=<dir> node tools/nye/test.mjs  also writes screenshots
-import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'
+//   node tools/nye/versions/01/test.mjs              checks only (its sample; NYE_PAGE=/nye/<slug>/ for an invite page)
+//   SHOTS=<dir> node tools/nye/versions/01/test.mjs  also writes screenshots
+import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { launch, serve, waitFor } from './chrome.mjs'
+import { launch, serve, waitFor } from '../../chrome.mjs'
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
 const SHOTS = process.env.SHOTS
-const slug = readdirSync(path.join(ROOT, 'nye')).find((d) => d !== 'versions' && existsSync(path.join(ROOT, 'nye', d, 'index.html')))
-if (!slug) { console.log('FAIL no test guest page under nye/'); process.exit(1) }
-const data = JSON.parse(/<script type="application\/json" id="d">([\s\S]*?)<\/script>/.exec(readFileSync(path.join(ROOT, 'nye', slug, 'index.html'), 'utf8'))[1])
+const PAGE = process.env.NYE_PAGE || '/nye/versions/01/'
+if (!existsSync(path.join(ROOT, PAGE, 'index.html'))) { console.log('FAIL no page at ' + PAGE); process.exit(1) }
+const data = JSON.parse(/<script type="application\/json" id="d">([\s\S]*?)<\/script>/.exec(readFileSync(path.join(ROOT, PAGE, 'index.html'), 'utf8'))[1])
 
 let failed = 0
 const ok = (cond, what) => { console.log((cond ? 'ok ' : 'FAIL ') + what); if (!cond) failed++ }
@@ -34,7 +34,7 @@ await cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*wa.me*' }, { urlPatt
 const load = async (w, h, reduce) => {
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: true })
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduce ? 'reduce' : 'no-preference' }] })
-  await cdp.send('Page.navigate', { url: base + '/nye/' + slug + '/?' + Math.random() })
+  await cdp.send('Page.navigate', { url: base + PAGE + '?' + Math.random() })
   await waitFor(() => cdp.eval(`document.readyState === 'complete' && !!document.getElementById('card')`), 'the page')
   await waitFor(() => cdp.eval(`document.fonts.ready.then(() => [...document.fonts].some((f) => f.status === 'loaded'))`), 'the font', 15000).catch(() => console.log('note: font did not load; fallback face'))
 }
