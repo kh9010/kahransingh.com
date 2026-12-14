@@ -111,7 +111,8 @@ export function render(inv, version, S) {
     DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
   }
   // A version may add its own tokens and words for the font cut: versions/NN/parts.cjs, (ctx) => {parts, words}.
-  const own = path.join(dir, 'parts.cjs'), X = existsSync(own) ? createRequire(import.meta.url)(own)({ inv, C, P, V, two, c, esc, html, text, dials }) : {}
+  // ctx.parts is the engine's own (read-only), so a version can reshape one (09 drops the RSVP's unset by-line).
+  const own = path.join(dir, 'parts.cjs'), X = existsSync(own) ? createRequire(import.meta.url)(own)({ inv, C, P, V, two, c, esc, html, text, dials, parts: { ...parts } }) : {}
   Object.assign(parts, X.parts || {})
   // The font is cut to this page's own letters (Google Fonts' text=), so the first paint waits on a few KB, not a family.
   const words = [...(X.words || []), ogTitle, C.overline, label, '&', note, C.note_signature, text(c('opening'), V), c('hook'), c('idea'), C.details_label, ...rows.map(([l, v]) => C[l] + text(C[v], V)), c('rsvp_ask'), text(C.rsvp_by, V), yes, no, C.rsvp_partial_couple, text(C.after_partial, V), C.question_1, C.question_send, C.question_skip, C.change_answer, ...Object.values(T), "New Year's Eve", '0123456789']
@@ -147,7 +148,8 @@ const stamp = (h) => (/name="robots"/.test(h) ? h : h.replace(/(<meta charset="[
 function board(n) {
   const src = path.join(HERE, 'versions', n), to = path.join(ROOT, 'nye', 'versions', n)
   const opts = boardOptions(n)
-  const earlier = engines().map((v) => ({ v, t: readJSON(path.join(HERE, 'versions', v, 'version.json')).title })).map(({ v, t }) =>
+  // A board shows the versions before it only, so a later version leaves a frozen board as it was.
+  const earlier = engines().filter((v) => v < n).map((v) => ({ v, t: readJSON(path.join(HERE, 'versions', v, 'version.json')).title })).map(({ v, t }) =>
     `<a href="../${v}/"><span class="mini"><iframe src="../${v}/" loading="lazy" tabindex="-1" title="${esc(t)}"></iframe></span><b>${v}</b><i>${esc(t)}</i></a>`).join('')
   const cards = opts.map((o) => `<section class="opt" data-letter="${o.l}">
   <h2><span>${o.l.toUpperCase()}</span>${esc(o.title || 'Coming')}</h2>

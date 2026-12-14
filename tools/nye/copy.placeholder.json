@@ -47,5 +47,6 @@
   "half_line": "Someone on the 31st has the other half.",
   "half_line_couple": "Two people on the 31st have the other halves.",
   "tear_label": "Tear along the line",
-  "opening_couple": "{{NAMES}}. New Year's. Our place. There's someone we want each of you to meet."
+  "opening_couple": "{{NAMES}}. New Year's. Our place. There's someone we want each of you to meet.",
+  "print_label": "Tap to print"
 }
