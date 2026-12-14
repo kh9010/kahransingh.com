@@ -1490,6 +1490,24 @@
         "wind_kmh": 12.2,
         "cloud_pct": 77
       }
+    },
+    "2026-12-14": {
+      "poem": "california",
+      "photo": "/photos/kodagu-india-346cc700.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.5863095021403923,
+        "warmth": 1.0,
+        "wet": 0.4,
+        "stillness": 1.0,
+        "season": 0.0032435526330996667,
+        "inside": 0.8,
+        "mood": 0.5,
+        "weather_code": 45,
+        "tmax": 31.4,
+        "wind_kmh": 9.8,
+        "cloud_pct": 98
+      }
     }
   }
 }
