@@ -1,15 +1,18 @@
 {
- "key": "2026-12-14 today-i-write-about-red /photos/cdmx-plaza.jpg | We're in Bangalore and it's overcast.",
+ "key": "2026-12-14 wrestle /photos/kodagu-india-346cc700.jpg | We're in Bangalore and it's foggy.",
  "look": 2,
  "date": "2026-12-14",
- "poem": "today-i-write-about-red",
- "title": "Today I Write About Red",
- "photo": "/photos/cdmx-plaza.jpg",
- "place": "Roma Norte, Mexico City",
+ "poem": "wrestle",
+ "title": "wrestle",
+ "photo": "/photos/kodagu-india-346cc700.jpg",
+ "place": "Kodagu, India",
  "how": "live",
- "where": "We're in Bangalore and it's overcast.",
+ "where": "We're in Bangalore and it's foggy.",
  "lines": [
-  "(not Blue a color so close so dear to near heart I am not sure who I was before I met you)"
+  "I wrestle with these feelings of badness",
+  "I have done something wrong",
+  "My heart tells me",
+  "I have done something wrong"
  ],
- "made": "2026-12-14T22:16:38.309Z"
+ "made": "2026-12-14T23:17:04.192Z"
 }
