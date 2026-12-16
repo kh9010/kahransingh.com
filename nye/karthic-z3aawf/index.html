@@ -191,7 +191,7 @@ textarea {
   width: 100%; min-height: 4.6rem; resize: vertical; padding: .7rem .8rem; border: 2.5px solid var(--ink); border-radius: 4px;
   background: var(--cream); color: var(--ink); font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
-.q .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 6px; }
+.q .row { display: grid; margin-top: 6px; }
 .skip, .change {
   background: none; border: 0; color: var(--cream); font: 500 1.5rem/1 var(--_cond); letter-spacing: .04em; padding: .7rem .6rem .5rem; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em;
@@ -251,7 +251,7 @@ textarea {
     <form class="q">
       <label>Something you could talk about for an hour?</label>
       <div class="field" data-who="Karthic"><textarea name="talk-Karthic" rows="3" maxlength="400" aria-label="Something you could talk about for an hour?"></textarea></div>
-      <div class="row"><button class="choice" type="submit">Send</button><button class="skip" type="button">Skip</button></div>
+      <div class="row"><button class="choice" type="submit">Send</button></div>
     </form>
   </div>
   <div class="st done" hidden>
@@ -365,7 +365,8 @@ textarea {
     pending = { answer: coming.length === D.names.length ? 'yes' : 'one', coming };
     const q = box.querySelector('.st.yes');
     q.querySelector('.after').textContent = coming.length > 1 ? T.after_yes_couple : T.after_yes;
-    for (const f of q.querySelectorAll('.field')) f.hidden = !coming.includes(f.dataset.who);
+    // everyone who is coming has to answer: the matching is made from it
+    for (const f of q.querySelectorAll('.field')) { f.hidden = !coming.includes(f.dataset.who); f.querySelector('textarea').required = !f.hidden; }
     st('yes');
   };
   box.addEventListener('click', (e) => {
@@ -379,18 +380,21 @@ textarea {
     }
     const who = e.target.closest('[data-who-pick]');
     if (who) { ask([who.dataset.whoPick]); return; }
-    if (e.target.closest('.skip')) { submit(false); return; }
     if (e.target.closest('.change')) { put('reply', null); st('ask'); box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }
   });
-  const submit = (withTalk) => {
+  const submit = () => {
     const r = pending; if (!r) return;
     r.talk = {};
-    if (withTalk) for (const w of r.coming) { const t = box.querySelector(`.field[data-who="${w}"] textarea`); if (t && t.value.trim()) r.talk[w] = t.value.trim(); }
-    r.sent = withTalk && Object.keys(r.talk).length > 0;
+    for (const w of r.coming) {
+      const t = box.querySelector(`.field[data-who="${w}"] textarea`);
+      if (!t.value.trim()) { t.value = ''; t.reportValidity(); return; }
+      r.talk[w] = t.value.trim();
+    }
+    r.sent = true;
     r.text = r.answer === 'yes' ? T.answer_yes : fill(T.partial, { NAME: r.coming[0] });
     end(r);
   };
-  box.querySelector('form.q').addEventListener('submit', (e) => { e.preventDefault(); submit(true); });
+  box.querySelector('form.q').addEventListener('submit', (e) => { e.preventDefault(); submit(); });
   const prior = get('reply');
   if (prior) { box.querySelector('.st.done .after').textContent = doneText(prior); st('done'); }
 })();

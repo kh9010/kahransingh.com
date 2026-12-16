@@ -185,7 +185,12 @@ try {
   ok(await cdp.eval(`document.getElementById('rsvp').dataset.state`) === 'yes' && (await cdp.eval(`document.querySelector('.st.yes .after').textContent`)) === (two ? data.t.after_yes_couple : data.t.after_yes), 'RSVP: yes says the after-yes line and asks the one question')
   await cdp.eval(`document.getElementById('rsvp').scrollIntoView()`); await shot('390x844-5-question')
   navigated = []
-  await cdp.eval(`(() => { document.querySelectorAll('.st.yes textarea')[0].value = 'Old Hindi film songs'; document.querySelector('form.q').requestSubmit() })()`)
+  ok(await cdp.eval(`!document.querySelector('.skip')`), 'RSVP: a yes cannot skip the question')
+  const stays = async (fill) => { await cdp.eval(`(() => { ${fill}; document.querySelector('form.q').requestSubmit() })()`); await sleep(300); return (await cdp.eval(`document.getElementById('rsvp').dataset.state`)) === 'yes' && !navigated.some((u) => u.includes('wa.me')) }
+  ok(await stays(''), 'RSVP: Send with nothing written sends nothing')
+  ok(await stays(`document.querySelectorAll('.st.yes textarea').forEach((t) => { t.value = '   ' })`), 'RSVP: Send with only spaces sends nothing')
+  if (two) ok(await stays(`document.querySelectorAll('.st.yes textarea')[0].value = 'Old Hindi film songs'`), 'RSVP: a couple needs an answer each')
+  await cdp.eval(`(() => { document.querySelectorAll('.st.yes textarea').forEach((t) => { t.value = 'Old Hindi film songs' }); document.querySelector('form.q').requestSubmit() })()`)
   await waitFor(() => navigated.find((u) => u.includes('wa.me')), 'the WhatsApp link', 5000).catch(() => null)
   const msg = decodeURIComponent(((navigated.find((u) => u.includes('wa.me')) || '').split('text=')[1] || '').replace(/\+/g, ' '))
   ok(msg.includes(data.label) && msg.includes(data.t.answer_yes) && msg.includes('Old Hindi film songs'), `RSVP: Send opens WhatsApp with names, answer and their line ("${msg.replace(/\n/g, ' / ')}")`)
@@ -203,6 +208,10 @@ try {
     ok(await cdp.eval(`document.getElementById('rsvp').dataset.state`) === 'one' && await cdp.eval(`document.querySelectorAll('[data-who-pick]').length`) === 2, 'RSVP: "just one of us" asks which')
     await cdp.eval(`document.querySelectorAll('[data-who-pick]')[1].click()`); await sleep(100)
     ok(await cdp.eval(`[...document.querySelectorAll('.st.yes .field')].filter((f) => !f.hidden).length`) === 1, 'RSVP: and asks only that one the question')
+    navigated = []
+    await cdp.eval(`(() => { document.querySelectorAll('.st.yes textarea').forEach((t) => { t.value = '' }); document.querySelectorAll('.st.yes textarea')[1].value = 'Mountains'; document.querySelector('form.q').requestSubmit() })()`)
+    await waitFor(() => navigated.find((u) => u.includes('wa.me')), 'the WhatsApp link', 5000).catch(() => null)
+    ok(navigated.some((u) => decodeURIComponent(u).includes('Mountains')), 'RSVP: and one answer is enough to send for one person')
   }
   await cdp.eval(`localStorage.clear()`)
 
