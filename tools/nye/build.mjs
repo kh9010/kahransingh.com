@@ -92,7 +92,7 @@ export function render(inv, version, S) {
     <form class="q">
       <label>${esc(C.question_1)}</label>
       ${fields}
-      <div class="row"><button class="choice" type="submit">${esc(C.question_send)}</button><button class="skip" type="button">${esc(C.question_skip)}</button></div>
+      <div class="row"><button class="choice" type="submit">${esc(C.question_send)}</button>${Number(version) >= 10 ? '' : `<button class="skip" type="button">${esc(C.question_skip)}</button>`}</div>
     </form>
   </div>
   <div class="st done" hidden>
