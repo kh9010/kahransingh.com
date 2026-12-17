@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Study 48 · The facets are doors</title>
+<meta name="theme-color" content="#0d0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stone.css" id="stone-css">
+<script>
+/* Study 48: ?v=new (the default) is today's home with the facets as doors and the card's cue (stone.js, stone.css and defaults.json here);
+   ?v=live is today's home as it is (/v4/'s own three). A crossing keeps the switch in the address. */
+window.S48 = new URLSearchParams(location.search).get('v') === 'live' ? 'live' : 'new'
+if (S48 === 'live') { document.getElementById('stone-css').href = '/v4/stone.css'
+  const push = history.pushState.bind(history); history.pushState = (st, t, u) => { const x = new URL(u, location.href); x.searchParams.set('v', 'live'); push(st, t, x.pathname + x.search + x.hash) } }
+</script>
+<noscript><style>#stage, .room, .under, #working { display: none; } html, body { overflow: auto; }</style></noscript>
+
+</head>
+<body>
+<!-- Study 48, made from the live home (/index.html, 17 Dec). As there, v4: the stone first, the working beneath (Study 47). Everything on the stone is drawn by /v4/stone.js, as on v3 (Studies 33, 37, 39, 41 b, 42 a,
+     35/34/36 c, 38 c, 43 c); the six ideas are IDEAS in /v2/home.js, read live, each behind a facet; #keys holds a button per idea for the keyboard.
+     Beneath the stone, a strip at its foot and the working (/v4/work.js): how today's photograph and poem were chosen, worked from the stone's own day.
+     The stone's nav, by the name, is the site's one list of sections, in the site's own words and order; the working ends with the same list.
+     The noscript copy below carries the photograph, the poem, the same six lines, the working's six steps by name and the same sections. -->
+<div id="stage">
+<div id="app">
+  <canvas id="stone" aria-hidden="true"></canvas>
+  <div id="read"></div>
+  <p id="idea" aria-hidden="true"></p>
+  <p id="back" aria-live="polite"></p>
+  <header id="mat">
+    <h1><a href="/">kahran singh</a></h1>
+    <p id="where" role="button" tabindex="0" aria-expanded="false" aria-controls="why"></p>
+    <nav aria-label="The rest of the site"><a href="/poetry.html">poetry</a><a href="/photography.html">photography</a><a href="/poem-films.html">films</a><a href="/projects.html">projects</a><a href="/lately/">lately</a><a href="/working-with-me.html">work with me</a><a href="/speaking.html">speaking</a><a href="/archive.html">archive</a><a href="/about.html">about</a></nav>
+  </header>
+  <p class="cap" id="cap"></p>
+  <div id="why-scrim"></div>
+  <section id="why" aria-label="The decision behind today's pair" aria-hidden="true"><button class="why-x" type="button" aria-label="close">×</button><div class="why-body"></div></section>
+</div>
+<div id="keys"></div>
+<aside id="tools" aria-live="polite"></aside>
+<p id="year"><a href="/about.html"></a></p>
+</div>
+<img id="ph" alt="" hidden>
+<nav class="vs" aria-label="Site version"><span aria-current="page">v4</span><a href="/v3/">v3</a><a href="/v2/">v2</a><a href="/v1/">v1</a></nav>
+<div class="room" aria-hidden="true"></div>
+<a class="under" href="#working"><b>How today’s photograph and poem were chosen</b><span id="under-day"></span></a>
+<main id="working"></main>
+<noscript>
+  <div class="plain">
+    <h1><a href="/">kahran singh</a></h1>
+    <img src="/photos/roma-sidewalk.jpg" alt="Night sidewalk in Roma Norte, Mexico City" width="2170" height="1448">
+    <article class="poem">
+      <h2><a href="/poems/it-used-to-be-me.html">it used to be me</a></h2>
+      <p>it used to be<br>it used to be me<br>writhing under you<br>or riding beside you</p>
+      <p>it used to be me<br>who made you<br>forget to wonder</p>
+      <p>it used to be.</p>
+      <p>me.</p>
+    </article>
+    <ul class="wall-plain">
+      <li><b>Context</b> raw store &middot; assistant &middot; <a href="/context/">where I am</a> &middot; right now</li>
+      <li><b>Keeping track</b> miners &middot; judge &middot; Curator &middot; follow-ups &middot; sparks garden</li>
+      <li><b>Staying up to date</b> mail triage &middot; newsletters &middot; lost touch &middot; <a href="/lately/">weekly record</a></li>
+      <li><b>Topically suggesting</b> day planner &middot; workouts &middot; meals &middot; noticings &middot; travel</li>
+      <li><b>Self-healing</b> Samwise &middot; repairer &middot; health page</li>
+      <li><b>Home</b> lights &middot; bedroom frame &middot; family archive &middot; this page</li>
+    </ul>
+    <h2>How today’s photograph and poem were chosen</h2>
+    <p>A different photograph and a different poem every day, chosen for where I am and what the sky is doing.</p>
+    <ol class="steps-plain">
+      <li>Where I am</li>
+      <li>The sky there</li>
+      <li>What the day asks for, on seven measures: light, warmth, wet, calm, season, out of doors, mood</li>
+      <li>The photograph nearest to it, of the ones not seen lately</li>
+      <li>The poem nearest to it</li>
+      <li>What runs behind it: the six ideas above</li>
+    </ol>
+    <nav aria-label="The rest of the site"><a href="/poetry.html">poetry</a><a href="/photography.html">photography</a><a href="/poem-films.html">films</a><a href="/projects.html">projects</a><a href="/lately/">lately</a><a href="/working-with-me.html">work with me</a><a href="/speaking.html">speaking</a><a href="/archive.html">archive</a><a href="/about.html">about</a></nav>
+  </div>
+</noscript>
+<script src="tune.js"></script>
+<script src="/v4/today.js"></script>
+<script src="/v4/cut.js"></script>
+<script src="/v4/cross.js"></script>
+<script src="/v4/segs.js"></script>
+<script src="/v4/moment.js"></script>
+<script src="/track.js"></script>
+<script type="module">await import(window.S48 === 'live' ? '/v4/stone.js' : './stone.js')</script>
+<script src="/v4/work.js" defer></script>
+</body>
+</html>
