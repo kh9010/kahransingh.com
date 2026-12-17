@@ -1,18 +1,15 @@
 {
- "key": "2026-12-16 an-ode-to-aspens /photos/mariposa-grove-yosemite-e6c620bb.jpg | We're in Bangalore and it's clear.",
+ "key": "2026-12-16 today-i-write-about-red /photos/cdmx-plaza.jpg | We're in Bangalore and it's overcast.",
  "look": 2,
  "date": "2026-12-16",
- "poem": "an-ode-to-aspens",
- "title": "An Ode to Aspens",
- "photo": "/photos/mariposa-grove-yosemite-e6c620bb.jpg",
- "place": "Mariposa Grove, Yosemite",
+ "poem": "today-i-write-about-red",
+ "title": "Today I Write About Red",
+ "photo": "/photos/cdmx-plaza.jpg",
+ "place": "Roma Norte, Mexico City",
  "how": "live",
- "where": "We're in Bangalore and it's clear.",
+ "where": "We're in Bangalore and it's overcast.",
  "lines": [
-  "To me,",
-  "They’ve always been silent soldiers",
-  "Fighting against the slow erosion to entropy",
-  "It’s been hard watching them fall"
+  "(not Blue a color so close so dear to near heart I am not sure who I was before I met you)"
  ],
- "made": "2026-12-17T01:15:20.136Z"
+ "made": "2026-12-17T01:41:43.354Z"
 }
