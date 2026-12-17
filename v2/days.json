@@ -1544,6 +1544,24 @@
         "wind_kmh": 12.5,
         "cloud_pct": 64
       }
+    },
+    "2026-12-17": {
+      "poem": "song-of-tomorrow",
+      "photo": "/photos/mount-rainier-national-park-washington-ddab98b6.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6634181593304523,
+        "warmth": 0.9857142857142858,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.0009718395734940044,
+        "inside": 0.9928571428571429,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 29.5,
+        "wind_kmh": 11.1,
+        "cloud_pct": 37
+      }
     }
   }
 }
