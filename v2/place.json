@@ -1,7 +1,7 @@
 {
-  "place": "Bangalore",
-  "lat": 12.97,
-  "lon": 77.59,
-  "tz": "Asia/Kolkata",
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "tz": null,
   "updated": "2026-12-18"
 }
