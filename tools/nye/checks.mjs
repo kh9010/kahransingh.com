@@ -17,6 +17,14 @@ const meta = (h, attr, name) => (new RegExp(`<meta ${attr}="${name}" content="([
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
 
 export const checks = {
+  // 18 Dec: the mirror step rmSync'd the whole private versions folder and took private studies with it.
+  'NYE: the build deletes nothing, so it cannot remove private work': () => {
+    const src = readFileSync(path.join(HERE, 'build.mjs'), 'utf8')
+    const del = src.split('\n').map((l, i) => [l, i + 1]).filter(([l]) => /\b(rmSync|rmdirSync|unlinkSync|rm|rmdir|unlink)\s*\(/.test(l.replace(/\/\/.*$/, '')))
+    if (del.length) throw new Error('build.mjs deletes: ' + del.map(([l, n]) => `line ${n}: ${l.trim().slice(0, 120)}`).join('; '))
+    return 'no rmSync, rmdirSync or unlinkSync in tools/nye/build.mjs; the mirror copies the repo\'s own version folders over their namesakes'
+  },
+
   'NYE: every invitation page is noindex, nofollow and carries the Analytics tag': () => {
     const all = pages()
     for (const p of all) {
