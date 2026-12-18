@@ -1562,6 +1562,24 @@
         "wind_kmh": 11.1,
         "cloud_pct": 37
       }
+    },
+    "2026-12-18": {
+      "poem": "sometimes-quaver",
+      "photo": "/photos/papel-picado.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6295592469069498,
+        "warmth": 0.9657142857142856,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.0005096876529210315,
+        "inside": 0.9828571428571429,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 28.8,
+        "wind_kmh": 9.8,
+        "cloud_pct": 93
+      }
     }
   }
 }
