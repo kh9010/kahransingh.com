@@ -11,7 +11,7 @@
 //   copy.json    the copy deck's words, {{PLACEHOLDERS}} filled here; copy.placeholder.json fills any missing key
 //   party.json   time, address, rsvp_by, dress, host_whatsapp, google_form; null shows as a visible placeholder
 // Nothing an invite reads is shared: its note, names and answers are inside its own page, never in a JSON beside it.
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, cpSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import os from 'node:os'
@@ -252,8 +252,10 @@ async function main() {
     if (f.kind === 'version' && f.n !== CURRENT) { const og = path.join(path.dirname(f.file), 'og.jpg'); if (REDRAW || !existsSync(og)) draw.push({ file: og, og: f.r.og }) }
   }
   await drawPreviews(draw)
-  // The rail and samples, mirrored into the private site folder so a tailnet server there shows the same studies (generated; replaced whole).
-  if (existsSync(PRIVATE)) { const to = path.join(PRIVATE, 'site', 'nye', 'versions'); rmSync(to, { recursive: true, force: true }); cpSync(path.join(ROOT, 'nye', 'versions'), to, { recursive: true }); console.log(`  mirrored nye/versions/ to ${to}`) }
+  // The repo's own samples, mirrored into the private site folder so a tailnet server there shows them. Each of the repo's
+  // version folders is copied over its namesake and nothing else is touched: that folder also holds private studies that
+  // exist nowhere else (a whole-folder delete here lost them on 18 Dec), and its index.html is not ours to write.
+  if (existsSync(PRIVATE)) { const to = path.join(PRIVATE, 'site', 'nye', 'versions'); for (const n of versions()) cpSync(path.join(ROOT, 'nye', 'versions', n), path.join(to, n), { recursive: true }); console.log(`  mirrored nye/versions/${versions().join(',')} to ${to}`) }
   // The send list: each invite's link and its WhatsApp message, for Kahran. Private; rewritten by every build.
   const lines = ['# NYE 2026: links and messages', '', '_Written by `tools/nye/build.mjs` on every build. Edit guests.json or copy.json, not this file._', '']
   for (const f of files.filter((f) => f.kind === 'page')) lines.push(`## ${f.inv.names.join(' and ')}${f.inv.test ? ' (test guest)' : ''}`, '', f.r.url, '', '> ' + f.r.wa, '', `Note: ${f.r.note ? 'written' : '**missing**'}. Page: ${f.repo ? 'in the repo' : 'private build only'}.`, '')
