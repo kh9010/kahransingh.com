@@ -1,7 +1,7 @@
 {
-  "place": null,
-  "lat": null,
-  "lon": null,
-  "tz": null,
+  "place": "Kolkata",
+  "lat": 22.56,
+  "lon": 88.36,
+  "tz": "Asia/Kolkata",
   "updated": "2026-12-18"
 }
