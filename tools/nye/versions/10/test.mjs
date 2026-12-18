@@ -72,6 +72,9 @@ const noOrnamentQ = `(() => { let t = document.body.innerText; for (const q of $
 const ideas = [C.idea, C.idea_couple].filter(Boolean).flatMap((s) => s.split(/(?<=[.!?])\s+/)).map((s) => s.trim()).filter((s) => s.length > 8)
 const noIdea = `(() => { const t = document.body.textContent; return !${JSON.stringify(ideas)}.some((s) => t.includes(s)) })()`
 const planRows = `[...document.querySelectorAll('.plan .row')].map((r) => r.textContent)`
+// the book ask: the plan's last row and its small line, every letter in the page's font cut (so it paints in Teko)
+const bookLines = [C.book_line, C.book_fold].filter(Boolean)
+const book = `(() => { const t = (s) => (document.querySelector(s)?.textContent || '').replace(/\\s+/g, ' ').trim(); const cut = new URL(document.querySelector('link[rel=stylesheet]').href).searchParams.get('text') || ''; const want = ${JSON.stringify(bookLines)}; return t('.plan .book') === want[0] && (want.length < 2 || t('.plan .fold') === want[1]) && [...want.join('').replace(/\\s/g, '')].every((ch) => cut.includes(ch)) && document.querySelector('.plan .book').getBoundingClientRect().height > 0 })()`
 const blank = /\bnull\b|\bundefined\b|\[|\]|\{\{|\?|^\s*[-–—,]|[-–—,]\s*$|,\s*,/
 
 try {
@@ -98,6 +101,7 @@ try {
     ok(await cdp.eval(up) && await cdp.eval(`document.getElementById('shutter').getAttribute('aria-expanded') === 'true'`), `${w}x${h}: the shutter is up and gone`)
     ok(await cdp.eval(idle) === 0, `${w}x${h}: nothing moves once it is up`)
     ok(await cdp.eval(sideways), `${w}x${h}: nothing scrolls sideways once it is up`)
+    ok(bookLines.length === 2 && await cdp.eval(book), `${w}x${h}: unanswered, the plan asks for a book ("${bookLines.join(' / ')}"), every letter in the font cut`)
     ok(await cdp.eval(`document.documentElement.scrollHeight > innerHeight && getComputedStyle(document.body).overflowY !== 'hidden'`), `${w}x${h}: the wall scrolls once it is up`)
     const order = await cdp.eval(`['.sign .sn', '.sign .shout', '.sign .meet', '.chit', '.hook', '.plan', '#rsvp'].map((s) => document.querySelector(s)?.getBoundingClientRect().top ?? -1)`)
     ok(order.every((y, i) => y >= 0 && (!i || y > order[i - 1])), `${w}x${h}: names, the red line, the meeting line, the note, the hook, the plan, the answer, in that order`)
@@ -197,6 +201,7 @@ try {
   ok(await cdp.eval(`document.getElementById('rsvp').dataset.state`) === 'done' && (await cdp.eval(`document.querySelector('.st.done .after').textContent`)) === data.t.after_question, 'RSVP: the page thanks them with the after-question line')
   await load(390, 844)
   ok(await cdp.eval(`document.getElementById('rsvp').dataset.state`) === 'done', 'RSVP: a second visit remembers the answer')
+  ok(await cdp.eval(book), 'RSVP: answered, the plan still asks for a book')
   await cdp.eval(`document.querySelector('.change').click()`); await sleep(100)
   navigated = []
   await cdp.eval(`document.querySelector('[data-a="no"]').click()`)
