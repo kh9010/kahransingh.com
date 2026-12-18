@@ -7,7 +7,8 @@
 // sentence is the someone-to-meet line. The `idea` key is never rendered.
 // The note is a taped chit signed note_signature; with no note there is no chit, and the signature is painted in the
 // signboard's foot band instead. The hook is a painted board per sentence. The plan rows are details_when,
-// details_where, details_wear with party.json's values in; a null value takes its comma with it, and a row whose null
+// details_where, details_wear with party.json's values in, then
+// the book ask (book_line, book_fold) after one more diamond; a null value takes its comma with it, and a row whose null
 // cannot be cut out cleanly, or that ends up empty, is left out. "Tell us by {{RSVP_BY}}." goes the same way.
 const SENT = /(?<=[.!?][’”]?)\s+(?=\S)/
 const sentences = (s) => String(s || '').trim().split(SENT).map((x) => x.trim()).filter(Boolean)
@@ -56,6 +57,8 @@ module.exports = ({ inv, C, P, two, c, esc, text, dials: D, parts }) => {
   const hook = sentences(c('hook')).map((s, i) => `<p class="hb hb${i % 2 ? 'b' : 'a'}"><span class="fit" data-fit="hook">${esc(s)}</span></p>`).join('')
   const plan = ['details_when', 'details_where', 'details_wear'].map((k) => fillOrDrop(C[k], P, esc)).filter(Boolean)
     .map((r) => `<p class="row">${r}</p>`).join('<span class="dot" aria-hidden="true"></span>')
+  // the ask: a book, painted as the plan's last row after one more diamond, its small line under it (book_line, book_fold)
+  const book = C.book_line ? `<span class="dot" aria-hidden="true"></span><p class="book">${esc(C.book_line)}</p>${C.book_fold ? `<p class="fold">${sentences(C.book_fold).map((x) => `<span>${esc(x)}</span>`).join(' ')}</p>` : ''}` : ''
   const by = fillOrDrop(C.rsvp_by, P, esc)
   const rsvp = parts.RSVP.replace(/\n?\s*<p class="by">[\s\S]*?<\/p>/, by ? `\n    <p class="by">${by}</p>` : '')
 
@@ -64,9 +67,9 @@ module.exports = ({ inv, C, P, two, c, esc, text, dials: D, parts }) => {
       THEME: esc(D.shutter), SLUG: esc(inv.slug), NAMES_CLASS: two ? ' two' : ' one',
       SHUTTER_NAMES: shutter, BOARD_NAMES: board,
       SHOUT: shouts.length ? `<p class="shout"><span class="fit" data-fit="shout">${esc(shouts.join(' '))}</span></p>` : '',
-      MEET: meet ? `<p class="meet">${esc(meet)}</p>` : '', CHIT: chit, BAND: band, HOOK_BOARDS: hook, PLAN: plan, RSVP: rsvp,
+      MEET: meet ? `<p class="meet">${esc(meet)}</p>` : '', CHIT: chit, BAND: band, HOOK_BOARDS: hook, PLAN: plan + book, RSVP: rsvp,
       OG_NAMES: shutter,
     },
-    words: ['and', '&', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', C.note_signature, ...plan.replace(/<[^>]+>/g, ' ').split(/\s+/), by || ''],
+    words: ['and', '&', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', C.note_signature, ...plan.replace(/<[^>]+>/g, ' ').split(/\s+/), by || '', C.book_line || '', C.book_fold || ''],
   }
 }
