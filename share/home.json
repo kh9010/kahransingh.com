@@ -1,5 +1,5 @@
 {
- "key": "2026-12-19 london /photos/cdmx-plaza.jpg | We're in Kolkata and it's mostly clear.",
+ "key": "2026-12-19 london /photos/cdmx-plaza.jpg | We're in Kolkata and it's overcast.",
  "look": 2,
  "date": "2026-12-19",
  "poem": "london",
@@ -7,12 +7,12 @@
  "photo": "/photos/cdmx-plaza.jpg",
  "place": "Roma Norte, Mexico City",
  "how": "live",
- "where": "We're in Kolkata and it's mostly clear.",
+ "where": "We're in Kolkata and it's overcast.",
  "lines": [
   "There’s a coldness in the air",
   "I, me, mine! does not remember,",
   "From this place",
   "In that time,"
  ],
- "made": "2026-12-19T20:41:06.648Z"
+ "made": "2026-12-19T22:41:23.128Z"
 }
