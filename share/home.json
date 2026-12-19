@@ -1,18 +1,18 @@
 {
- "key": "2026-12-18 london /photos/papel-picado.jpg | We're in Kolkata and it's mostly clear.",
+ "key": "2026-12-18 it-used-to-be-me /photos/papel-picado.jpg | We're in Kolkata and it's overcast.",
  "look": 2,
  "date": "2026-12-18",
- "poem": "london",
- "title": "London",
+ "poem": "it-used-to-be-me",
+ "title": "it used to be me",
  "photo": "/photos/papel-picado.jpg",
  "place": "Sayulita, Nayarit",
  "how": "live",
- "where": "We're in Kolkata and it's mostly clear.",
+ "where": "We're in Kolkata and it's overcast.",
  "lines": [
-  "There’s a coldness in the air",
-  "I, me, mine! does not remember,",
-  "From this place",
-  "In that time,"
+  "it used to be",
+  "it used to be me",
+  "writhing under you",
+  "or riding beside you"
  ],
- "made": "2026-12-19T01:15:29.778Z"
+ "made": "2026-12-19T04:15:32.532Z"
 }
