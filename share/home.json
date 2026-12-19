@@ -1,11 +1,11 @@
 {
- "key": "2026-12-18 it-used-to-be-me /photos/papel-picado.jpg | We're in Kolkata and it's overcast.",
+ "key": "2026-12-19 it-used-to-be-me /photos/cdmx-plaza.jpg | We're in Kolkata and it's overcast.",
  "look": 2,
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "poem": "it-used-to-be-me",
  "title": "it used to be me",
- "photo": "/photos/papel-picado.jpg",
- "place": "Sayulita, Nayarit",
+ "photo": "/photos/cdmx-plaza.jpg",
+ "place": "Roma Norte, Mexico City",
  "how": "live",
  "where": "We're in Kolkata and it's overcast.",
  "lines": [
@@ -14,5 +14,5 @@
   "writhing under you",
   "or riding beside you"
  ],
- "made": "2026-12-19T04:15:32.532Z"
+ "made": "2026-12-19T05:13:23.657Z"
 }
