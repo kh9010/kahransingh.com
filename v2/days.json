@@ -1580,6 +1580,24 @@
         "wind_kmh": 9.8,
         "cloud_pct": 93
       }
+    },
+    "2026-12-19": {
+      "poem": "park",
+      "photo": "/photos/berlin-street.jpg",
+      "place": "Kolkata, India",
+      "why": {
+        "light": 0.6502897940175274,
+        "warmth": 0.7571428571428571,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.00019534295179801653,
+        "inside": 0.8785714285714286,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 21.5,
+        "wind_kmh": 9.1,
+        "cloud_pct": 59
+      }
     }
   }
 }
