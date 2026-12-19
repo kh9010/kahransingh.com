@@ -1,11 +1,11 @@
 {
- "key": "2026-12-19 park /photos/cdmx-plaza.jpg | We're in Kolkata and it's mostly clear.",
+ "key": "2026-12-19 park /photos/berlin-street.jpg | We're in Kolkata and it's mostly clear.",
  "look": 2,
  "date": "2026-12-19",
  "poem": "park",
  "title": "Park",
- "photo": "/photos/cdmx-plaza.jpg",
- "place": "Roma Norte, Mexico City",
+ "photo": "/photos/berlin-street.jpg",
+ "place": "Berlin",
  "how": "live",
  "where": "We're in Kolkata and it's mostly clear.",
  "lines": [
@@ -14,5 +14,5 @@
   "Blond girls",
   "Black wings"
  ],
- "made": "2026-12-19T10:41:39.150Z"
+ "made": "2026-12-19T11:11:40.680Z"
 }
