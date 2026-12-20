@@ -1598,6 +1598,24 @@
         "wind_kmh": 9.1,
         "cloud_pct": 59
       }
+    },
+    "2026-12-20": {
+      "poem": "i-saw-something-beautiful-today",
+      "photo": "/photos/provincetown-massachusetts-09009fdd.jpg",
+      "place": "Kolkata, India",
+      "why": {
+        "light": 0.6255728430716611,
+        "warmth": 0.7571428571428571,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 2.8898489779216607e-05,
+        "inside": 0.8785714285714286,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 21.5,
+        "wind_kmh": 7.4,
+        "cloud_pct": 64
+      }
     }
   }
 }
