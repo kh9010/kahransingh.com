@@ -1,18 +1,18 @@
 {
- "key": "2026-12-19 london /photos/cdmx-plaza.jpg | We're in Kolkata and it's overcast.",
+ "key": "2026-12-19 it-used-to-be-me /photos/cdmx-plaza.jpg | We're in Kolkata and it's overcast.",
  "look": 2,
  "date": "2026-12-19",
- "poem": "london",
- "title": "London",
+ "poem": "it-used-to-be-me",
+ "title": "it used to be me",
  "photo": "/photos/cdmx-plaza.jpg",
  "place": "Roma Norte, Mexico City",
  "how": "live",
  "where": "We're in Kolkata and it's overcast.",
  "lines": [
-  "There’s a coldness in the air",
-  "I, me, mine! does not remember,",
-  "From this place",
-  "In that time,"
+  "it used to be",
+  "it used to be me",
+  "writhing under you",
+  "or riding beside you"
  ],
- "made": "2026-12-20T00:47:30.444Z"
+ "made": "2026-12-20T03:16:50.800Z"
 }
