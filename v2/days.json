@@ -1616,6 +1616,24 @@
         "wind_kmh": 7.4,
         "cloud_pct": 64
       }
+    },
+    "2026-12-21": {
+      "poem": "freedom-yet-unabridged",
+      "photo": "/photos/crested-butte-colorado-8ada8f57.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.5817434546307617,
+        "warmth": 0.9457142857142857,
+        "wet": 0.4,
+        "stillness": 1.0,
+        "season": 1.0403520458834858e-05,
+        "inside": 0.7728571428571429,
+        "mood": 0.5,
+        "weather_code": 45,
+        "tmax": 28.1,
+        "wind_kmh": 11.5,
+        "cloud_pct": 29
+      }
     }
   }
 }
