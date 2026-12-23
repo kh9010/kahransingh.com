@@ -1,11 +1,11 @@
 {
- "key": "2026-12-23 out-of-many-one /photos/buoys-wall.jpg | We're in Bangalore and it's mostly clear.",
+ "key": "2026-12-23 out-of-many-one /photos/taco-cart.jpg | We're in Bangalore and it's mostly clear.",
  "look": 2,
  "date": "2026-12-23",
  "poem": "out-of-many-one",
  "title": "Out of Many, One",
- "photo": "/photos/buoys-wall.jpg",
- "place": "Cape Cod",
+ "photo": "/photos/taco-cart.jpg",
+ "place": "Sayulita, Nayarit",
  "how": "live",
  "where": "We're in Bangalore and it's mostly clear.",
  "lines": [
@@ -14,5 +14,5 @@
   "There was joy, once.",
   "There was life, once."
  ],
- "made": "2026-12-23T08:18:26.357Z"
+ "made": "2026-12-23T09:16:21.337Z"
 }
