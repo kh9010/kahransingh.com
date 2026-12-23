@@ -1,5 +1,5 @@
 {
- "key": "2026-12-23 out-of-many-one /photos/buoys-wall.jpg | We're in Bangalore and it's clear.",
+ "key": "2026-12-23 out-of-many-one /photos/buoys-wall.jpg | We're in Bangalore and it's mostly clear.",
  "look": 2,
  "date": "2026-12-23",
  "poem": "out-of-many-one",
@@ -7,12 +7,12 @@
  "photo": "/photos/buoys-wall.jpg",
  "place": "Cape Cod",
  "how": "live",
- "where": "We're in Bangalore and it's clear.",
+ "where": "We're in Bangalore and it's mostly clear.",
  "lines": [
   "Out of one, many.",
   "Today:",
   "There was joy, once.",
   "There was life, once."
  ],
- "made": "2026-12-23T05:41:39.014Z"
+ "made": "2026-12-23T08:18:26.357Z"
 }
