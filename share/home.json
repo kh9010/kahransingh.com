@@ -1,18 +1,18 @@
 {
- "key": "2026-12-23 out-of-many-one /photos/taco-cart.jpg | We're in Bangalore and it's mostly clear.",
+ "key": "2026-12-23 it-used-to-be-me /photos/cdmx-plaza.jpg | We're in Bangalore and it's overcast.",
  "look": 2,
  "date": "2026-12-23",
- "poem": "out-of-many-one",
- "title": "Out of Many, One",
- "photo": "/photos/taco-cart.jpg",
- "place": "Sayulita, Nayarit",
+ "poem": "it-used-to-be-me",
+ "title": "it used to be me",
+ "photo": "/photos/cdmx-plaza.jpg",
+ "place": "Roma Norte, Mexico City",
  "how": "live",
- "where": "We're in Bangalore and it's mostly clear.",
+ "where": "We're in Bangalore and it's overcast.",
  "lines": [
-  "Out of one, many.",
-  "Today:",
-  "There was joy, once.",
-  "There was life, once."
+  "it used to be",
+  "it used to be me",
+  "writhing under you",
+  "or riding beside you"
  ],
- "made": "2026-12-23T09:16:21.337Z"
+ "made": "2026-12-23T10:15:26.365Z"
 }
