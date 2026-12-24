@@ -1,18 +1,15 @@
 {
- "key": "2026-12-24 it-used-to-be-me /photos/cdmx-plaza.jpg | We're in Bangalore and it's mostly clear.",
+ "key": "2026-12-24 teental /photos/cdmx-plaza.jpg | We're in Bangalore and it's a clear night.",
  "look": 2,
  "date": "2026-12-24",
- "poem": "it-used-to-be-me",
- "title": "it used to be me",
+ "poem": "teental",
+ "title": "Teental",
  "photo": "/photos/cdmx-plaza.jpg",
  "place": "Roma Norte, Mexico City",
  "how": "live",
- "where": "We're in Bangalore and it's mostly clear.",
+ "where": "We're in Bangalore and it's a clear night.",
  "lines": [
-  "it used to be",
-  "it used to be me",
-  "writhing under you",
-  "or riding beside you"
+  "ta comes the first step, to greet sum and kiss it goodbye, assure it the cycle begins again"
  ],
- "made": "2026-12-24T17:41:33.760Z"
+ "made": "2026-12-24T18:41:23.968Z"
 }
