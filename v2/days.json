@@ -1670,6 +1670,24 @@
         "wind_kmh": 12.5,
         "cloud_pct": 35
       }
+    },
+    "2026-12-24": {
+      "poem": "teental",
+      "photo": "/photos/taco-cart.jpg",
+      "place": "Bangalore, India",
+      "why": {
+        "light": 0.6633820330259511,
+        "warmth": 0.9142857142857143,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.0008424513983408266,
+        "inside": 0.9571428571428571,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 27.0,
+        "wind_kmh": 11.2,
+        "cloud_pct": 40
+      }
     }
   }
 }
