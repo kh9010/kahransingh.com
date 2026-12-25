@@ -1688,6 +1688,24 @@
         "wind_kmh": 11.2,
         "cloud_pct": 40
       }
+    },
+    "2026-12-25": {
+      "poem": "and-now-that-we-walk",
+      "photo": "/photos/reed-corridor.jpg",
+      "place": "Delhi, India",
+      "why": {
+        "light": 0.6302019428331292,
+        "warmth": 0.8257142857142856,
+        "wet": 0.0,
+        "stillness": 1.0,
+        "season": 0.0014153713764911147,
+        "inside": 0.9128571428571428,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 23.9,
+        "wind_kmh": 9.3,
+        "cloud_pct": 21
+      }
     }
   }
 }
