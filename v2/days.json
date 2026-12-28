@@ -1742,6 +1742,24 @@
         "wind_kmh": 11.3,
         "cloud_pct": 73
       }
+    },
+    "2026-12-28": {
+      "poem": "dear-bottle",
+      "photo": "/photos/scooter-beach.jpg",
+      "place": "Bhubaneswar, India",
+      "why": {
+        "light": 0.5010078212694434,
+        "warmth": 0.9314285714285715,
+        "wet": 0.4,
+        "stillness": 1.0,
+        "season": 0.004018470211330172,
+        "inside": 0.7657142857142858,
+        "mood": 0.5,
+        "weather_code": 45,
+        "tmax": 27.6,
+        "wind_kmh": 9.0,
+        "cloud_pct": 66
+      }
     }
   }
 }
