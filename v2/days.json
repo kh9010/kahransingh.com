@@ -1760,6 +1760,24 @@
         "wind_kmh": 9.0,
         "cloud_pct": 66
       }
+    },
+    "2026-12-29": {
+      "poem": "everytime-you-wink-at-me",
+      "photo": "/photos/provincetown-massachusetts-08da554d.jpg",
+      "place": "Bhubaneswar, India",
+      "why": {
+        "light": 0.7560249550011809,
+        "warmth": 0.9657142857142856,
+        "wet": 0.3,
+        "stillness": 1.0,
+        "season": 0.005180093560379406,
+        "inside": 0.8328571428571429,
+        "mood": 0.5,
+        "weather_code": 51,
+        "tmax": 28.8,
+        "wind_kmh": 5.5,
+        "cloud_pct": 26
+      }
     }
   }
 }
