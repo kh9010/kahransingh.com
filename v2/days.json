@@ -1778,6 +1778,24 @@
         "wind_kmh": 5.5,
         "cloud_pct": 26
       }
+    },
+    "2026-12-30": {
+      "poem": "bladder-bag",
+      "photo": "/photos/crested-butte-colorado-e25ede7f.jpg",
+      "place": null,
+      "why": {
+        "light": 0.6738332736863538,
+        "warmth": 0.3371428571428572,
+        "wet": 0.65,
+        "stillness": 0.7949999999999999,
+        "season": 0.006488142080630865,
+        "inside": 0.34357142857142864,
+        "mood": 0.5,
+        "weather_code": 73,
+        "tmax": 6.8,
+        "wind_kmh": 20.2,
+        "cloud_pct": 75
+      }
     }
   }
 }
