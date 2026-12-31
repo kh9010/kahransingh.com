@@ -1,15 +1,18 @@
 {
- "key": "2026-12-30 bladder-bag /photos/crested-butte-colorado-e25ede7f.jpg",
+ "key": "2026-12-31 london /photos/beach-boardwalk.jpg",
  "look": 2,
- "date": "2026-12-30",
- "poem": "bladder-bag",
- "title": "Bladder bag",
- "photo": "/photos/crested-butte-colorado-e25ede7f.jpg",
- "place": "Crested Butte, Colorado",
+ "date": "2026-12-31",
+ "poem": "london",
+ "title": "London",
+ "photo": "/photos/beach-boardwalk.jpg",
+ "place": "Fire Island, New York",
  "how": "frozen",
  "where": "",
  "lines": [
-  "I, bladder bag, am made cold again, my secret inner fire being doused again, again, again, …"
+  "There’s a coldness in the air",
+  "I, me, mine! does not remember,",
+  "From this place",
+  "In that time,"
  ],
- "made": "2026-12-30T05:15:18.802Z"
+ "made": "2026-12-31T05:15:31.838Z"
 }
