@@ -1796,6 +1796,24 @@
         "wind_kmh": 20.2,
         "cloud_pct": 75
       }
+    },
+    "2026-12-31": {
+      "poem": "london",
+      "photo": "/photos/beach-boardwalk.jpg",
+      "place": null,
+      "why": {
+        "light": 0.5829270579971232,
+        "warmth": 0.3457142857142857,
+        "wet": 0.0,
+        "stillness": 0.7150000000000001,
+        "season": 0.007942228699483023,
+        "inside": 0.6728571428571428,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 7.1,
+        "wind_kmh": 23.4,
+        "cloud_pct": 42
+      }
     }
   }
 }
