@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Barry and Anthony</title>
+<script>document.documentElement.className=location.hash==='#open'?'js':'js shut'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700;800&family=Nothing+You+Could+Do&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#e2543b; --wall2:#d94a32; --cobalt:#1b3a9c; --ink:#182a66; --sun:#ffc928; --card:#fff8e8; --sky:#a9dcee; --foam:#bfe6d3; --biro:#2443b0;
+  --show:Shrikhand,'Cooper Black',Georgia,serif; --plate:Dosis,'Arial Rounded MT Bold',sans-serif; --hand:'Nothing You Could Do','Bradley Hand',cursive;
+  --hang:calc(47svh - 176px); /* how far below its card the plate hangs while it is on the rack */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--wall)}
+body{min-height:100svh;overflow-x:hidden;color:var(--ink);font:600 19px/1.3 var(--plate);-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle,#b93a25 0 2.6px,transparent 3.2px) 50% 0/30px 30px,var(--wall)} /* shop pegboard */
+.shut body{overflow:hidden;height:100svh}
+svg{display:block}
+
+/* ---------- the rack ---------- */
+.rack,.take{display:none}
+.js .rack{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;perspective:950px;perspective-origin:50% 47%;visibility:hidden;opacity:0;
+  transition:opacity .45s .4s,visibility 0s .95s}
+.shut .rack{visibility:visible;opacity:1;transition:none}
+.spin{position:absolute;left:50%;top:126px;width:0;height:0;transform-style:preserve-3d;transform:translate3d(0,40px,-420px) rotateY(-250deg);transition:transform 1s cubic-bezier(.45,.05,.4,1)}
+.shut .spin{transform:translateZ(-170px) rotateY(-18deg)}
+.spin svg{position:absolute;left:-54px;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sign{position:absolute;left:50%;top:20px;width:264px;margin-left:-132px;transform:translateY(-190px);transition:transform .7s cubic-bezier(.6,0,.8,.4)}
+.shut .sign{transform:none}
+.sign text{font:400 33px var(--show)}
+.rod{position:absolute;left:50%;top:calc(47svh - 122px);width:236px;height:7px;margin-left:-118px;border-radius:4px;background:linear-gradient(#8d99a8,#fff 35%,#dfe6ec 55%,#6f7b8b)}
+.shut .take{display:block;position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;background:none;cursor:pointer;touch-action:none}
+.take:focus-visible{outline:4px solid var(--card);outline-offset:-10px}
+
+/* ---------- the plate ---------- */
+main{position:relative;width:min(100vw - 24px,400px);margin:0 auto;padding-top:14px}
+.plate{position:absolute;z-index:3;left:50%;top:58px;width:min(326px,88.5vw);height:auto;margin-left:calc(min(326px,88.5vw)/-2);overflow:visible;transform-origin:50% 8%;
+  transform:perspective(900px) translateY(0) rotateY(0) rotate(-1.5deg);transition:transform 1.05s cubic-bezier(.45,.02,.25,1)}
+.shut .plate{transform:perspective(900px) translateY(var(--hang)) rotateY(-360deg) rotate(0deg);transition:none}
+.nm{font:800 68px var(--plate);letter-spacing:.02em}
+.e1{fill:#a86a00;stroke:#a86a00}.e2{fill:#fff2b5;stroke:#fff2b5}.e3{fill:#6f8ff0;stroke:#6f8ff0}.e4{fill:var(--cobalt);stroke:var(--cobalt)}
+.town{font:700 18.5px var(--plate);letter-spacing:.03em;fill:#fff}
+.town,.sea{transition:opacity 0s .34s}.shut .town,.js:not(.shut) .sea,html:not(.js) .sea{opacity:0}
+.shut .nudge{animation:sway 1.5s ease-in-out}
+@keyframes sway{20%{rotate:3.2deg}45%{rotate:-2.4deg}70%{rotate:1.2deg}}
+
+/* ---------- its backing card ---------- */
+.card{position:relative;padding:276px 24px 24px;border-radius:16px;background:var(--card);
+  box-shadow:0 2px 0 #9c2f1d,0 14px 16px -2px rgb(90 15 5/.45)}
+.card::before{content:"";position:absolute;z-index:1;left:50%;top:7px;width:90px;height:26px;margin-left:-45px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='26'%3E%3Cpath id='a' d='M21 8a5 5 0 0 0 0 10H36a9.500 9.500 0 0 0 18 0H69a5 5 0 0 0 0-10H54a9.500 9.500 0 0 0-18 0Z' fill='%23a8351f'/%3E%3Cpath transform='translate(0 2)' d='M21 8a5 5 0 0 0-4.500 7H36a9.500 9.500 0 0 0 18 0h19.500a5 5 0 0 0-4.500-7H54a9.500 9.500 0 0 0-18 0Z' fill='%23d94a32'/%3E%3C/svg%3E")}
+.lift{transition:transform .85s .12s cubic-bezier(.2,.7,.2,1)}
+.shut .lift{transform:translateY(105svh);visibility:hidden;transition:none}
+.print{position:absolute;left:0;top:0;width:100%;height:256px;border-radius:16px 16px 0 0}
+h1{font:400 clamp(24px,7.15vw,28.5px)/1.16 var(--show);color:var(--cobalt)}
+h1 span{display:block;text-wrap:balance}h1 span+span{color:#c43a22;margin-top:5px}
+.come{font:700 clamp(20px,5.8vw,22px)/1.28 var(--plate);margin-top:14px}
+.note{margin:22px 0 0;padding:0 0 0 4px;color:var(--biro);text-wrap:balance;font:400 clamp(25px,7.4vw,29px)/1.45 var(--hand);transform:rotate(-2.5deg);-webkit-text-stroke:.35px}
+.note .sig{text-align:right;padding-right:16px;font-size:1.12em;margin-top:2px}
+.price{position:relative;width:max-content;margin:22px auto 0;padding:13px 32px 14px;text-align:center;color:var(--ink);font:800 clamp(25px,7.4vw,29px)/1.08 var(--plate);transform:rotate(2.5deg);
+  background:linear-gradient(transparent 7px,rgb(24 42 102/.75) 0 9px,transparent 0 calc(100% - 9px),rgb(24 42 102/.75) 0 calc(100% - 7px),transparent 0),#ffab3d;
+  --wave:radial-gradient(circle at 0 50%,#0000 5px,#000 5.500px) 0 50%/51% 14px repeat-y,radial-gradient(circle at 100% 50%,#0000 5px,#000 5.500px) 100% 50%/51% 14px repeat-y;-webkit-mask:var(--wave);mask:var(--wave)}
+.price span{display:block;white-space:nowrap}
+.small{display:flex;gap:16px;align-items:center;margin-top:24px;padding-top:16px;border-top:2px solid var(--ink);font:600 16px/1.3 var(--plate);text-wrap:balance}
+.small p+p{margin-top:5px}
+.bars{flex:none;width:78px;height:58px}
+
+/* ---------- the reply: three more plates on a wire ---------- */
+.ask{position:relative;margin:36px auto 0;width:min(100%,330px);min-height:346px;text-align:center;padding-bottom:40px;transition:opacity .4s .5s}
+.shut .ask{opacity:0;visibility:hidden}
+.ask h2,.said{font:400 40px/1.1 var(--show);color:#fffaf0;outline:0;text-shadow:0 2px 0 #8f2513}
+.ask button{position:relative;display:block;width:100%;min-height:62px;margin-top:24px;border:0;border-radius:11px;cursor:pointer;color:var(--ink);font:800 23px/1.1 var(--plate);letter-spacing:.01em;
+  background:radial-gradient(circle at 22px 13px,#8f2513 3.600px,transparent 4.200px),radial-gradient(circle at calc(100% - 22px) 13px,#8f2513 3.600px,transparent 4.200px),var(--c);
+  box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 6px var(--rim),inset 0 -9px 8px -6px rgb(0 0 0/.18),0 4px 0 #a5331e,0 9px 10px rgb(90 15 5/.35)}
+.ask button::before{content:"";position:absolute;left:19px;right:19px;top:-15px;height:29px;background:linear-gradient(90deg,#eef2f6 0 3px,#6f7b8b 0 4.500px,transparent 0 calc(100% - 4.500px),#eef2f6 0 calc(100% - 1.500px),#6f7b8b 0)}
+.yes{--c:var(--sun);--rim:var(--cobalt)}.one{--c:#fffaf0;--rim:#5fa9c9}.no{--c:var(--sky);--rim:#fff}
+.ask .yes{color:var(--cobalt)}
+.ask button:active{translate:0 2px}
+.ask button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.said{font-size:clamp(32px,9.4vw,37px);line-height:1.2;padding-top:24px;text-wrap:balance}
+.said span{display:block}.said span+span{margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){
+  .js .rack{transition:opacity .5s,visibility 0s .5s}
+  .plate,.lift,.ask,.spin,.sign{transition:none!important}
+  .shut .nudge{animation:none}
+  .faded main{animation:fade .6s}
+  @keyframes fade{from{opacity:0}}
+}
+</style>
+</head>
+<body>
+<div class="rack" aria-hidden="true">
+  <div class="spin" id="spin"></div>
+  <i class="rod"></i>
+  <svg class="sign" viewBox="0 0 264 112">
+    <path d="M126 84h12v28h-12Z" fill="#dfe6ec" stroke="#6f7b8b" stroke-width="2"/>
+    <path d="M14 92V52Q14 38 28 36Q74 32 90 18Q110 3 132 3T174 18Q190 32 236 36Q250 38 250 52V92Q250 98 244 98H20Q14 98 14 92Z" fill="#1b3a9c"/>
+    <path d="M21 88V54Q21 44 31 43Q78 38 95 23Q112 10 132 10T169 23Q186 38 233 43Q243 44 243 54V88Q243 91 240 91H24Q21 91 21 88Z" fill="none" stroke="#ffc928" stroke-width="2.500"/>
+    <path d="M118 36a14 14 0 0 1 28 0ZM112 33l-7-3M116 25l-5-6M126 19l-2-6M138 19l2-6M148 25l5-6M152 33l7-3" fill="#ffc928" stroke="#ffc928" stroke-width="2.500" stroke-linecap="round"/>
+    <text x="130" y="75" text-anchor="middle" fill="#fffaf0">Take yours</text>
+  </svg>
+</div>
+
+<main id="main">
+  <svg class="plate" id="plate" viewBox="0 0 326 196" role="img" aria-label="Barry and Anthony. Provincetown, Massachusetts">
+    <defs>
+      <mask id="holes"><rect width="326" height="196" rx="17" fill="#fff"/><g fill="#000"><rect x="56" y="13" width="24" height="9" rx="4.500"/><rect x="246" y="13" width="24" height="9" rx="4.500"/></g></mask>
+      <linearGradient id="en" x2=".35" y2="1"><stop stop-color="#ffd84a"/><stop offset=".6" stop-color="#ffc928"/><stop offset="1" stop-color="#f7b60f"/></linearGradient>
+      <g id="names" text-anchor="middle" stroke-linejoin="round"><text class="nm" x="163" y="87">BARRY &amp;</text><text class="nm" x="163" y="149">ANTHONY</text></g>
+      <rect id="rim" x="8" y="8" width="310" height="180" rx="11" fill="none"/>
+      <path id="wv" d="M0 0q5-6 10 0t10 0t10 0" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>
+    </defs>
+    <rect x="3" y="7" width="326" height="196" rx="17" fill="#5a0f05" opacity=".3"/>
+    <path d="M57 11h22v13h-22ZM247 11h22v13h-22Z" fill="#5a1a10"/>
+    <g mask="url(#holes)">
+      <rect width="326" height="196" fill="url(#en)"/>
+      <path d="M0 196V164q9-9 18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.100 0t18.200 0V196Z" fill="#1b3a9c"/>
+      <use href="#rim" stroke="#a86a00" stroke-width="3" x="1.500" y="1.800" opacity=".7"/><use href="#rim" stroke="#fff2b5" stroke-width="3" x="-1.200" y="-1.200"/><use href="#rim" stroke="#1b3a9c" stroke-width="3"/>
+      <path d="M-20 120L120-10H190L-20 190ZM206-10H226L-20 222V204Z" fill="#fff" opacity=".17"/>
+      <use href="#names" class="e1" stroke-width="5" x="2.600" y="3.200" opacity=".75"/><use href="#names" class="e2" stroke-width="5" x="-1.700" y="-1.700"/>
+      <use href="#names" class="e3" stroke-width="4.500"/><use href="#names" class="e4" stroke-width="3.400" x=".8" y=".9"/>
+      <path d="M-20 120L120-10H190L-20 190ZM206-10H226L-20 222V204Z" fill="#fff" opacity=".06"/>
+      <text class="town" x="163" y="182" text-anchor="middle">Provincetown, Massachusetts</text>
+      <g class="sea"><use href="#wv" x="60" y="179"/><use href="#wv" x="118" y="179"/><use href="#wv" x="178" y="179"/><use href="#wv" x="236" y="179"/></g>
+      <rect x=".8" y=".8" width="324.400" height="194.400" rx="16.200" fill="none" stroke="#8a5600" stroke-width="1.600" opacity=".55"/>
+    </g>
+    <g fill="none" stroke-linecap="round"><path d="M68 18V-7" stroke="#6f7b8b" stroke-width="6.500"/><path d="M258 18V-7" stroke="#6f7b8b" stroke-width="6.500"/><path d="M67.500 18V-7M257.500 18V-7" stroke="#fff" stroke-width="3.200"/></g>
+  </svg>
+
+  <div class="lift"><div class="card">
+    <svg class="print" viewBox="0 0 366 234" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H366V222q-7.600-9-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0t-15.250 0Z" fill="#a9dcee"/>
+      <path d="M183 140L-60-40H20ZM183 140L70-40H130ZM183 140L236-40H296ZM183 140L346-40H430ZM183 140L460 20V90ZM183 140L460 150V210ZM183 140L-90 20V90ZM183 140L-90 150V210ZM183 140L56 216H92ZM183 140L276 216H312Z" fill="#fff" opacity=".42"/>
+      </svg>
+    <h1><span>These racks never have the best names.</span> <span>So I had both of yours made.</span></h1>
+    <p class="come">I'm turning 40 in November. We're going to the sea first. Come.</p>
+    <div class="note"><p>It's not P-Town without you two.</p><p class="sig">Kahran</p></div>
+    <p class="price"><span>Wed 14 to Sun 18</span> <span>July 2027</span></p>
+    <div class="small">
+      <svg class="bars" viewBox="0 0 78 58" aria-hidden="true"><path d="M1.500 0V58M6 0V58M14 0V58M25 0V58M37 0V58M44 0V58M56 0V58M66 0V58M76.500 0V58" stroke="#182a66" stroke-width="3"/><path d="M10 0V58M19 0V58M30 0V58M41 0V58M50 0V58M61 0V58M71 0V58" stroke="#182a66" stroke-width="1.500"/></svg>
+      <div><p>Bear Week's on in town till Saturday.</p><p>Rooms go early that week. <span style="white-space:nowrap">Book soon.</span></p></div>
+    </div>
+  </div></div>
+
+  <section class="ask" id="ask" aria-live="polite">
+    <h2>Taking it?</h2>
+    <button class="yes" type="button" data-r="It always was.|See you both by the sea.">It's ours</button>
+    <button class="one" type="button" data-r="Half the plate, then.|Which half?">Just one of us</button>
+    <button class="no" type="button" data-r="It stays on its hook. Nobody else gets it.|Tell me if that changes.">Can't, sadly</button>
+  </section>
+</main>
+<button class="take" id="take" type="button" aria-label="Barry and Anthony. Take yours"></button>
+
+<script>
+(function(){
+  var R=document.documentElement,$=function(i){return document.getElementById(i)},plate=$('plate'),take=$('take'),ask=$('ask'),timers=[],i;
+
+  // any name fits: one or two lines, both stamped at the size the longer one allows
+  function fit(){
+    var t=[].slice.call(document.querySelectorAll('.nm')),w=0;
+    t.forEach(function(e){e.style.fontSize='100px';w=Math.max(w,e.getComputedTextLength())});
+    var max=t.length>1?74:112,s=Math.min(max,27600/w),cap=s*.7,gap=(140-cap*t.length)/(t.length+1);
+    gap=Math.min(gap,16);
+    var y=90-(cap*t.length+gap*(t.length-1))/2;
+    t.forEach(function(e,k){e.style.fontSize=s+'px';e.setAttribute('y',(y+cap*(k+1)+gap*k).toFixed(1))});
+  }
+  fit();if(document.fonts)document.fonts.ready.then(fit);
+
+  // the rack: ten wire panels of blank plates
+  var C=[['#fffaf0','#5fa9c9'],['#a9dcee','#fffaf0'],['#bfe6d3','#fffaf0'],['#fffaf0','#e2543b'],['#8fcbe2','#fffaf0'],['#f9c3b0','#fffaf0']],P=84,n=Math.ceil(innerHeight/P)+2,h=n*P,html='';
+  function wires(d){return '<path d="'+d+'" stroke="#6f7b8b" stroke-width="5"/><path d="'+d+'" stroke="#f4f7fa" stroke-width="2.600"/>'}
+  for(i=0;i<10;i++){
+    var d='M3 0V'+h+'M105 0V'+h,pl='',r;
+    for(r=0;r<n;r++){
+      var y=r*P+12,c=C[(i*5+[0,2,5,1,4,3][r%6])%6];d+='M3 '+(y-3)+'H105';
+      pl+='<rect x="9" y="'+(y+7)+'" width="94" height="60" rx="7" fill="#5a0f05" opacity=".28"/><rect x="7" y="'+(y+3)+'" width="94" height="60" rx="7" fill="'+c[0]+'"/><rect x="11" y="'+(y+7)+'" width="86" height="52" rx="4.500" fill="none" stroke="'+c[1]+'" stroke-width="2.200"/><path d="M24 '+(y+12)+'V'+(y-5)+'M84 '+(y+12)+'V'+(y-5)+'" stroke="#6f7b8b" stroke-width="3.500" stroke-linecap="round"/><path d="M14 '+(y+52)+'L60 '+(y+7)+'H74L22 '+(y+59)+'Z" fill="#fff" opacity=".3"/>';
+    }
+    html+='<svg width="108" height="'+h+'" fill="none" style="transform:rotateY('+i*36+'deg) translateZ(166px)">'+wires(d)+pl+'</svg>'
+      +'<svg width="108" height="'+h+'" fill="none" style="transform:rotateY('+i*36+'deg) translateZ(166px) rotateY(180deg)">'+pl.replace(/fill="#(?!5a0)\w+"/g,'fill="#a8402f"').replace(/stroke="#\w+"/g,'stroke="#8f3323"')+'</svg>';
+  }
+  $('spin').innerHTML=html;
+
+  function open(){
+    if(!R.classList.contains('shut'))return;
+    timers.forEach(clearTimeout);plate.classList.remove('nudge');
+    R.classList.remove('shut');R.classList.add('faded');scrollTo(0,0);
+    $('main').tabIndex=-1;$('main').style.outline=0;$('main').focus({preventScroll:true});
+  }
+  take.addEventListener('click',open);take.addEventListener('wheel',open,{passive:true});take.addEventListener('touchmove',open,{passive:true});
+  addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='PageDown')open()});
+  [2600,7600].forEach(function(t){timers.push(setTimeout(function(){plate.classList.add('nudge')},t),setTimeout(function(){plate.classList.remove('nudge')},t+1600))});
+
+  ask.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var p=document.createElement('p');p.className='said';p.tabIndex=-1;
+    b.dataset.r.split('|').forEach(function(s){var x=document.createElement('span');x.textContent=s+' ';p.appendChild(x)});
+    ask.textContent='';ask.appendChild(p);p.focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>
