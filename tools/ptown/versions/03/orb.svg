@@ -1,0 +1,5 @@
+<svg class="orb" viewBox="0 0 142 96" aria-hidden="true"><g fill="none" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ink)">
+    <circle cx="71" cy="44" r="36" fill="#fff8e6"/><path d="M42 82H100L108 93H34Z" style="fill:var(--ink)"/>
+    <path d="M36 52Q54 42 70 52T106 52C104 70 88 80 71 80S38 70 36 52Z" stroke="none" style="fill:var(--ink)"/><path d="M48 60q5-4 10 0t10 0t10 0t10 0M56 69q5-4 10 0t10 0t9 0" stroke="#fff8e6" stroke-width="1.800"/>
+    <circle cx="87" cy="32" r="8" stroke="none" style="fill:var(--red)"/><path d="M60 47L61.500 24H58.500V19H71.500V24H68.500L70 47Z" stroke="none" style="fill:var(--red)"/><path d="M62 19V12H68V19Z" stroke="none" style="fill:var(--red)"/>
+    <path d="M23 44H8M27 26L14 19M27 62L14 69M119 44H134M115 26L128 19M115 62L128 69"/></g></svg>

@@ -847,4 +847,7 @@ checkNow("every page carries the Analytics tag, and track.js still finds what it
 // The New Year's Eve invitations (/nye/, built by tools/nye/build.mjs): noindex, no guest list in the repo, a preview per invite.
 { const { checks } = await import("./tools/nye/checks.mjs"); for (const [name, fn] of Object.entries(checks)) checkNow(name, fn); }
 
+// The Provincetown invitations (/ptown/, built by tools/ptown/build.mjs): boards equal a build, the invite template on invented guests.
+{ const { checks } = await import("./tools/ptown/checks.mjs"); for (const [name, fn] of Object.entries(checks)) checkNow(name, fn); }
+
 process.exit(0)

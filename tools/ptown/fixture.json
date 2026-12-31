@@ -1,0 +1,100 @@
+{
+  "_": "Invented stand-ins for the checks: no real guest, no real number, and not the invitation's words.",
+  "copy": {
+    "open_label": "open label",
+    "join": "plus",
+    "card_title": "Title of {{NAMES}}",
+    "predictions": [
+      {
+        "single": "Headline solo, Sampletown, Samplestate, Monday 1 to Friday 5 May 2000.",
+        "couple": "Headline duo, Sampletown, Samplestate, Monday 1 to Friday 5 May 2000."
+      },
+      "Line two.",
+      "---",
+      {
+        "single": "Line three solo",
+        "couple": "Line three duo"
+      }
+    ],
+    "lucky": "Numbers: 1 2 3 4 5 6",
+    "ask": {
+      "single": "Ask solo",
+      "couple": "Ask duo"
+    },
+    "reply_by": "Reply by {{RSVP_BY}}.",
+    "yes": {
+      "single": "Yes solo",
+      "couple": "Yes duo"
+    },
+    "one": {
+      "couple": "One duo"
+    },
+    "no": "No",
+    "after_yes": {
+      "single": "After yes solo",
+      "couple": "After yes duo"
+    },
+    "after_one": {
+      "couple": "After one duo"
+    },
+    "after_no": "After no",
+    "change_answer": "Change",
+    "wa_yes": {
+      "single": "{{FIRST_NAME}} says yes solo & more",
+      "couple": "{{FIRST_NAMES}} say yes duo & more"
+    },
+    "wa_one": {
+      "couple": "{{FIRST_NAMES}}: one duo"
+    },
+    "wa_no": {
+      "single": "{{FIRST_NAMES}} no solo",
+      "couple": "{{FIRST_NAMES}} no duo"
+    },
+    "og_title": "{{FIRST_NAMES}}: preview",
+    "og_description": {
+      "single": "Preview solo",
+      "couple": "Preview duo"
+    },
+    "wa_send": "{{FIRST_NAMES}} {{LINK}}"
+  },
+  "party": {
+    "town": "Sampletown",
+    "state": "Samplestate",
+    "dates": "Monday 1 to Friday 5 May 2000",
+    "sender": "Host",
+    "host_whatsapp": "15555550100",
+    "rsvp_by": null
+  },
+  "invites": [
+    {
+      "slug": "fixture-pair-000000",
+      "names": [
+        "Pim",
+        "Tove"
+      ],
+      "note": "A note for the pair."
+    },
+    {
+      "slug": "fixture-one-000000",
+      "names": [
+        "Odd"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "fixture-long-000000",
+      "names": [
+        "Wilhelmina-Mae",
+        "Bartholomew Jr"
+      ],
+      "note": "A longer note, to see that it wraps across the foot of the card and keeps clear of the signature.\n\nAnd a second paragraph."
+    },
+    {
+      "slug": "fixture-long-one-000000",
+      "names": [
+        "Wilhelmina-Mae"
+      ],
+      "note": "A note."
+    }
+  ]
+}
