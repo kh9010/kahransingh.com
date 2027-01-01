@@ -1814,6 +1814,24 @@
         "wind_kmh": 23.4,
         "cloud_pct": 42
       }
+    },
+    "2027-01-01": {
+      "poem": "everywhere-i-turn",
+      "photo": "/photos/mexico-city-mexico-6eb743ec.jpg",
+      "place": null,
+      "why": {
+        "light": 0.6206776862068019,
+        "warmth": 0.38285714285714284,
+        "wet": 0.0,
+        "stillness": 0.9924999999999999,
+        "season": 0.009964543428366723,
+        "inside": 0.6914285714285714,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 8.4,
+        "wind_kmh": 12.3,
+        "cloud_pct": 6
+      }
     }
   }
 }
