@@ -1,18 +1,17 @@
 {
- "key": "2026-12-31 london /photos/beach-boardwalk.jpg",
+ "key": "2027-01-01 everywhere-i-turn /photos/mexico-city-mexico-6eb743ec.jpg",
  "look": 2,
- "date": "2026-12-31",
- "poem": "london",
- "title": "London",
- "photo": "/photos/beach-boardwalk.jpg",
- "place": "Fire Island, New York",
+ "date": "2027-01-01",
+ "poem": "everywhere-i-turn",
+ "title": "Everywhere I Turn",
+ "photo": "/photos/mexico-city-mexico-6eb743ec.jpg",
+ "place": "Mexico City, Mexico",
  "how": "frozen",
  "where": "",
  "lines": [
-  "There’s a coldness in the air",
-  "I, me, mine! does not remember,",
-  "From this place",
-  "In that time,"
+  "In the flutter of the leaves and the remembrance of your laugh",
+  "Everywhere I turn",
+  "In the follow of your face and rememberance of a smile"
  ],
- "made": "2026-12-31T05:15:31.838Z"
+ "made": "2027-01-01T05:15:46.990Z"
 }
