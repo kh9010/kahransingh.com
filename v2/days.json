@@ -1832,6 +1832,24 @@
         "wind_kmh": 12.3,
         "cloud_pct": 6
       }
+    },
+    "2027-01-02": {
+      "poem": "one-beautiful-moment",
+      "photo": "/photos/provincetown-massachusetts-f214fa8d.jpg",
+      "place": null,
+      "why": {
+        "light": 0.22521455708250626,
+        "warmth": 0.33428571428571424,
+        "wet": 0.0,
+        "stillness": 0.8400000000000001,
+        "season": 0.01174557690169048,
+        "inside": 0.6671428571428571,
+        "mood": 0.5,
+        "weather_code": 3,
+        "tmax": 6.7,
+        "wind_kmh": 18.4,
+        "cloud_pct": 62
+      }
     }
   }
 }
