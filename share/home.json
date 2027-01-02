@@ -1,17 +1,18 @@
 {
- "key": "2027-01-01 everywhere-i-turn /photos/mexico-city-mexico-6eb743ec.jpg",
+ "key": "2027-01-02 one-beautiful-moment /photos/provincetown-massachusetts-f214fa8d.jpg",
  "look": 2,
- "date": "2027-01-01",
- "poem": "everywhere-i-turn",
- "title": "Everywhere I Turn",
- "photo": "/photos/mexico-city-mexico-6eb743ec.jpg",
- "place": "Mexico City, Mexico",
+ "date": "2027-01-02",
+ "poem": "one-beautiful-moment",
+ "title": "One Beautiful Moment",
+ "photo": "/photos/provincetown-massachusetts-f214fa8d.jpg",
+ "place": "Provincetown, Massachusetts",
  "how": "frozen",
  "where": "",
  "lines": [
-  "In the flutter of the leaves and the remembrance of your laugh",
-  "Everywhere I turn",
-  "In the follow of your face and rememberance of a smile"
+  "Where you don’t have to decide anything",
+  "You don’t have to do anything",
+  "The world has stopped",
+  "You can just be."
  ],
- "made": "2027-01-01T05:15:46.990Z"
+ "made": "2027-01-02T05:13:53.820Z"
 }
